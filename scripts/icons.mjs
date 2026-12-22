@@ -11,11 +11,11 @@ const draw = async (file, size, bubble) => {
   await page.setViewportSize({ width: size, height: size });
   await page.setContent(`<style>
     @font-face { font-family: B; font-weight: 400 800; src: url(data:font/woff2;base64,${font}) }
-    body { margin: 0; background: #1a2467 }
+    body { margin: 0; background: #003893 }
     svg { display: block }
   </style><svg viewBox="0 0 100 100" width="${size}" height="${size}"><g transform="translate(50 50) scale(${bubble}) translate(-50 -50)">
-    <path fill="#ffb81c" d="M18 24 24 8 44 20H76a16 16 0 0 1 16 16V74A16 16 0 0 1 76 90H24A16 16 0 0 1 8 74V36a16 16 0 0 1 10-12z"/>
-    <text x="50" y="76" text-anchor="middle" font-family="B" font-weight="800" font-size="64" fill="#1a2467">ब</text></g></svg>`);
+    <path fill="#ffffff" d="M18 24 24 8 44 20H76a16 16 0 0 1 16 16V74A16 16 0 0 1 76 90H24A16 16 0 0 1 8 74V36a16 16 0 0 1 10-12z"/>
+    <text x="50" y="76" text-anchor="middle" font-family="B" font-weight="800" font-size="64" fill="#dc143c">ब</text></g></svg>`);
   await page.evaluate(() => document.fonts.ready);
   await page.screenshot({ path: `apps/web/public/${file}` });
 };

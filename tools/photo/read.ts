@@ -14,3 +14,9 @@ export function readPhoto({ raw, tokens }: CleanQuery): Slots {
   if (format) slots.format = FORMATS[format];
   return slots;
 }
+
+/** "photo 300x400 png" says what to do in values, not words. */
+export function claimPhoto(query: CleanQuery): number {
+  const { kb, width, format } = readPhoto(query);
+  return query.tokens.includes('photo') && !query.tokens.includes('pdf') && (kb || width || format) ? 0.85 : 0;
+}

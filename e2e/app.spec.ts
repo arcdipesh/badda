@@ -52,7 +52,8 @@ test('a slang request opens the land tool with the answer', async ({ page }) => 
 
 test('an unclear request gets buttons, not a guess', async ({ page }) => {
   await ask(page, 'photo of my jagga');
-  await expect(page.locator('.picks button')).toHaveCount(2);
+  await expect(page.locator('.picks')).toContainText('Land units');
+  expect(await page.locator('.picks button').count()).toBeGreaterThan(1);
   await page.locator('.picks').getByRole('button', { name: 'Land units' }).click();
   await expect(page.locator('.answer')).toBeVisible();
 });
@@ -118,7 +119,7 @@ test('everything works offline after one visit', async ({ page, context, browser
 });
 
 test('nothing runs off the side of the screen', async ({ page }) => {
-  for (const at of ['/#/', '/#/t/land-units', '/#/t/photo', '/#/t/calculator', '/#/t/units', '/#/t/dates', '/#/settings']) {
+  for (const at of ['/#/', '/#/t/land-units', '/#/t/photo', '/#/t/calculator', '/#/t/units', '/#/t/dates', '/#/t/pdf', '/#/t/read-text', '/#/t/bagh-chal', '/#/settings']) {
     await page.goto(at);
     await expect(page.getByRole('heading').first()).toBeVisible();
     const over = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);

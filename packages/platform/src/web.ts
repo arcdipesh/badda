@@ -68,6 +68,7 @@ export function createWebPlatform(): Platform {
         setTimeout(() => URL.revokeObjectURL(url), 60_000);
       },
     },
+    copy: (text) => navigator.clipboard.writeText(text),
     share: canShare
       ? async (files) => {
           try {

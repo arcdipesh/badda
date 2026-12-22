@@ -1,6 +1,6 @@
 # Status
 
-Last updated 22 Dec 2026, version 2026.12.2. Current step: finishing Foundations while the first Phase 1 tools are built.
+Last updated 22 Dec 2026, version 2026.12.4. Current step: finishing Foundations while the first Phase 1 tools are built.
 
 | Plan | State | Left to do |
 | --- | --- | --- |
@@ -9,11 +9,17 @@ Last updated 22 Dec 2026, version 2026.12.2. Current step: finishing Foundations
 | F3 Command box and intent | Working with word rules | Decide whether Kitta's trained model may be published here, then add it as a second `intent` engine |
 | F4 Pilots | Built | Try on a 3 GB Android phone and an iPhone. **Gate 1** is not passed until then |
 | P1 Photo, recent requests | Built, except HEIC | HEIC needs libheif, which is LGPL: maintainer decision |
-| P2 Read text, Scan | Not started | |
+| P2 Read text, Scan | Reading text and QR codes works. Photos become a PDF | Find page edges and straighten a scan; try real photos of forms |
+| P3 PDF, Share links | PDF tool built | Encrypted share links; a 50-page PDF on a real phone |
 | P5 Sums, units, dates | Built | Review by a second person |
+| P6 Bagh-Chal | Built, three levels | Players needed: is hard hard enough, and quick enough on a cheap phone? |
+| Look and mascot | Blue, red and white in place | Mascot drawings from the maintainer, one per mood |
 
 ## What works today
 
+- **Read text:** printed Nepali and English, and QR codes
+- **PDF:** photos to PDF, join, pick pages, make smaller, pages to photos
+- **Bagh-Chal:** as goats or tigers, with undo
 - **Photo:** size limit, exact pixels, JPG, PNG and WebP
 - **Calculator:** exact fractions, percentages, lakh and crore, Nepali word order ("1200 ma 13% jod")
 - **Units:** length, weight, volume and temperature, with tola, dharni, pau, mana, pathi and muri
@@ -24,6 +30,9 @@ Last updated 22 Dec 2026, version 2026.12.2. Current step: finishing Foundations
 
 ## Known limits
 
+- Text reading downloads about 9 MB the first time. It is made for print, not handwriting.
+- "Make smaller" turns PDF pages into pictures, so their text can no longer be selected.
+- PDFs with a password must be unlocked first.
 - HEIC photos open only where the browser can read them (Safari).
 - A number date such as 2030-01-15 is read as AD up to 2043 and as BS from 2044. The Calendar box switches it.
 - Nepali number words work for units and land, but not inside sums.

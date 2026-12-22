@@ -27,6 +27,10 @@ Set `CHROMIUM_PATH` to use a browser that is already installed.
 - Do not change `packages/core/src/contracts.ts` without a decision record in `docs/decisions/`.
 - Do not switch off a lint rule, test or size limit to make a check pass.
 
+## Look
+
+Only blue, red and white, from the Nepal flag. Use the colour names at the top of `apps/web/src/style.css` and add no others. Red is for the one main action and for tigers.
+
 ## Never
 
 - Send a person's file or text off the device.

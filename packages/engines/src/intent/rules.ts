@@ -14,26 +14,36 @@ function similarity(a: string, b: string): number {
 const isNumber = (w: string) => /^\d/.test(w);
 
 /**
- * Scores each tool by how much of the query its example phrases explain.
+ * Compares the query with every example phrase and scores each tool by its closest one.
+ * Mostly how much of the query the example explains, a little how much of the example was said.
  * Words that belong to one tool count more than words shared by many.
  */
 export const rulesIntent: EngineAdapter<'intent'> = {
   slot: 'intent',
-  info: { id: 'rules', version: '1', name: 'Word rules', licence: 'Apache-2.0', downloadBytes: 0 },
+  info: { id: 'rules', version: '2', name: 'Word rules', licence: 'Apache-2.0', downloadBytes: 0 },
   supports: () => true,
   load: async () => ({
     async run({ tokens, tools }) {
-      const words = [...new Set(tokens.filter((t) => !isNumber(t)))];
+      const unique = (list: string[]) => [...new Set(list.filter((t) => !isNumber(t)))];
+      const words = unique(tokens);
       if (!words.length) return [];
-      const vocab = tools.map((t) => ({ id: t.id, words: [...new Set(t.examples.flat().filter((w) => !isNumber(w)))] }));
-      const strength = words.map((w) => vocab.map((v) => Math.max(0, ...v.words.map((k) => similarity(w, k)))));
-      const weight = strength.map((row) => {
-        const known = Math.max(1, row.filter((s) => s > 0).length);
-        return Math.log(1 + tools.length / known);
-      });
-      const total = weight.reduce((a, b) => a + b, 0);
-      return vocab
-        .map((v, i) => ({ toolId: v.id, score: words.reduce((sum, _, w) => sum + weight[w]! * strength[w]![i]!, 0) / total }))
+      const known = tools.map((t) => ({ id: t.id, examples: t.examples.map(unique), all: unique(t.examples.flat()) }));
+      const weigh = (word: string) => {
+        const owners = known.filter((t) => t.all.some((k) => similarity(word, k) > 0)).length;
+        return Math.log(1 + tools.length / Math.max(1, owners));
+      };
+      const sum = (list: number[]) => list.reduce((a, b) => a + b, 0);
+      const weights = new Map(words.map((w) => [w, weigh(w)]));
+      const total = sum([...weights.values()]);
+      const closest = (word: string, list: string[]) => Math.max(0, ...list.map((k) => similarity(word, k)));
+      const score = (example: string[]) => {
+        const explained = sum(words.map((w) => weights.get(w)! * closest(w, example))) / total;
+        if (!explained) return 0;
+        const said = sum(example.map((k) => closest(k, words))) / example.length;
+        return explained * (0.75 + 0.25 * said);
+      };
+      return known
+        .map((t) => ({ toolId: t.id, score: Math.max(0, ...t.examples.map(score)) }))
         .filter((m) => m.score > 0)
         .sort((a, b) => b.score - a.score || a.toolId.localeCompare(b.toolId));
     },

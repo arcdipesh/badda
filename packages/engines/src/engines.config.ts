@@ -8,4 +8,9 @@ export const engineConfig: EngineConfig = {
   intent: { default: 'rules', fallback: [] },
   'image-codec': { default: 'jsquash', fallback: ['jsquash', 'canvas'] },
   arithmetic: { default: 'exact', fallback: [] },
+  ocr: { default: 'tesseract', fallback: [] },
+  qr: { default: 'jsqr', fallback: [] },
+  'pdf-edit': { default: 'pdf-lib', fallback: [] },
+  'pdf-render': { default: 'pdfjs', fallback: [] },
+  'game-ai': { default: 'alpha-beta', fallback: [] },
 };

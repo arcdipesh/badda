@@ -5,11 +5,11 @@ Handy tools for Nepal that run on your own phone or computer. Ask in English, Ne
 > oi badda 8 aana lai ropani ma badla ta
 
 - **Private.** Files are handled on the device and never uploaded.
-- **Offline.** After one visit, everything works without internet.
+- **Offline.** After one visit, Badda works without internet. Reading text and opening PDFs need one online use first.
 - **Same input, same answer.** No LLM. Every result names the engine that made it.
 - **One app everywhere.** Android, iPhone, desktop and any modern browser.
 
-Today Badda does land units, photos, sums, everyday units and Nepali dates. [docs/STATUS.md](docs/STATUS.md) says what works today and [docs/PLAN.md](docs/PLAN.md) says what comes next.
+Today Badda handles photos, PDFs, printed text and QR codes, sums, land and everyday units, Nepali dates, and a game of Bagh-Chal. [docs/STATUS.md](docs/STATUS.md) says what works today and [docs/PLAN.md](docs/PLAN.md) says what comes next.
 
 ## Run it
 

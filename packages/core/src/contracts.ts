@@ -68,6 +68,11 @@ export interface EngineIO {
   intent: { in: IntentInput; out: IntentMatch[] };
   'image-codec': { in: ImageEncodeInput; out: Blob };
   arithmetic: { in: { expression: string }; out: ArithmeticAnswer };
+  ocr: { in: OcrInput; out: { text: string; /** 0 to 100 */ confidence: number } };
+  qr: { in: { image: ImageData }; out: string | null };
+  'pdf-edit': { in: PdfEdit; out: Uint8Array };
+  'pdf-render': { in: PdfRenderInput; out: PdfPage };
+  'game-ai': { in: GameInput; out: unknown };
 }
 export type EngineSlot = keyof EngineIO;
 
@@ -87,6 +92,54 @@ export interface ImageEncodeInput {
   quality: number;
 }
 export type ImageFormat = 'image/jpeg' | 'image/png' | 'image/webp';
+
+export type OcrLanguage = 'nep' | 'eng';
+export interface OcrInput {
+  image: Blob;
+  languages: OcrLanguage[];
+  /** 0 to 1, for the progress bar. */
+  onProgress?: (done: number) => void;
+}
+
+export type PdfEdit =
+  | { op: 'join'; files: Uint8Array[] }
+  /** Page numbers start at 1. */
+  | { op: 'pick'; file: Uint8Array; pages: number[] }
+  /** One JPEG or PNG on each page. `page` is in points; without it the photo is centred on A4. */
+  | { op: 'photos'; photos: { bytes: Uint8Array; page?: [width: number, height: number] }[] };
+export interface PdfRenderInput {
+  file: Uint8Array;
+  /** Starts at 1. */
+  page: number;
+  /** Width of the picture in pixels. */
+  width: number;
+}
+export interface PdfPage {
+  /** Pages in the whole document. */
+  count: number;
+  image: ImageData;
+  /** Page size in points. */
+  size: [width: number, height: number];
+}
+
+/** Any two-player game with nothing hidden. Every number is from the side of whoever moves next. */
+export interface GameRules<State, Move> {
+  moves(state: State): Move[];
+  play(state: State, move: Move): State;
+  /** Higher is better for the side to move. */
+  score(state: State): number;
+  over(state: State): boolean;
+}
+export interface GameInput {
+  rules: GameRules<unknown, unknown>;
+  state: unknown;
+  /** How many moves to look ahead. */
+  depth: number;
+  /** Accept moves this much worse than the best, so easy levels make mistakes. */
+  margin: number;
+  /** The same seed always picks the same move. */
+  seed: number;
+}
 
 /** A sum that has no answer is still an answer, not an engine failure. */
 export type ArithmeticAnswer =
@@ -147,6 +200,8 @@ export interface Platform {
     pick(options: { accept: string; multiple?: boolean }): Promise<File[]>;
     save(file: File): Promise<void>;
   };
+  /** Only works right after a tap or click. */
+  copy(text: string): Promise<void>;
   share?: (files: File[]) => Promise<void>;
   settings: {
     get(key: string): string | undefined;

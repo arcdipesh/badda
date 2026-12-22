@@ -48,5 +48,80 @@
     "casual": { "en": "Kehi bigriyo yaar. Feri try gara.", "ne": "केही बिग्रियो यार। फेरि ट्राई गर।" },
     "friendly": { "en": "Something went wrong with that photo. Try again, or choose another engine in Settings.", "ne": "यो फोटोमा केही बिग्रियो। फेरि कोसिस गर, वा सेटिङमा अर्को इन्जिन छान।" },
     "formal": { "en": "The photo could not be processed. Please try again, or choose another engine in Settings.", "ne": "फोटो तयार हुन सकेन। कृपया फेरि प्रयास गर्नुहोस्, वा सेटिङमा अर्को इन्जिन छान्नुहोस्।" }
+  },
+  "text-done": {
+    "casual": { "en": "La, yo lekheko raichha.", "ne": "ल, यो लेखेको रैछ।" },
+    "friendly": { "en": "Here's what it says.", "ne": "यस्तो लेखिएको छ।" },
+    "formal": { "en": "Here is the text from your photo.", "ne": "हजुरको फोटोमा यस्तो लेखिएको छ।" }
+  },
+  "text-qr": {
+    "casual": { "en": "QR bhetiyo!", "ne": "QR भेटियो!" },
+    "friendly": { "en": "I found a QR code.", "ne": "QR कोड भेटियो।" },
+    "formal": { "en": "Your photo contains this QR code.", "ne": "हजुरको फोटोमा यो QR कोड छ।" }
+  },
+  "text-none": {
+    "casual": { "en": "Kehi padhna sakina. Ali najik bata khicha.", "ne": "केही पढ्न सकिनँ। अलि नजिकबाट खिच।" },
+    "friendly": { "en": "I couldn't read any text. Try a closer, sharper photo.", "ne": "अक्षर भेटिनँ। नजिकबाट सफा फोटो खिचेर हेर।" },
+    "formal": { "en": "No text was found. Please try a closer, sharper photo.", "ne": "अक्षर भेटिएन। कृपया नजिकबाट सफा फोटो प्रयोग गर्नुहोस्।" }
+  },
+  "text-failed": {
+    "casual": { "en": "Yo chalena. Net chha ki chhaina hera ta.", "ne": "यो चलेन। नेट छ कि छैन हेर त।" },
+    "friendly": { "en": "The reader could not start. Check your connection and try again.", "ne": "यो चलेन। इन्टरनेट हेरेर फेरि कोसिस गर।" },
+    "formal": { "en": "The reader could not start. Please check your connection and try again.", "ne": "यो चल्न सकेन। कृपया इन्टरनेट जाँचेर फेरि प्रयास गर्नुहोस्।" }
+  },
+  "pdf-done": {
+    "casual": { "en": "La, tayar!", "ne": "ल, तयार!" },
+    "friendly": { "en": "Your file is ready.", "ne": "फाइल तयार भयो।" },
+    "formal": { "en": "Your file is ready.", "ne": "हजुरको फाइल तयार छ।" }
+  },
+  "pdf-locked": {
+    "casual": { "en": "Yo PDF ma password chha. Pahila khola.", "ne": "यो PDF मा पासवर्ड छ। पहिला खोल।" },
+    "friendly": { "en": "This PDF is locked with a password. Remove the password first.", "ne": "यो PDF मा पासवर्ड छ। पहिले पासवर्ड हटाऊ।" },
+    "formal": { "en": "This PDF is locked with a password. Please remove it first.", "ne": "यो PDF मा पासवर्ड छ। कृपया पहिले हटाउनुहोस्।" }
+  },
+  "pdf-unreadable": {
+    "casual": { "en": "Yo PDF khulena yaar.", "ne": "यो PDF खुलेन यार।" },
+    "friendly": { "en": "I can't open that PDF. It may be damaged.", "ne": "यो PDF खुलेन। बिग्रिएको हुन सक्छ।" },
+    "formal": { "en": "This PDF can't be opened. It may be damaged.", "ne": "यो PDF खुल्न सकेन। फाइल बिग्रिएको हुन सक्छ।" }
+  },
+  "pdf-no-smaller": {
+    "casual": { "en": "Yo ta {from} mai thikka chha, yo bhanda sano hudaina.", "ne": "यो त {from} मै ठिक्क छ, योभन्दा सानो हुँदैन।" },
+    "friendly": { "en": "It's already as small as I can make it, {from}.", "ne": "यो {from} छ, योभन्दा सानो हुँदैन।" },
+    "formal": { "en": "This PDF is already {from} and could not be made smaller.", "ne": "यो PDF {from} छ, योभन्दा सानो हुन सकेन।" }
+  },
+  "game-start": {
+    "casual": { "en": "La aija, khelum!", "ne": "ल आइज, खेलौं!" },
+    "friendly": { "en": "Let's play.", "ne": "ल, खेलौं।" },
+    "formal": { "en": "Shall we play?", "ne": "हजुर, खेलौं।" }
+  },
+  "game-turn": {
+    "casual": { "en": "Tero palo.", "ne": "तेरो पालो।" },
+    "friendly": { "en": "Your turn.", "ne": "तिम्रो पालो।" },
+    "formal": { "en": "Your turn.", "ne": "हजुरको पालो।" }
+  },
+  "game-took": {
+    "casual": { "en": "Hehe, euta bakhra gayo!", "ne": "हेहे, एउटा बाख्रा गयो!" },
+    "friendly": { "en": "I took a goat.", "ne": "एउटा बाख्रा मारेँ।" },
+    "formal": { "en": "I have taken a goat.", "ne": "एउटा बाख्रा मारिदिएँ।" }
+  },
+  "game-ouch": {
+    "casual": { "en": "Aiya! Mero bakhra!", "ne": "ऐया! मेरो बाख्रा!" },
+    "friendly": { "en": "Ouch, you took a goat.", "ne": "ऐया, मेरो बाख्रा गयो।" },
+    "formal": { "en": "Well played, you took a goat.", "ne": "राम्रो चाल, मेरो बाख्रा गयो।" }
+  },
+  "game-won": {
+    "casual": { "en": "Lau, jityo ta! Feri khelum?", "ne": "लौ, जित्यो त! फेरि खेलौं?" },
+    "friendly": { "en": "You won! Nicely done.", "ne": "तिमीले जित्यौ! क्या राम्रो।" },
+    "formal": { "en": "You won. Very well played.", "ne": "हजुरले जित्नुभयो। निकै राम्रो।" }
+  },
+  "game-lost": {
+    "casual": { "en": "Maile jite! Ajhai sikna parchha.", "ne": "मैले जितेँ! अझै सिक्नुपर्छ।" },
+    "friendly": { "en": "I won this one. Try again?", "ne": "यो चोटि मैले जितेँ। फेरि खेलौं?" },
+    "formal": { "en": "I won this time. Would you like another game?", "ne": "यसपालि मैले जितेँ। फेरि खेलौं?" }
+  },
+  "game-draw": {
+    "casual": { "en": "Barabar bhayo yaar.", "ne": "बराबर भयो यार।" },
+    "friendly": { "en": "It's a draw.", "ne": "बराबरी भयो।" },
+    "formal": { "en": "The game is a draw.", "ne": "खेल बराबरी भयो।" }
   }
 }

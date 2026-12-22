@@ -1,5 +1,5 @@
 import type { ToolManifest } from '@badda/core';
-import { readPhoto } from './read';
+import { claimPhoto, readPhoto } from './read';
 
 export const manifest: ToolManifest = {
   id: 'photo',
@@ -17,6 +17,7 @@ export const manifest: ToolManifest = {
     'फोटो सानो गरिदेउ',
   ],
   engines: ['image-codec'],
+  claims: claimPhoto,
   readSlots: readPhoto,
   load: async () => import('./view'),
 };

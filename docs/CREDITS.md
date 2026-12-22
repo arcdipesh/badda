@@ -7,6 +7,10 @@ Third-party parts that ship inside the app.
 | [Preact](https://preactjs.com) and Signals | Screens | MIT |
 | [jSquash JPEG](https://github.com/jamsinclair/jSquash), built on MozJPEG | Photo compression | Apache-2.0; MozJPEG has its own BSD-style licence |
 | [jSquash WebP](https://github.com/jamsinclair/jSquash), built on libwebp | Saving WebP photos | Apache-2.0; libwebp is BSD-3-Clause |
+| [Tesseract.js](https://github.com/naptha/tesseract.js) with its Nepali and English data | Reading text | Apache-2.0; the data packages are marked MIT |
+| [jsQR](https://github.com/cozmo/jsQR) | QR codes | Apache-2.0 |
+| [pdf-lib](https://pdf-lib.js.org) | Making and joining PDFs | MIT |
+| [PDF.js](https://mozilla.github.io/pdf.js/) | Showing PDF pages | Apache-2.0; its image decoders carry their own licences in `pdfjs-dist/wasm` |
 | [Workbox](https://developer.chrome.com/docs/workbox) | Offline use | MIT |
 | [Baloo 2](https://github.com/EkType/Baloo2) by Ek Type | Headings | OFL-1.1 |
 | [Mukta](https://github.com/EkType/Mukta) by Ek Type | Text | OFL-1.1 |

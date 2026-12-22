@@ -1,17 +1,42 @@
 import { readFileSync } from 'node:fs';
 import preact from '@preact/preset-vite';
-import { defineConfig } from 'vite';
+import { defineConfig, type Plugin } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
 import root from '../../package.json' with { type: 'json' };
 
 // Preview with the live site's security policy, so the browser tests catch anything it blocks.
 const policy = readFileSync(new URL('./public/_headers', import.meta.url), 'utf8').match(/Content-Security-Policy: (.+)/)![1]!;
 
+/** Files that engines ask for by name, so they keep fixed addresses. */
+const from = (path: string) => new URL(`../../packages/engines/node_modules/${path}`, import.meta.url);
+const NAMED: Record<string, URL> = {
+  // PDF.js needs these when a page holds a JPEG 2000 or JBIG2 scan.
+  'pdfjs/openjpeg.wasm': from('pdfjs-dist/wasm/openjpeg.wasm'),
+  'pdfjs/jbig2.wasm': from('pdfjs-dist/wasm/jbig2.wasm'),
+  'pdfjs/qcms_bg.wasm': from('pdfjs-dist/wasm/qcms_bg.wasm'),
+  'ocr/eng.traineddata.gz': from('@tesseract.js-data/eng/4.0.0_best_int/eng.traineddata.gz'),
+  'ocr/nep.traineddata.gz': from('@tesseract.js-data/nep/4.0.0_best_int/nep.traineddata.gz'),
+};
+const namedFiles: Plugin = {
+  name: 'named-files',
+  configureServer(server) {
+    server.middlewares.use((request, response, next) => {
+      const file = NAMED[(request.url ?? '').slice(1).split('?')[0]!];
+      if (file) response.end(readFileSync(file));
+      else next();
+    });
+  },
+  generateBundle() {
+    for (const [fileName, path] of Object.entries(NAMED)) this.emitFile({ type: 'asset', fileName, source: readFileSync(path) });
+  },
+};
+
 export default defineConfig({
   preview: { headers: { 'Content-Security-Policy': policy } },
   define: { __VERSION__: JSON.stringify(root.version) },
   plugins: [
     preact(),
+    namedFiles,
     VitePWA({
       registerType: 'prompt',
       manifest: {
@@ -22,8 +47,8 @@ export default defineConfig({
         lang: 'en',
         start_url: '/',
         display: 'standalone',
-        background_color: '#ffb81c',
-        theme_color: '#ffb81c',
+        background_color: '#003893',
+        theme_color: '#003893',
         categories: ['utilities', 'productivity'],
         icons: [
           { src: '/icon-192.png', sizes: '192x192', type: 'image/png' },
@@ -31,12 +56,23 @@ export default defineConfig({
           { src: '/icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
         ],
       },
-      workbox: { globPatterns: ['**/*.{html,js,css,wasm,woff2,png}'], maximumFileSizeToCacheInBytes: 3_000_000 },
+      workbox: {
+        globPatterns: ['**/*.{html,js,mjs,css,wasm,woff2,png}'],
+        // Big engines are kept the first time they are used, not on the first visit.
+        globIgnores: ['**/tesseract*', 'assets/worker.min*', '**/pdf.worker*', 'assets/pdf.min*', 'pdfjs/**'],
+        maximumFileSizeToCacheInBytes: 3_000_000,
+        clientsClaim: true,
+        runtimeCaching: [{
+          urlPattern: ({ sameOrigin, url }) => sameOrigin && /^\/(assets|pdfjs|ocr)\//.test(url.pathname),
+          handler: 'CacheFirst',
+          options: { cacheName: 'engines', expiration: { maxEntries: 40 }, cacheableResponse: { statuses: [200] } },
+        }],
+      },
     }),
   ],
   resolve: { dedupe: ['preact', '@preact/signals'] },
   // jSquash finds its .wasm next to its own file, which pre-bundling would break.
-  optimizeDeps: { exclude: ['@jsquash/jpeg', '@jsquash/webp'] },
+  optimizeDeps: { exclude: ['@jsquash/jpeg', '@jsquash/webp', 'pdfjs-dist'] },
   worker: { format: 'es' },
   server: { fs: { allow: ['../..'] } },
 });

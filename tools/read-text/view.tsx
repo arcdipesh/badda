@@ -40,7 +40,7 @@ async function prepare(file: Blob, engines: EngineRunner) {
   return { image, blob };
 }
 
-export function View({ slots, opened, ctx, lang, say }: ToolViewProps) {
+export function View({ slots, opened, made, ctx, lang, say }: ToolViewProps) {
   const language = useSignal(String(slots.languages ?? 'both'));
   const text = useSignal<string | null>(null);
   const qr = useSignal<string | null>(null);
@@ -74,7 +74,10 @@ export function View({ slots, opened, ctx, lang, say }: ToolViewProps) {
         image: ready.blob, languages: CHOICES[language.value]!, onProgress: (done) => mine.signal.aborted || (progress.value = done),
       }, mine.signal);
       if (mine.signal.aborted) return;
-      if (value.text) text.value = value.text;
+      if (value.text) {
+        text.value = value.text;
+        hand(file.name);
+      }
       say(value.text ? 'text-done' : 'text-none');
     } catch (error) {
       if (mine.signal.aborted) return;
@@ -83,6 +86,13 @@ export function View({ slots, opened, ctx, lang, say }: ToolViewProps) {
     } finally {
       if (job.current === mine) progress.value = null;
     }
+  }
+
+  /** The text goes into the box, so the next request can be about it. */
+  const from = useRef('');
+  function hand(name = from.current) {
+    from.current = name;
+    made?.([new File([text.value ?? ''], `${name.replace(/\.[^.]+$/, '')}.txt`, { type: 'text/plain' })]);
   }
 
   async function copy() {
@@ -109,7 +119,7 @@ export function View({ slots, opened, ctx, lang, say }: ToolViewProps) {
       {text.value !== null && (
         <label class="field">
           <span>{TEXT.found[lang]}</span>
-          <textarea rows={12} value={text.value} onInput={(e) => { text.value = e.currentTarget.value; copied.value = false; }} />
+          <textarea rows={12} value={text.value} onInput={(e) => { text.value = e.currentTarget.value; copied.value = false; }} onChange={() => hand()} />
         </label>
       )}
       {text.value !== null && <p class="note">{TEXT.check[lang]}</p>}

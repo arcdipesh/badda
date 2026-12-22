@@ -2,8 +2,8 @@
   "greeting": {
     "mood": "ready",
     "casual": { "en": "La bhana, ke garnu paryo?", "ne": "ल भन, के गर्नु पर्‍यो?" },
-    "friendly": { "en": "Namaste! What do you need?", "ne": "नमस्ते! के चाहियो?" },
-    "formal": { "en": "How can I help you?", "ne": "हजुर, के सहयोग गरूँ?" }
+    "friendly": { "en": "Namaste! How can I help?", "ne": "नमस्ते! के गरिदिऊँ?" },
+    "formal": { "en": "Namaste! How may I help you?", "ne": "नमस्ते हजुर! के सहयोग गरौँ?" }
   },
   "open": {
     "mood": "explaining",
@@ -620,7 +620,7 @@
   "talk-hello": {
     "mood": "ready",
     "casual": { "en": "Namaste! Bhana, ke garidiu?", "ne": "नमस्ते! भन, के गरिदिऊँ?" },
-    "friendly": { "en": "Namaste! What do you need?", "ne": "नमस्ते! के चाहियो?" },
+    "friendly": { "en": "Namaste! How can I help?", "ne": "नमस्ते! के गरिदिऊँ?" },
     "formal": { "en": "Namaste! How can I help you?", "ne": "नमस्ते! के सहयोग गरौँ?" }
   },
   "talk-how": {
@@ -646,5 +646,11 @@
     "casual": { "en": "Hunchha ni! Aru kehi chha?", "ne": "हुन्छ नि! अरू केही छ?" },
     "friendly": { "en": "Any time. Anything else?", "ne": "स्वागत छ। अरू केही छ?" },
     "formal": { "en": "You are welcome. Is there anything else?", "ne": "स्वागत छ। अरू केही चाहिन्छ?" }
+  },
+  "photo-ready": {
+    "mood": "done",
+    "casual": { "en": "La, tayar bhayo! {to}.", "ne": "ल, तयार भयो! {to}।" },
+    "friendly": { "en": "Your photo is ready, {to}.", "ne": "फोटो तयार छ, {to}।" },
+    "formal": { "en": "Your photo is ready, {to}.", "ne": "तपाईंको फोटो तयार छ, {to}।" }
   }
 }

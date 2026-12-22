@@ -25,6 +25,27 @@ export type Capability = 'camera' | 'share' | 'online' | 'server';
 /** What a tool can start from when another app hands Badda a file. */
 export type FileKind = 'photo' | 'pdf' | 'table' | 'text' | 'office';
 
+/** What Badda can tell about the files in the box. Anything it could not see is left out. */
+export interface FileFacts {
+  kind: FileKind;
+  count: number;
+  /** Of the biggest one. */
+  bytes: number;
+  name: string;
+  /** "jpg", without the dot. */
+  end: string;
+  width?: number;
+  height?: number;
+  /** A photo of something written, such as a letter. */
+  written?: boolean;
+  /** See-through, as after removing the background. */
+  clear?: boolean;
+  /** How a table or a text starts. */
+  text?: string;
+  /** The tool that has just made it. */
+  after?: string;
+}
+
 /** A request that is already written. Pressing it does what typing it would do. */
 export interface QuickAction {
   label: Localized;
@@ -35,6 +56,8 @@ export interface QuickAction {
   many?: boolean;
   /** Also shown on the home page before there is a file. */
   home?: boolean;
+  /** How well it suits these files as the next step, 0 to 1. The best come first, and below 0.2 it is not offered. 0.5 when left out. */
+  when?: (about: FileFacts) => number;
 }
 
 export interface ToolManifest {

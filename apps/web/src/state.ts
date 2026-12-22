@@ -1,7 +1,7 @@
 import { computed, effect, signal } from '@preact/signals';
 import {
-  EngineHost, ToolRegistry, WITH_FILE, aboutFile, createCleaner, createRouter, createTalk, fileKind, plainlyOther, reply,
-  type EngineSlot, type Hearing, type QuickAction, type Lang, type Mood, type Register, type ReplyBank, type Slots, type ToolManifest,
+  EngineHost, ToolRegistry, WITH_FILE, aboutFile, createCleaner, createRouter, createTalk, fileKind, lookAt, outside, plainlyOther, reply, suggest,
+  type EngineSlot, type FileFacts, type FileKind, type Hearing, type QuickAction, type Lang, type Mood, type Register, type ReplyBank, type Slots, type ToolManifest,
 } from '@badda/core';
 import { adapters, engineConfig } from '@badda/engines';
 import { createWebPlatform } from '@badda/platform';
@@ -42,19 +42,30 @@ export const request = signal(0);
 /** The files that the next request is about: attached, dropped, pasted, from another app, or just made by a tool. */
 export const desk = signal<File[]>([]);
 const MOST = 20;
+/** What tools have made last. */
+export const results = signal<File[]>([]);
 /** Tools that can open all of these together. */
 export function able(files: File[]): ToolManifest[] {
   const kinds = files.map(fileKind);
   return tools.filter((tool) => kinds.length && (kinds.length === 1 || tool.opensMany) && kinds.every((kind) => kind && tool.opens?.includes(kind)));
 }
 export interface Quick { tool: ToolManifest; action: QuickAction }
-/** What can be done with these files, one press each. */
-export function quicks(files: File[]): Quick[] {
-  const kinds = files.map(fileKind);
-  return able(files).flatMap((tool) => (tool.quick ?? [])
-    .filter((q) => kinds.every((k) => !q.kinds || q.kinds.includes(k!)) && (q.many === undefined || q.many === files.length > 1))
-    .map((action) => ({ tool, action })));
-}
+/** What Badda has seen of the files in the box. Null while he looks. */
+const facts = signal<FileFacts | null>(null);
+/** The tool that made what is in the box. */
+let maker: string | undefined;
+let looking = 0;
+effect(() => {
+  const files = desk.value, mine = ++looking, after = files.length && files.every((f) => results.peek().includes(f)) ? maker : undefined;
+  facts.value = null;
+  if (!files.length) return;
+  const seen = (now: FileFacts | null) => { if (mine === looking && !facts.peek()) facts.value = now; };
+  void lookAt(files, after).then(seen);
+  // A huge photo takes a while. The suggestions come without it, and do not move once they are there.
+  setTimeout(() => seen(outside(files, after)), 900);
+});
+/** The next steps that suit the files in the box, best first. */
+export const next = computed<Quick[]>(() => (facts.value ? suggest(able(desk.value), facts.value, desk.value.map(fileKind) as FileKind[]) : []));
 /** Puts files in the box. On a tool that can open them they start right away. */
 export function attach(files: File[]) {
   const known = files.filter(fileKind).slice(0, MOST);
@@ -65,7 +76,7 @@ export function attach(files: File[]) {
   if (here && able(known).includes(here)) return openTool(here, slots.value, known);
   say('files-opened');
 }
-const toolOf = (at: string) => (at.startsWith('/t/') ? registry.get(at.slice(3).split('/')[0]!) : undefined);
+function toolOf(at: string) { return at.startsWith('/t/') ? registry.get(at.slice(3).split('/')[0]!) : undefined; }
 /** The files the tool on show was opened with. */
 export const opened = signal<File[] | undefined>(undefined);
 platform.onOpened((files) => {
@@ -249,9 +260,10 @@ export function runQuick({ tool, action }: Quick) {
   openTool(tool, tool.readSlots?.(query), desk.value.length ? desk.value : undefined);
 }
 /** A tool made something. The next request is about that, unless other files are put in the box. */
-export const results = signal<File[]>([]);
 export function made(files: File[]) {
-  desk.value = results.value = files.filter(fileKind);
+  maker = toolOf(path.value)?.id;
+  results.value = files.filter(fileKind);
+  desk.value = results.value;
 }
 
 export async function setEngine(slot: EngineSlot, id: string) {

@@ -13,7 +13,7 @@ export const manifest: ToolManifest = {
   opens: ['photo'],
   opensMany: true,
   quick: [
-    { label: { en: 'Clean up as a scan', ne: 'स्क्यान बनाऊ' }, say: 'document scan gara', home: true },
+    { label: { en: 'Clean up as a scan', ne: 'स्क्यान बनाऊ' }, say: 'document scan gara', home: true, when: ({ written, clear, after }) => (clear || after === 'cutout' ? 0 : written ? 0.98 : written === undefined ? 0.5 : 0.25) },
   ],
   examples: ['photo scan gara', 'document scan gara', 'kagaj scan garnu paryo', 'nagarikta scan garde', 'camscanner jasto scan', 'scan paper to pdf', 'form scan garera pdf banau', 'कागजात स्क्यान गर'],
   engines: ['scan-edges', 'image-codec', 'pdf-edit', 'heic'],

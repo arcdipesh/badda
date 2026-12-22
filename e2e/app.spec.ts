@@ -52,7 +52,7 @@ test('a slang request opens the land tool with the answer', async ({ page }) => 
   await expect(page.locator('.answer')).toHaveText('13,690 square feet');
   await page.goBack();
   await expect(page.getByRole('textbox', { name: 'Ask Badda' })).toBeVisible();
-  await expect(page.locator('.line')).toHaveText('Namaste! What do you need?');
+  await expect(page.locator('.line')).toHaveText('Namaste! How can I help?');
 });
 
 test('a request sent during a page change keeps its values', async ({ page }) => {

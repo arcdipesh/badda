@@ -1,7 +1,7 @@
 import { useSignal } from '@preact/signals';
 import { useEffect, useRef } from 'preact/hooks';
 import { PHOTO_TYPES, type ImageFormat, type Localized, type ToolViewProps } from '@badda/core';
-import { DownloadIcon, PhotoIcon, ShareIcon, SyncIcon } from '@badda/ui';
+import { DownloadIcon, PhotoIcon, RedoIcon, ShareIcon, SyncIcon } from '@badda/ui';
 import { TooSmallTarget, UnreadablePhoto, processPhoto, type Processed } from './run';
 
 const TEXT = {
@@ -13,6 +13,7 @@ const TEXT = {
   choose: { en: 'Choose a photo', ne: 'फोटो छान' },
   another: { en: 'Choose another photo', ne: 'अर्को फोटो छान' },
   again: { en: 'Apply again', ne: 'फेरि गर' },
+  turn: { en: 'Turn right', ne: 'दायाँ घुमाऊ' },
   save: { en: 'Save photo', ne: 'फोटो सेभ गर' },
   share: { en: 'Share photo', ne: 'फोटो पठाऊ' },
   bad: { en: 'Use a limit of 5 KB or more, and a width and height from 1 to 8000.', ne: 'सीमा ५ KB वा बढी, चौडाइ र उचाइ १ देखि ८००० सम्म राख।' },
@@ -38,11 +39,12 @@ const read = (text: string, min: number, max: number) => {
 const smaller = (file?: File) => [200, 100, 50, 20, 10].find((kb) => !file || file.size > kb * 1024 * 1.2) ?? 5;
 
 export function View({ slots, opened, made, ctx, lang, say }: ToolViewProps) {
-  const only = slots.width || slots.format;
+  const only = slots.width || slots.format || slots.turn;
   const limit = useSignal(String(slots.kb ?? (only ? '' : smaller(opened?.[0]))));
   const width = useSignal(String(slots.width ?? ''));
   const height = useSignal(String(slots.height ?? ''));
-  const format = useSignal((slots.format ?? 'image/jpeg') as ImageFormat);
+  const format = useSignal((slots.format ?? (slots.turn && opened?.[0] && opened[0].type in FORMATS ? opened[0].type : 'image/jpeg')) as ImageFormat);
+  const turn = useRef(Number(slots.turn ?? 0));
   const photo = useSignal<File | null>(null);
   const done = useSignal<{ file: File; url: string; info: Processed } | null>(null);
   const busy = useSignal(false);
@@ -66,21 +68,22 @@ export function View({ slots, opened, made, ctx, lang, say }: ToolViewProps) {
     const mine = (job.current = new AbortController());
     clear();
     photo.value = file;
-    if (kb && !w && !h && file.type === format.value && file.size <= kb * 1024) {
+    if (kb && !w && !h && !turn.current && file.type === format.value && file.size <= kb * 1024) {
       busy.value = false;
       return say('photo-small', { from: show(file.size) });
     }
     busy.value = true;
     say('photo-working');
     try {
-      const options = { format: format.value, maxBytes: kb && kb * 1024, width: w, height: h };
+      const options = { format: format.value, maxBytes: kb && kb * 1024, width: w, height: h, turn: turn.current };
       const info = await processPhoto(file, options, ctx.engines, mine.signal);
       if (mine.signal.aborted) return;
-      const name = `${file.name.replace(/\.[^.]+$/, '')}-badda.${FORMATS[options.format][1]}`;
+      const name = `${file.name.replace(/(-badda)*\.[^.]+$/, '')}-badda.${FORMATS[options.format][1]}`;
       const result = new File([info.value], name, { type: options.format });
       done.value = { file: result, url: URL.createObjectURL(result), info };
       made?.([result]);
-      say('photo-done', { from: show(file.size), to: show(result.size) });
+      // Smaller is only news when it was asked for.
+      say(kb && result.size < file.size ? 'photo-done' : 'photo-ready', { from: show(file.size), to: show(result.size) });
     } catch (error) {
       if (mine.signal.aborted) return;
       if (error instanceof UnreadablePhoto) {
@@ -97,7 +100,9 @@ export function View({ slots, opened, made, ctx, lang, say }: ToolViewProps) {
 
   async function choose() {
     const [file] = await ctx.platform.files.pick({ accept: PHOTO_TYPES });
-    if (file) await work(file);
+    if (!file) return;
+    turn.current = 0;
+    await work(file);
   }
 
   useEffect(() => { if (opened?.[0]) void work(opened[0]); }, []);
@@ -142,6 +147,7 @@ export function View({ slots, opened, made, ctx, lang, say }: ToolViewProps) {
       {!ok && <p class="problem" role="alert">{TEXT.bad[lang]}</p>}
       <div class="actions">
         {photo.value && <button disabled={busy.value || !ok} onClick={() => work(photo.value!)}><SyncIcon />{TEXT.again[lang]}</button>}
+        {photo.value && <button disabled={busy.value || !ok} onClick={() => { turn.current = (turn.current + 90) % 360; void work(photo.value!); }}><RedoIcon />{TEXT.turn[lang]}</button>}
         <button class={result ? '' : 'main'} disabled={busy.value || !ok} onClick={choose}><PhotoIcon />{(photo.value ? TEXT.another : TEXT.choose)[lang]}</button>
       </div>
       <p class="note">{TEXT.private[lang]}</p>

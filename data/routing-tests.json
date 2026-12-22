@@ -164,6 +164,11 @@
     {"say": "12 x 5 + 3", "tool": "calculator"}
   ],
   "withFile": [
+    {"say": "rotate", "file": "photo", "tool": "photo"},
+    {"say": "ghumaideu ta", "file": "photo", "tool": "photo"},
+    {"say": "passport size banau", "file": "photo", "tool": "photo"},
+    {"say": "turn this into a pdf", "file": "photo", "tool": "pdf"},
+    {"say": "turn the background white", "file": "photo", "tool": "cutout"},
     {"say": "badda board ma rakha", "file": "text", "tool": "board"},
     {"say": "yeslai 60 kb ma jhara", "file": "photo", "tool": "photo"},
     {"say": "aba pdf banau", "file": "photo", "tool": "pdf"},

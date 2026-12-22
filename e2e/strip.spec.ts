@@ -35,7 +35,7 @@ test('language and light or dark are one press away, and are remembered', async 
   await page.getByRole('button', { name: 'Switch to dark' }).click();
   expect(await back()).not.toBe(light);
   await page.getByRole('button', { name: 'नेपाली' }).click();
-  await expect(page.locator('.line')).toHaveText('नमस्ते! के चाहियो?');
+  await expect(page.locator('.line')).toHaveText('नमस्ते! के गरिदिऊँ?');
   await page.reload();
   await expect(page.getByRole('button', { name: 'उज्यालो बनाऊ' })).toBeVisible();
   expect(await back()).not.toBe(light);

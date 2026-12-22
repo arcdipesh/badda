@@ -29,7 +29,7 @@ Badda is a free place to get everyday things done in Nepal. The first builds cov
 
 | Pillar | State | Next |
 | --- | --- | --- |
-| Digital tools | Strong | Crop and rotate a photo; open Excel files |
+| Digital tools | Strong | Crop a photo by hand; open Excel files |
 | Badda Board | 2D built | Boards on other devices, dates on steps, then 3D |
 | Letters (nibedan) | Not built | **N1** Fill-in letters in proper Nepali, from one sentence, to PDF. Never shown as sent or official |
 | Government services (sarkari sewa) | Not built | **N2** Find the right office and its official site. Every link has a source and the date it was last checked |

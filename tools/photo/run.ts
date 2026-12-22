@@ -10,6 +10,8 @@ export interface PhotoOptions {
   /** With both, the photo is cropped around its centre to fill the exact size. */
   width?: number;
   height?: number;
+  /** Degrees to the right: 90, 180 or 270. Turned first, so the width and height are those of the turned photo. */
+  turn?: number;
 }
 export type Processed = Result<Blob> & { width: number; height: number };
 
@@ -21,9 +23,9 @@ const MAX_QUALITY = 92;
 const MAX_PIXELS = 16_000_000;
 
 export async function processPhoto(file: Blob, options: PhotoOptions, engines: EngineRunner, signal?: AbortSignal): Promise<Processed> {
-  const photo = await openPhoto(file, engines, signal).catch(() => {
+  const flat = await openPhoto(file, engines, signal).catch(() => {
     throw new UnreadablePhoto();
-  });
+  }), photo = options.turn ? await turned(flat, options.turn) : flat;
   try {
     const { format, maxBytes = Infinity } = options;
     for (const [width, height] of sizes(photo, options)) {
@@ -49,6 +51,18 @@ export async function processPhoto(file: Blob, options: PhotoOptions, engines: E
   } finally {
     photo.close();
   }
+}
+
+async function turned(photo: ImageBitmap, turn: number): Promise<ImageBitmap> {
+  // Big photos are reduced here already, for the phones that refuse a large canvas.
+  const side = turn % 180 !== 0, scale = Math.min(1, Math.sqrt(MAX_PIXELS / (photo.width * photo.height))), w = Math.round(photo.width * scale), h = Math.round(photo.height * scale);
+  const canvas = document.createElement('canvas'), paper = canvas.getContext('2d')!;
+  [canvas.width, canvas.height] = side ? [h, w] : [w, h];
+  paper.translate(canvas.width / 2, canvas.height / 2);
+  paper.rotate((turn * Math.PI) / 180);
+  paper.drawImage(photo, -w / 2, -h / 2, w, h);
+  photo.close();
+  return createImageBitmap(canvas);
 }
 
 function sizes(photo: ImageBitmap, { width, height, maxBytes }: PhotoOptions): [number, number][] {

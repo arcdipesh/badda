@@ -31,10 +31,10 @@ function Attached({ file }: { file: File }) {
 
 /** Where everything starts: words, voice and files. `docked` is the one that stays under a result, for the next request. */
 export function Box({ docked }: { docked?: boolean }) {
-  const text = useSignal(''), files = app.desk.value, here = app.path.value.split('/')[2];
+  const text = useSignal(''), files = app.desk.value;
   useEffect(() => stopListening, []);
   const pick = async () => app.attach(await app.platform.files.pick({ accept, multiple: true }));
-  const actions = files.length ? app.quicks(files).filter((q) => !docked || q.tool.id !== here).slice(0, 6) : [];
+  const actions = app.next.value;
   const starts = docked || files.length ? [] : app.tools.flatMap((tool) => (tool.quick ?? []).filter((q) => q.home).map((action) => ({ tool, action })));
 
   /** With no file yet, a file request first asks for one. */

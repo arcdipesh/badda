@@ -62,7 +62,7 @@ test('attach, paste and remove', async ({ page }) => {
   await expect(page.locator('.chips button')).toHaveText([/scan/i, /PDF/, /board/]);
   await page.getByRole('button', { name: 'Remove a.jpg' }).click();
   await expect(desk(page)).toHaveText(/b\.jpg/);
-  await expect(page.locator('.chips button').first()).toHaveText(/200 KB/);
+  await expect(page.locator('.chips button').first()).toHaveText(/scan/);
   await give(page, 'drop', ['song.mp3', 'audio/mpeg', Buffer.from('x')]);
   await expect(line(page)).toHaveText("I can't open that kind. Give me photos, PDF, CSV or text.");
   await expect(desk(page)).toHaveCount(1);
@@ -120,4 +120,39 @@ test('he answers when he is talked to', async ({ page }) => {
   await expect(page.locator('.picks button').first()).toBeVisible();
   await say(next(page), '1200 ma 13% jod');
   await expect(page.locator('.answer')).toContainText('1,356');
+});
+
+test('the suggestions follow the file, and what was just done to it', async ({ page }) => {
+  const chips = page.locator('.chips button'), fresh = async (...files: Given[]) => { await page.goto('/#/history'); await page.goto('/#/'); await give(page, 'drop', ...files); };
+  // A tall picture without writing, as from a phone.
+  const tall = Buffer.from(await page.evaluate(() => {
+    const canvas = document.createElement('canvas'), c = canvas.getContext('2d')!;
+    [canvas.width, canvas.height] = [900, 1200];
+    const sky = c.createLinearGradient(0, 0, 900, 1200);
+    sky.addColorStop(0, '#27578a'); sky.addColorStop(1, '#c78140');
+    c.fillStyle = sky; c.fillRect(0, 0, 900, 1200);
+    return canvas.toDataURL('image/png').split(',')[1]!;
+  }), 'base64');
+  await fresh(['me.png', 'image/png', tall]);
+  await expect(chips.nth(0)).toHaveText('Under 200 KB');
+  await expect(chips.nth(1)).toHaveText('Remove background');
+  await page.getByRole('button', { name: 'Passport size' }).click();
+  await expect(page.locator('.facts dd').first()).toHaveText('413 × 531');
+  await expect(line(page)).toHaveText(/^Your photo is ready/);
+  await expect(chips.first()).toBeVisible();
+  // It is that size now, so it is not offered again. Turning it is, by the same tool.
+  await expect(page.getByRole('button', { name: 'Passport size' })).toHaveCount(0);
+  await page.getByRole('button', { name: 'Turn it' }).click();
+  await expect(page.locator('.facts dd').first()).toHaveText('531 × 413');
+  await say(next(page), 'baya ghumau');
+  await expect(page.locator('.facts dd').first()).toHaveText('413 × 531');
+
+  await fresh(['IMG_1.heic', 'image/heic', readFileSync('e2e/fixtures/letter-on-table.heic')]);
+  await expect(chips.first()).toHaveText(/JPG|scan/);
+  await fresh(['marks.csv', 'text/csv', Buffer.from('name,mark\nRam,45\nSita,52\n')]);
+  await expect(chips).toHaveText([/Averages/, /board/, /link/]);
+  await fresh(['old.txt', 'text/plain', Buffer.from("g]kfnsf] ;+ljwfg cg';f/ ;/sf/n] of] lg0f{o u/]sf] xf] .")]);
+  await expect(chips.first()).toHaveText('Preeti to Unicode');
+  await fresh(['plan.txt', 'text/plain', Buffer.from('House\n  Land\n  Design\n')]);
+  await expect(chips.first()).toHaveText('Put on a board');
 });

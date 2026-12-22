@@ -32,9 +32,9 @@ test.describe('files from other apps', () => {
     await shareTo(page, [photo]);
     await expect(page.locator('.line')).toHaveText('Got it. What shall we do with it?');
     await expect(page.getByText('चिठी letter.jpg')).toBeVisible();
-    await expect(page.locator('.chips button')).toHaveText([/200 KB/, /background/i, /text/i, /scan/i, /pdf/i, /link/i]);
-    await page.locator('.chips button').first().click();
-    await expect(page.locator('.line')).toContainText('already only 151');
+    await expect(page.locator('.chips button')).toHaveText([/scan/i, /text/i, /pdf/i, /100 KB/, /Turn/, /link/i]);
+    await page.locator('.chips button').nth(3).click();
+    await expect(page.locator('.line')).toHaveText(/^Done\. 151\sKB is now \d+\sKB\.$/);
     expect(posted).toBe(0);
     // It is opened once, not again after a reload.
     await page.goto('/#/open');

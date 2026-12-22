@@ -18,7 +18,8 @@ Set `CHROMIUM_PATH` to use a browser that is already installed.
 | --- | --- |
 | `packages/core` | Nothing else from Badda |
 | `packages/engines`, `packages/platform` | `@badda/core` |
-| `tools/<id>` | `@badda/core`, Preact, its own files |
+| `packages/ui` | `lucide-preact` |
+| `tools/<id>` | `@badda/core`, `@badda/ui`, Preact, its own files |
 | `apps/web` | Everything |
 
 - Only `packages/platform` may use `navigator`, `localStorage`, `matchMedia` and similar.
@@ -29,7 +30,7 @@ Set `CHROMIUM_PATH` to use a browser that is already installed.
 
 ## Look
 
-Only blue, red and white, from the Nepal flag. Use the colour names at the top of `apps/web/src/style.css` and add no others. Red is for the one main action and for tigers.
+Read `brand/README.md` before you change anything people see. In short: three colours with no tints, solid blue for the one main action, crimson only for what cannot be undone, and icons only from `@badda/ui`. Never redraw or recolour the mascot or logo.
 
 ## Never
 

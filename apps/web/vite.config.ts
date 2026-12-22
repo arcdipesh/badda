@@ -4,8 +4,9 @@ import { defineConfig, type Plugin } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
 import root from '../../package.json' with { type: 'json' };
 
-// Preview with the live site's security policy, so the browser tests catch anything it blocks.
-const policy = readFileSync(new URL('./public/_headers', import.meta.url), 'utf8').match(/Content-Security-Policy: (.+)/)![1]!;
+// Preview with the live site's headers, so the browser tests catch anything they block.
+const [everyPage] = readFileSync(new URL('./public/_headers', import.meta.url), 'utf8').split(/\n(?=\S)/);
+const headers = Object.fromEntries([...everyPage!.matchAll(/^ {2}([\w-]+): (.+)$/gm)].map((m) => [m[1]!, m[2]!]));
 
 /** Files that engines ask for by name, so they keep fixed addresses. */
 const from = (path: string) => new URL(`../../packages/engines/node_modules/${path}`, import.meta.url);
@@ -14,6 +15,7 @@ const NAMED: Record<string, URL> = {
   'pdfjs/openjpeg.wasm': from('pdfjs-dist/wasm/openjpeg.wasm'),
   'pdfjs/jbig2.wasm': from('pdfjs-dist/wasm/jbig2.wasm'),
   'pdfjs/qcms_bg.wasm': from('pdfjs-dist/wasm/qcms_bg.wasm'),
+  'cutout/u2netp.onnx': new URL('../../packages/engines/models/u2netp.onnx', import.meta.url),
   'ocr/eng.traineddata.gz': from('@tesseract.js-data/eng/4.0.0_best_int/eng.traineddata.gz'),
   'ocr/nep.traineddata.gz': from('@tesseract.js-data/nep/4.0.0_best_int/nep.traineddata.gz'),
 };
@@ -32,7 +34,7 @@ const namedFiles: Plugin = {
 };
 
 export default defineConfig({
-  preview: { headers: { 'Content-Security-Policy': policy } },
+  preview: { headers },
   define: { __VERSION__: JSON.stringify(root.version) },
   plugins: [
     preact(),
@@ -47,7 +49,7 @@ export default defineConfig({
         lang: 'en',
         start_url: '/',
         display: 'standalone',
-        background_color: '#003893',
+        background_color: '#ffffff',
         theme_color: '#003893',
         categories: ['utilities', 'productivity'],
         icons: [
@@ -57,13 +59,13 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{html,js,mjs,css,wasm,woff2,png}'],
+        globPatterns: ['**/*.{html,js,mjs,css,wasm,woff2,png,svg}'],
         // Big engines are kept the first time they are used, not on the first visit.
-        globIgnores: ['**/tesseract*', 'assets/worker.min*', '**/pdf.worker*', 'assets/pdf.min*', 'pdfjs/**'],
+        globIgnores: ['**/tesseract*', 'assets/worker.min*', '**/pdf.worker*', 'assets/pdf.min*', 'pdfjs/**', 'cutout/**', 'assets/ort-*', 'assets/u2netp*'],
         maximumFileSizeToCacheInBytes: 3_000_000,
         clientsClaim: true,
         runtimeCaching: [{
-          urlPattern: ({ sameOrigin, url }) => sameOrigin && /^\/(assets|pdfjs|ocr)\//.test(url.pathname),
+          urlPattern: ({ sameOrigin, url }) => sameOrigin && /^\/(assets|pdfjs|ocr|cutout)\//.test(url.pathname),
           handler: 'CacheFirst',
           options: { cacheName: 'engines', expiration: { maxEntries: 40 }, cacheableResponse: { statuses: [200] } },
         }],
@@ -72,7 +74,7 @@ export default defineConfig({
   ],
   resolve: { dedupe: ['preact', '@preact/signals'] },
   // jSquash finds its .wasm next to its own file, which pre-bundling would break.
-  optimizeDeps: { exclude: ['@jsquash/jpeg', '@jsquash/webp', 'pdfjs-dist'] },
+  optimizeDeps: { exclude: ['@jsquash/jpeg', '@jsquash/webp', 'pdfjs-dist', 'onnxruntime-web'] },
   worker: { format: 'es' },
   server: { fs: { allow: ['../..'] } },
 });

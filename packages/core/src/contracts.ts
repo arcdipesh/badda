@@ -27,6 +27,12 @@ export interface ToolManifest {
   id: string;
   phase: 1 | 2 | 3;
   title: Localized;
+  /** One or two words for the button on the home screen. */
+  label: Localized;
+  /** From @badda/ui. */
+  icon: ComponentType<{ size?: number }>;
+  /** Place on the home screen, lowest first. */
+  order: number;
   summary: Localized;
   /** Phrases people type. They train the router AND test it. The first is shown as a hint. */
   examples: string[];
@@ -69,6 +75,7 @@ export interface EngineIO {
   'image-codec': { in: ImageEncodeInput; out: Blob };
   arithmetic: { in: { expression: string }; out: ArithmeticAnswer };
   ocr: { in: OcrInput; out: { text: string; /** 0 to 100 */ confidence: number } };
+  cutout: { in: { image: ImageData }; out: CutoutMask };
   qr: { in: { image: ImageData }; out: string | null };
   'pdf-edit': { in: PdfEdit; out: Uint8Array };
   'pdf-render': { in: PdfRenderInput; out: PdfPage };
@@ -92,6 +99,13 @@ export interface ImageEncodeInput {
   quality: number;
 }
 export type ImageFormat = 'image/jpeg' | 'image/png' | 'image/webp';
+
+/** How likely each point belongs to the subject, 0 to 1. Usually smaller than the photo and stretched over it. */
+export interface CutoutMask {
+  mask: Float32Array;
+  width: number;
+  height: number;
+}
 
 export type OcrLanguage = 'nep' | 'eng';
 export interface OcrInput {
@@ -191,6 +205,8 @@ export interface DeviceInfo {
   gpu: boolean;
   saveData: boolean;
   standalone: boolean;
+  /** Such as "ne-NP". */
+  language: string;
 }
 
 export interface Platform {

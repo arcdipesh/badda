@@ -1,9 +1,13 @@
 import type { ToolManifest } from '@badda/core';
+import { ReadTextIcon } from '@badda/ui';
 
 export const manifest: ToolManifest = {
   id: 'read-text',
   phase: 1,
   title: { en: 'Read text from a photo', ne: 'फोटोबाट अक्षर निकाल्ने' },
+  label: { en: 'Read text', ne: 'अक्षर' },
+  icon: ReadTextIcon,
+  order: 30,
   summary: { en: 'Printed Nepali and English, and QR codes', ne: 'छापिएको नेपाली र अंग्रेजी, र QR कोड' },
   examples: ['photo bata text nikala', 'photo ko akshar copy gara', 'qr code scan', 'ocr nepali', 'read text from image', 'yo qr ma k chha', 'फोटोबाट अक्षर निकाल'],
   engines: ['ocr', 'qr'],

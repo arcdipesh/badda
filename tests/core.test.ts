@@ -1,5 +1,6 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { ToolRegistry, convertLand, reply, toBighaParts, toRopaniParts, type ReplyBank } from '@badda/core';
+import { MOODS, ToolRegistry, convertLand, reply, toBighaParts, toRopaniParts, type ReplyBank } from '@badda/core';
 import replies from '../data/replies.json';
 import { loadManifests } from './helpers';
 
@@ -36,13 +37,22 @@ describe('registry', () => {
   });
 });
 
+it('every mood has its drawing, in the three brand colours', () => {
+  for (const mood of MOODS) {
+    const drawing = readFileSync(`brand/mascot/${mood}.svg`, 'utf8');
+    const colours = new Set((drawing.match(/#[0-9a-f]{3,6}\b/gi) ?? []).map((c) => c.toUpperCase()));
+    expect([...colours].every((c) => ['#003893', '#FFFFFF', '#DC143C'].includes(c)), mood).toBe(true);
+  }
+});
+
 describe("Badda's lines", () => {
   const bank: ReplyBank = replies;
   it('fill in values', () => {
-    expect(reply(bank, 'photo-done', 'casual', 'en', { from: '2 MB', to: '190 KB' })).toBe('Sakyo! 2 MB bata 190 KB.');
+    expect(reply(bank, 'photo-done', 'casual', 'en', { from: '2 MB', to: '190 KB' })).toBe('La, bhayo! 2 MB bata 190 KB.');
   });
   it('exist in every register and language, with the same placeholders', () => {
     for (const [key, entry] of Object.entries(bank)) {
+      expect(MOODS, key).toContain(entry.mood);
       const lines = (['casual', 'friendly', 'formal'] as const).flatMap((r) => [entry[r].en, entry[r].ne]);
       const holes = lines.map((l) => (l.match(/\{\w+\}/g) ?? []).sort().join());
       expect(lines.every(Boolean), key).toBe(true);

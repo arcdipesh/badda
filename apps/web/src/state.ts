@@ -1,7 +1,7 @@
 import { computed, effect, signal } from '@preact/signals';
 import {
   EngineHost, ToolRegistry, createCleaner, createRouter, reply,
-  type EngineSlot, type Lang, type Register, type Slots, type ToolManifest,
+  type EngineSlot, type Lang, type Mood, type Register, type ReplyBank, type Slots, type ToolManifest,
 } from '@badda/core';
 import { adapters, engineConfig } from '@badda/engines';
 import { createWebPlatform } from '@badda/platform';
@@ -21,11 +21,14 @@ const ask = createRouter(engines, createCleaner(lexicon), tools);
 
 /* ---- the one state store ---- */
 
-const savedLang = platform.settings.get('lang');
+const savedLang = platform.settings.get('lang') ?? platform.device.language.slice(0, 2);
 export const lang = signal<Lang>(savedLang === 'ne' ? 'ne' : 'en');
 export const register = signal<Register>('friendly');
 export const line = signal<{ key: string; values?: Record<string, string> }>({ key: 'greeting' });
 export const spoken = computed(() => reply(replies, line.value.key, register.value, lang.value, line.value.values));
+export const mood = computed(() => (replies as ReplyBank)[line.value.key]!.mood as Mood);
+/** The request on show, in the person's own words. Null when they opened a tool by its button. */
+export const asked = signal<string | null>(null);
 export const choices = signal<ToolManifest[] | null>(null);
 export const slots = signal<Slots>({});
 /** Changes with every request, so asking again reopens the tool with new values. */
@@ -42,7 +45,7 @@ for (const slot of engines.slots()) {
 const saved = platform.settings.get('recent');
 /** The last few requests, kept only on this device. */
 export const recent = signal<string[]>(saved ? saved.split('\n').filter(Boolean) : []);
-const remember = (raw: string) => setRecent([raw, ...recent.value.filter((r) => r !== raw)].slice(0, 5));
+const remember = (raw: string) => setRecent([raw, ...recent.value.filter((r) => r !== raw)].slice(0, 20));
 export function setRecent(list: string[]) {
   recent.value = list;
   platform.settings.set('recent', list.join('\n'));
@@ -60,6 +63,8 @@ addEventListener('hashchange', () => {
   if (!opening) {
     slots.value = {};
     choices.value = null;
+    asked.value = null;
+    register.value = 'friendly';
     say(path.value.startsWith('/t/') ? 'open' : 'greeting');
   }
   opening = false;
@@ -67,7 +72,9 @@ addEventListener('hashchange', () => {
 });
 
 export function say(key: string, values?: Record<string, string>) {
-  line.value = { key, values };
+  // An engine that cannot load without internet is not broken, only out of reach.
+  const offline = key === 'engine-failed' && !platform.capabilities().has('online');
+  line.value = offline ? { key: 'offline' } : { key, values };
 }
 
 export function openTool(tool: ToolManifest, withSlots: Slots = {}) {
@@ -75,17 +82,21 @@ export function openTool(tool: ToolManifest, withSlots: Slots = {}) {
   choices.value = null;
   request.value++;
   say('open');
-  const target = `#/t/${tool.id}`;
-  if (location.hash !== target) {
-    opening = true;
-    location.hash = target;
-  }
+  go(`#/t/${tool.id}`);
+}
+
+/** Moves to a page without the reset that a plain link gives. */
+function go(hash: string) {
+  if (location.hash === hash) return;
+  opening = true;
+  location.hash = hash;
 }
 
 export async function submit(raw: string) {
   if (!raw.trim()) return;
   const route = await ask(raw);
   register.value = route.query.register;
+  asked.value = raw.trim();
   if (route.kind === 'open') {
     remember(raw.trim());
     return openTool(route.tool, route.tool.readSlots?.(route.query));
@@ -93,6 +104,7 @@ export async function submit(raw: string) {
   choices.value = route.kind === 'choose' ? route.tools : tools;
   slots.value = {};
   say(route.kind);
+  go('#/which');
   pending = route.query;
 }
 

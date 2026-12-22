@@ -11,6 +11,9 @@ Third-party parts that ship inside the app.
 | [jsQR](https://github.com/cozmo/jsQR) | QR codes | Apache-2.0 |
 | [pdf-lib](https://pdf-lib.js.org) | Making and joining PDFs | MIT |
 | [PDF.js](https://mozilla.github.io/pdf.js/) | Showing PDF pages | Apache-2.0; its image decoders carry their own licences in `pdfjs-dist/wasm` |
+| [U²-Netp](https://github.com/xuebinqin/U-2-Net) | Removing backgrounds | Apache-2.0 |
+| [ONNX Runtime Web](https://github.com/microsoft/onnxruntime) | Running the model | MIT |
+| [Lucide](https://lucide.dev) | Icons | ISC |
 | [Workbox](https://developer.chrome.com/docs/workbox) | Offline use | MIT |
 | [Baloo 2](https://github.com/EkType/Baloo2) by Ek Type | Headings | OFL-1.1 |
 | [Mukta](https://github.com/EkType/Mukta) by Ek Type | Text | OFL-1.1 |

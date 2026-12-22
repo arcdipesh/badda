@@ -1,3 +1,5 @@
+<img src="brand/mascot/ready.svg" alt="Badda greeting you with a namaste" width="220">
+
 # Badda
 
 Handy tools for Nepal that run on your own phone or computer. Ask in English, Nepali or slang:
@@ -5,11 +7,11 @@ Handy tools for Nepal that run on your own phone or computer. Ask in English, Ne
 > oi badda 8 aana lai ropani ma badla ta
 
 - **Private.** Files are handled on the device and never uploaded.
-- **Offline.** After one visit, Badda works without internet. Reading text and opening PDFs need one online use first.
+- **Offline.** After one visit, Badda works without internet. Reading text, opening PDFs and removing backgrounds need one online use first.
 - **Same input, same answer.** No LLM. Every result names the engine that made it.
 - **One app everywhere.** Android, iPhone, desktop and any modern browser.
 
-Today Badda handles photos, PDFs, printed text and QR codes, sums, land and everyday units, Nepali dates, and a game of Bagh-Chal. [docs/STATUS.md](docs/STATUS.md) says what works today and [docs/PLAN.md](docs/PLAN.md) says what comes next.
+Today Badda handles photos, backgrounds, PDFs, printed text and QR codes, sums, land and everyday units, Nepali dates, and a game of Bagh-Chal. [docs/STATUS.md](docs/STATUS.md) says what works today and [docs/PLAN.md](docs/PLAN.md) says what comes next.
 
 ## Run it
 
@@ -36,7 +38,9 @@ pnpm e2e
 | `packages/engines/` | The libraries behind the tools, one folder per slot |
 | `packages/core/` | Contracts, slang cleaner, router, engine host, land units |
 | `packages/platform/` | The only code that knows which device it is on |
+| `packages/ui/` | Icons |
 | `apps/web/` | The app shell |
+| `brand/` | Mascot, logo and the rules for using them |
 | `data/` | Slang, Badda's lines, test phrases |
 
 ## Contribute
@@ -45,4 +49,4 @@ Slang and reply lines need no coding: see [CONTRIBUTING.md](CONTRIBUTING.md). AI
 
 ## Licence
 
-[Apache-2.0](LICENSE). Third-party parts are listed in [docs/CREDITS.md](docs/CREDITS.md).
+The code is [Apache-2.0](LICENSE). The Badda name, logo and mascot are not: see [brand/README.md](brand/README.md). Third-party parts are listed in [docs/CREDITS.md](docs/CREDITS.md).

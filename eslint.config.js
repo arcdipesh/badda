@@ -26,7 +26,10 @@ export default ts.config(
     rules: deny(
       { group: ['../*'], message: 'A tool may not reach outside its folder. Shared code belongs in packages/core.' },
       { group: ['@badda/engines', '@badda/platform', '@badda/web'], message: 'Tools use ctx.engines and ctx.platform, never an engine or device directly.' },
+      { group: ['lucide-preact'], message: 'Import icons from @badda/ui.' },
       { group: ['@jsquash/*'], message: 'Libraries live behind an engine slot in packages/engines.' }),
   },
+  { files: ['packages/ui/src/**'], rules: deny({ group: ['@badda/*', '**/apps/**', '**/tools/**'], message: 'UI imports no other part of Badda.' }) },
+  { files: ['apps/**'], rules: deny({ group: ['lucide-preact'], message: 'Import icons from @badda/ui.' }) },
   { files: ['scripts/**'], rules: { 'no-restricted-globals': 'off' } },
 );

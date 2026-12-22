@@ -31,7 +31,11 @@
     {"say": "pdf sano banau", "tool": "pdf"},
     {"say": "2 ota pdf merge", "tool": "pdf"},
     {"say": "bagh chal khelne ho", "tool": "bagh-chal"},
-    {"say": "badda game khelum na", "tool": "bagh-chal"}
+    {"say": "badda game khelum na", "tool": "bagh-chal"},
+    {"say": "badda yesko bg hataideu ta", "tool": "cutout"},
+    {"say": "hajur yo photo ko background hataidinuhos", "tool": "cutout"},
+    {"say": "make background white", "tool": "cutout"},
+    {"say": "फोटोको ब्याकग्राउन्ड हटाउ", "tool": "cutout"}
   ],
   "notOpen": [
     "",
@@ -64,6 +68,8 @@
     {"say": "pdf compress garde", "tool": "pdf", "slots": {"task": "shrink"}},
     {"say": "duita pdf jod", "tool": "pdf", "slots": {"task": "join"}},
     {"say": "pdf ko page split", "tool": "pdf", "slots": {"task": "pick"}},
-    {"say": "ma bagh khelchhu", "tool": "bagh-chal", "slots": {"side": "tiger"}}
+    {"say": "ma bagh khelchhu", "tool": "bagh-chal", "slots": {"side": "tiger"}},
+    {"say": "photo ma seto background rakha", "tool": "cutout", "slots": {"background": "white"}},
+    {"say": "bg hataideu", "tool": "cutout", "slots": {}}
   ]
 }

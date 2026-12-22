@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { EngineHost, type EngineConfig, type GameRules } from '@badda/core';
 import { adapters, engineConfig } from '@badda/engines';
 import { LINES, START, moves, play, rules, winner, type Move, type State } from '../tools/bagh-chal/rules';
+import { kept, place, refineMask } from '../tools/cutout/refine';
 import { readPages } from '../tools/pdf/read';
 import { phone } from './helpers';
 
@@ -81,3 +82,31 @@ for (const engine of adapters.filter((a) => a.slot === 'game-ai')) {
     });
   });
 }
+
+describe('cutting out a subject', () => {
+  // A dark square on a light ground, with a mask that is blurry and slightly too big.
+  const side = 200, inside = (x: number, y: number) => x >= 60 && x < 140 && y >= 60 && y < 140;
+  const photo = { data: new Uint8ClampedArray(side * side * 4), width: side, height: side };
+  for (let y = 0; y < side; y++) for (let x = 0; x < side; x++) photo.data.set(inside(x, y) ? [40, 20, 20, 255] : [220, 225, 230, 255], (y * side + x) * 4);
+  const mask = Float32Array.from({ length: 2500 }, (_, i) => {
+    const far = Math.max(Math.abs((i % 50) - 24.5), Math.abs(Math.floor(i / 50) - 24.5));
+    return Math.min(1, Math.max(0, (12 - far) / 3));
+  });
+  const solid = refineMask(photo, { mask, width: 50, height: 50 });
+  const at = (x: number, y: number) => solid[y * side + x]!;
+
+  it('snaps a rough mask to the real edge', () => {
+    expect(at(100, 100)).toBeGreaterThan(250);
+    expect(at(63, 100)).toBeGreaterThan(200);
+    expect(at(56, 100)).toBeLessThan(90);
+    expect(at(10, 10)).toBe(0);
+    expect(kept(solid)).toBeCloseTo(0.16, 1);
+  });
+  it('puts it on nothing, or on a colour', () => {
+    const clear = place(photo, solid, null), white = place(photo, solid, [255, 255, 255]);
+    expect(clear[3]).toBe(0);
+    expect(clear[(100 * side + 100) * 4 + 3]).toBeGreaterThan(250);
+    expect([...white.slice(0, 4)]).toEqual([255, 255, 255, 255]);
+    expect(white[(100 * side + 100) * 4]).toBeLessThan(45);
+  });
+});

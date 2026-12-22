@@ -1,6 +1,6 @@
 # Status
 
-Last updated 22 Dec 2026, version 2026.12.6. Current step: finishing Foundations while the first Phase 1 tools are built.
+Last updated 22 Dec 2026, version 2026.12.7. Current step: finishing Foundations while the first Phase 1 tools are built.
 
 | Plan | State | Left to do |
 | --- | --- | --- |
@@ -11,13 +11,15 @@ Last updated 22 Dec 2026, version 2026.12.6. Current step: finishing Foundations
 | P1 Photo, recent requests | Built, except HEIC | HEIC needs libheif, which is LGPL: maintainer decision |
 | P2 Read text, Scan | Reading text and QR codes works. Photos become a PDF | Find page edges and straighten a scan; try real photos of forms |
 | P3 PDF, Share links | PDF tool built | Encrypted share links; a 50-page PDF on a real phone |
+| P4 Background removal | Built | Time it on a real phone: the goal is under 5 s. On a 2-core test machine it takes about 3 s, plus 3 s to start the first time |
 | P5 Sums, units, dates | Built | Review by a second person |
 | P6 Bagh-Chal | Built, three levels | Players needed: is hard hard enough, and quick enough on a cheap phone? |
-| Look and mascot | Blue, red and white in place | Mascot drawings from the maintainer, one per mood |
+| Brand | Mascot, logo, icons and screens in place | Nepali wordmark; check the look on real phones |
 
 ## What works today
 
 - **Read text:** printed Nepali and English, and QR codes
+- **Remove a background:** clear, white, blue, red or any colour
 - **PDF:** photos to PDF, join, pick pages, make smaller, pages to photos
 - **Bagh-Chal:** as goats or tigers, with undo
 - **Photo:** size limit, exact pixels, JPG, PNG and WebP
@@ -26,11 +28,12 @@ Last updated 22 Dec 2026, version 2026.12.6. Current step: finishing Foundations
 - **Nepali dates:** BS to AD and back, 2000 to 2089 BS, with the weekday
 - **Land units:** ropani and bigha systems, square metres and feet
 - Requests in English, romanized Nepali and Devanagari, with buttons when Badda is unsure
-- Recent requests, English and Nepali screens, light and dark, offline after one visit
+- History, English and Nepali screens, light and dark, offline after one visit
 
 ## Known limits
 
 - Text reading downloads about 9 MB the first time. It is made for print, not handwriting.
+- Background removal downloads about 9 MB the first time. It keeps one main subject and can leave scraps of a busy background.
 - "Make smaller" turns PDF pages into pictures, so their text can no longer be selected.
 - Firefox opens a saved WebP photo in a new tab. Not yet checked by hand whether it also lands in Downloads.
 - PDFs with a password must be unlocked first.

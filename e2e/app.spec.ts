@@ -25,7 +25,9 @@ async function makePhoto(page: Page, width: number, height: number): Promise<Buf
 }
 
 async function ask(page: Page, text: string) {
-  await page.getByRole('textbox', { name: /Badda/ }).first().fill(text);
+  const tabs = page.getByRole('navigation');
+  await tabs.getByRole('link', { name: 'Home' }).click();
+  await page.getByRole('textbox', { name: 'Ask Badda' }).fill(text);
   await page.keyboard.press('Enter');
 }
 
@@ -44,25 +46,31 @@ test('a slang request opens the land tool with the answer', async ({ page }) => 
   await expect(page.getByRole('heading', { name: 'Land units' })).toBeVisible();
   await expect(page.locator('.answer')).toHaveText('0.5 ropani');
   await expect(page.locator('.line')).toHaveText('La, yo hera.');
+  await expect(page.locator('.asked')).toHaveText('oi badda 8 aana lai ropani ma badla ta');
+  await expect(page.locator('.mascot')).toHaveAttribute('data-mood', 'explaining');
   await ask(page, '2 ropani 8 aana lai sq ft');
   await expect(page.locator('.answer')).toHaveText('13,690 square feet');
   await page.goBack();
-  await expect(page.getByRole('heading', { name: 'Tools' })).toBeVisible();
+  await expect(page.getByRole('textbox', { name: 'Ask Badda' })).toBeVisible();
+  await expect(page.locator('.line')).toHaveText('Namaste! What do you need?');
 });
 
 test('an unclear request gets buttons, not a guess', async ({ page }) => {
   await ask(page, 'photo of my jagga');
   await expect(page.locator('.picks')).toContainText('Land units');
+  await expect(page.locator('.mascot')).toHaveAttribute('data-mood', 'not-sure');
   expect(await page.locator('.picks button').count()).toBeGreaterThan(1);
   await page.locator('.picks').getByRole('button', { name: 'Land units' }).click();
   await expect(page.locator('.answer')).toBeVisible();
 });
 
 test('the whole app switches to Nepali and remembers it', async ({ page }) => {
-  await page.getByRole('button', { name: 'नेपाली' }).click();
-  await expect(page.getByRole('heading', { name: 'साधनहरू' })).toBeVisible();
+  await page.getByRole('link', { name: 'Settings' }).click();
+  await page.getByLabel('Language').selectOption('ne');
+  await expect(page.getByRole('heading', { name: 'सेटिङ' })).toBeVisible();
   await page.reload();
-  await expect(page.getByRole('heading', { name: 'साधनहरू' })).toBeVisible();
+  await page.getByRole('link', { name: 'होम' }).click();
+  await expect(page.getByRole('link', { name: 'जग्गा' })).toBeVisible();
   await expect(page.locator('html')).toHaveAttribute('lang', 'ne');
 });
 
@@ -71,7 +79,6 @@ for (const [id, name] of [['jsquash', 'jSquash'], ['canvas', 'Browser']] as cons
   test(`photo compression meets the limit with the ${name} engine`, async ({ page }) => {
     await page.getByRole('link', { name: 'Settings' }).click();
     await page.getByLabel('Photo engine').selectOption(id);
-    await page.getByRole('link', { name: 'Badda', exact: true }).click();
     await ask(page, 'photo compress garde 100kb');
     await expect(page.getByLabel('Size limit in KB')).toHaveValue('100');
 
@@ -119,7 +126,7 @@ test('everything works offline after one visit', async ({ page, context, browser
 });
 
 test('nothing runs off the side of the screen', async ({ page }) => {
-  for (const at of ['/#/', '/#/t/land-units', '/#/t/photo', '/#/t/calculator', '/#/t/units', '/#/t/dates', '/#/t/pdf', '/#/t/read-text', '/#/t/bagh-chal', '/#/settings']) {
+  for (const at of ['/#/', '/#/t/land-units', '/#/t/photo', '/#/t/calculator', '/#/t/units', '/#/t/dates', '/#/t/pdf', '/#/t/read-text', '/#/t/bagh-chal', '/#/t/cutout', '/#/history', '/#/settings']) {
     await page.goto(at);
     await expect(page.getByRole('heading').first()).toBeVisible();
     const over = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
@@ -164,11 +171,11 @@ for (const [type, start] of [['png', [0x89, 0x50, 0x4e]], ['webp', [0x52, 0x49, 
 
 test('recent requests come back and can be cleared', async ({ page }) => {
   await ask(page, '3 pathi kati litre');
-  await page.getByRole('link', { name: 'Badda', exact: true }).click();
+  await page.getByRole('link', { name: 'History' }).click();
   await page.reload();
   await page.getByRole('button', { name: '3 pathi kati litre' }).click();
   await expect(page.locator('.answer')).toHaveText('13.6379 litres');
-  await page.getByRole('link', { name: 'Badda', exact: true }).click();
-  await page.getByRole('button', { name: 'Clear' }).click();
-  await expect(page.getByRole('heading', { name: 'Recent' })).toHaveCount(0);
+  await page.getByRole('link', { name: 'History' }).click();
+  await page.getByRole('button', { name: 'Delete history' }).click();
+  await expect(page.getByText('Nothing here yet.')).toBeVisible();
 });

@@ -142,6 +142,56 @@ test('a broken PDF is explained', async ({ page }) => {
   await expect(page.locator('.line')).toHaveText("I can't open that PDF. It may be damaged.");
 });
 
+test('a background is removed, then swapped for a colour', async ({ page }) => {
+  test.setTimeout(120_000);
+  await page.goto('/#/t/cutout');
+  // A plain red mug on a pale table: one clear subject.
+  const buffer = Buffer.from((await page.evaluate(() => {
+    const canvas = document.createElement('canvas');
+    [canvas.width, canvas.height] = [900, 700];
+    const paper = canvas.getContext('2d')!;
+    const wall = paper.createLinearGradient(0, 0, 0, 700);
+    wall.addColorStop(0, '#dfe7ec');
+    wall.addColorStop(1, '#b9c4c9');
+    paper.fillStyle = wall;
+    paper.fillRect(0, 0, 900, 700);
+    paper.lineWidth = 34;
+    paper.strokeStyle = '#a3231c';
+    paper.beginPath();
+    paper.ellipse(610, 370, 70, 95, 0, 0, 7);
+    paper.stroke();
+    const mug = paper.createLinearGradient(300, 0, 600, 0);
+    mug.addColorStop(0, '#c9342a');
+    mug.addColorStop(1, '#8c1a14');
+    paper.fillStyle = mug;
+    paper.beginPath();
+    paper.roundRect(310, 200, 290, 340, 40);
+    paper.fill();
+    return canvas.toDataURL('image/png');
+  })).split(',')[1]!, 'base64');
+  await choose(page, 'Choose a photo', { name: 'mug.png', mimeType: 'image/png', buffer });
+  await expect(page.locator('.photo img')).toBeVisible({ timeout: 90_000 });
+  await expect(page.locator('.mascot')).toHaveAttribute('data-mood', 'done');
+  const dots = () => page.locator('.photo img').evaluate(async (img: HTMLImageElement) => {
+    await img.decode();
+    const canvas = document.createElement('canvas');
+    [canvas.width, canvas.height] = [img.naturalWidth, img.naturalHeight];
+    const paper = canvas.getContext('2d')!;
+    paper.drawImage(img, 0, 0);
+    return [[20, 20], [880, 680], [450, 370]].map(([x, y]) => [...paper.getImageData(x!, y!, 1, 1).data]);
+  });
+  const [corner, other, middle] = await dots();
+  expect(corner![3]).toBeLessThan(20);
+  expect(other![3]).toBeLessThan(20);
+  expect(middle![3]).toBeGreaterThan(235);
+
+  await page.getByLabel('New background').selectOption('white');
+  await expect.poll(async () => (await dots())[0]!.every((v) => v > 245)).toBe(true);
+  const saving = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Save photo' }).click();
+  expect((await saving).suggestedFilename()).toBe('mug-cutout.jpg');
+});
+
 test('text reading works offline after its first use', async ({ page, context, browserName }) => {
   test.skip(browserName !== 'chromium', 'Playwright can only take service workers offline in Chromium');
   test.setTimeout(120_000);
@@ -158,4 +208,15 @@ test('text reading works offline after its first use', async ({ page, context, b
   await context.setOffline(true);
   await page.reload();
   await read('Pokhara');
+});
+
+test('without internet, a tool that was never used says so', async ({ page, context, browserName }) => {
+  test.skip(browserName !== 'chromium', 'Playwright can only take service workers offline in Chromium');
+  await page.goto('/');
+  await page.evaluate(async () => { await navigator.serviceWorker.ready; });
+  await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true);
+  await context.setOffline(true);
+  await page.goto('/#/t/read-text');
+  await choose(page, 'Choose a photo', { name: 'a.png', mimeType: 'image/png', buffer: await picture(page, ['hello']) });
+  await expect(page.locator('.mascot')).toHaveAttribute('data-mood', 'offline', { timeout: 30_000 });
 });

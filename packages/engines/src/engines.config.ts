@@ -9,6 +9,7 @@ export const engineConfig: EngineConfig = {
   'image-codec': { default: 'jsquash', fallback: ['jsquash', 'canvas'] },
   arithmetic: { default: 'exact', fallback: [] },
   ocr: { default: 'tesseract', fallback: [] },
+  cutout: { default: 'u2netp', fallback: [] },
   qr: { default: 'jsqr', fallback: [] },
   'pdf-edit': { default: 'pdf-lib', fallback: [] },
   'pdf-render': { default: 'pdfjs', fallback: [] },

@@ -1,7 +1,7 @@
 import { readdirSync } from 'node:fs';
 import type { DeviceInfo, ToolManifest } from '@badda/core';
 
-export const phone: DeviceInfo = { kind: 'android', memoryGB: 4, gpu: false, saveData: false, standalone: false };
+export const phone: DeviceInfo = { kind: 'android', memoryGB: 4, gpu: false, saveData: false, standalone: false, language: 'en' };
 
 /** Loads every tools/<folder>/manifest.ts, the same way the app does. */
 export async function loadManifests(): Promise<Record<string, ToolManifest>> {

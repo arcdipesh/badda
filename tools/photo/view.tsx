@@ -1,6 +1,7 @@
 import { useSignal } from '@preact/signals';
 import { useEffect, useRef } from 'preact/hooks';
 import type { ImageFormat, Localized, ToolViewProps } from '@badda/core';
+import { DownloadIcon, PhotoIcon, ShareIcon, SyncIcon } from '@badda/ui';
 import { TooSmallTarget, UnreadablePhoto, processPhoto, type Processed } from './run';
 
 const TEXT = {
@@ -25,7 +26,7 @@ const FORMATS: Record<ImageFormat, [name: string, ending: string]> = {
 };
 
 const show = (bytes: number) =>
-  bytes < 1024 * 1024 ? `${Math.max(1, Math.round(bytes / 1024))} KB` : `${(bytes / 1024 / 1024).toFixed(1)} MB`;
+  bytes < 1024 * 1024 ? `${Math.max(1, Math.round(bytes / 1024))}\u00a0KB` : `${(bytes / 1024 / 1024).toFixed(1)}\u00a0MB`;
 /** Undefined for an empty box, NaN for a bad value. */
 const read = (text: string, min: number, max: number) => {
   if (!text.trim()) return undefined;
@@ -127,10 +128,10 @@ export function View({ slots, ctx, lang, say }: ToolViewProps) {
         </figure>
       )}
       <div class="actions">
-        {result && <button class="main" onClick={() => ctx.platform.files.save(result.file)}>{TEXT.save[lang]}</button>}
-        {result && ctx.platform.share && <button onClick={() => ctx.platform.share!([result.file])}>{TEXT.share[lang]}</button>}
-        {photo.value && <button disabled={busy.value || !ok} onClick={() => work(photo.value!)}>{TEXT.again[lang]}</button>}
-        <button class={result ? '' : 'main'} disabled={busy.value || !ok} onClick={choose}>{(photo.value ? TEXT.another : TEXT.choose)[lang]}</button>
+        {result && <button class="main" onClick={() => ctx.platform.files.save(result.file)}><DownloadIcon />{TEXT.save[lang]}</button>}
+        {result && ctx.platform.share && <button onClick={() => ctx.platform.share!([result.file])}><ShareIcon />{TEXT.share[lang]}</button>}
+        {photo.value && <button disabled={busy.value || !ok} onClick={() => work(photo.value!)}><SyncIcon />{TEXT.again[lang]}</button>}
+        <button class={result ? '' : 'main'} disabled={busy.value || !ok} onClick={choose}><PhotoIcon />{(photo.value ? TEXT.another : TEXT.choose)[lang]}</button>
       </div>
       <p class="note">{TEXT.private[lang]}</p>
     </>

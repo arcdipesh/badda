@@ -1,7 +1,10 @@
 import { signal, useSignal } from '@preact/signals';
 import { useEffect } from 'preact/hooks';
+import type { ComponentChildren, ComponentType } from 'preact';
 import type { Localized, Tool, ToolManifest } from '@badda/core';
+import { BackIcon, DeleteIcon, HistoryIcon, HomeIcon, InstallIcon, SendIcon, SettingsIcon, SyncIcon } from '@badda/ui';
 import { registerSW } from 'virtual:pwa-register';
+import { Badda, Line, Wordmark } from './badda';
 import * as app from './state';
 import { T } from './strings';
 
@@ -10,88 +13,79 @@ const t = (text: Localized) => text[app.lang.value];
 const updateReady = signal(false);
 const applyUpdate = registerSW({ onNeedRefresh: () => (updateReady.value = true) });
 
+const TABS: [path: string, label: Localized, icon: ComponentType<{ size?: number }>][] = [
+  ['/', T.home, HomeIcon], ['/history', T.history, HistoryIcon], ['/settings', T.settings, SettingsIcon],
+];
+
 export function App() {
   const path = app.path.value;
   const tool = path.startsWith('/t/') ? app.registry.get(path.slice(3)) : undefined;
   return (
-    <>
-      <header class="bar">
-        <a class="name" href="#/">Badda</a>
-        <nav>
-          <button class="plain" lang={app.lang.value === 'en' ? 'ne' : 'en'} onClick={() => (app.lang.value = app.lang.value === 'en' ? 'ne' : 'en')}>
-            {t(T.otherLanguage)}
-          </button>
-          <a href="#/settings">{t(T.settings)}</a>
-        </nav>
-      </header>
-      {updateReady.value && (
-        <p class="update" role="status">{t(T.update)} <button onClick={() => applyUpdate(true)}>{t(T.reload)}</button></p>
-      )}
+    <div class="shell">
       <main>
-        {path === '/' ? <Home /> : path === '/settings' ? <Settings /> : tool ? <ToolPage key={tool.id} tool={tool} /> : <Missing />}
+        {updateReady.value && (
+          <p class="update" role="status">{t(T.update)} <button onClick={() => applyUpdate(true)}><SyncIcon />{t(T.reload)}</button></p>
+        )}
+        {path === '/which' && app.choices.value ? <Which choices={app.choices.value} />
+          : path === '/' || path === '/which' ? <Home />
+          : path === '/history' ? <History />
+          : path === '/settings' ? <Settings />
+          : tool ? <ToolPage key={tool.id} tool={tool} />
+          : <><h1>{t(T.missing)}</h1><p><a href="#/">{t(T.home)}</a></p></>}
       </main>
+      <nav class="tabs" aria-label={t(T.main)}>
+        <a class="brand" href="#/" tabIndex={-1} aria-hidden="true"><Wordmark /></a>
+        {TABS.map(([to, label, Icon]) => (
+          <a key={to} href={`#${to}`} aria-current={path === to ? 'page' : undefined}><span><Icon size={24} /></span>{t(label)}</a>
+        ))}
+      </nav>
+    </div>
+  );
+}
+
+const Asked = () => (app.asked.value ? <p class="asked">{app.asked.value}</p> : null);
+
+function Home() {
+  const text = useSignal('');
+  return (
+    <>
+      <header class="hello">
+        <h1><Line /></h1>
+        <Badda />
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            void app.submit(text.value);
+          }}
+        >
+          <input
+            type="text" enterKeyHint="go" autocomplete="off" aria-label={t(T.ask)} placeholder={t(T.hint)}
+            value={text.value} onInput={(e) => (text.value = e.currentTarget.value)}
+          />
+          <button aria-label={t(T.send)}><SendIcon /></button>
+        </form>
+      </header>
+      <h2 class="hidden">{t(T.tools)}</h2>
+      <ul class="tools">
+        {app.tools.map(({ id, label, title, icon: Icon }) => (
+          <li key={id}><a href={`#/t/${id}`} title={t(title)}><Icon size={36} />{t(label)}</a></li>
+        ))}
+      </ul>
     </>
   );
 }
 
-/** Tools whose first example is shown under the box. */
-const SUGGESTED = app.tools.slice(0, 3).map((tool) => tool.id);
-
-/** Everything Badda says comes out of this bubble. */
-function Bubble({ big }: { big?: boolean }) {
-  const text = useSignal('');
-  return (
-    <section class={big ? 'bubble big' : 'bubble'}>
-      <p class="line" role="status">{app.spoken.value}</p>
-      <form
-        class="ask"
-        onSubmit={(e) => {
-          e.preventDefault();
-          void app.submit(text.value);
-        }}
-      >
-        <input
-          type="text" enterKeyHint="go" autocomplete="off" aria-label={t(T.ask)} placeholder={t(T.ask)}
-          value={text.value} onInput={(e) => (text.value = e.currentTarget.value)}
-        />
-        <button>{t(T.go)}</button>
-      </form>
-      {app.choices.value ? (
-        <div class="picks">
-          {app.choices.value.map((c) => <button key={c.id} onClick={() => app.pickChoice(c)}>{t(c.title)}</button>)}
-        </div>
-      ) : big && (
-        <div class="picks">
-          {SUGGESTED.map((id) => app.registry.get(id)!).map((c) => (
-            <button key={c.id} onClick={() => { text.value = c.examples[0]!; void app.submit(c.examples[0]!); }}>{c.examples[0]}</button>
-          ))}
-        </div>
-      )}
-    </section>
-  );
-}
-
-function Home() {
+function Which({ choices }: { choices: ToolManifest[] }) {
   return (
     <>
-      <Bubble big />
-      <h1>{t(T.tools)}</h1>
-      <ul class="tools">
-        {app.tools.map((tool) => (
-          <li key={tool.id}>
-            <a href={`#/t/${tool.id}`}><strong>{t(tool.title)}</strong><span>{t(tool.summary)}</span></a>
-          </li>
-        ))}
+      <Asked />
+      <section class="which">
+        <Badda />
+        <h1><Line /></h1>
+      </section>
+      <ul class="picks">
+        {choices.map((c) => <li key={c.id}><button onClick={() => app.pickChoice(c)}><c.icon size={30} />{t(c.title)}</button></li>)}
       </ul>
-      {app.recent.value.length > 0 && (
-        <>
-          <h1>{t(T.recent)}</h1>
-          <div class="actions">
-            {app.recent.value.map((r) => <button key={r} onClick={() => app.submit(r)}>{r}</button>)}
-            <button class="plain" onClick={() => app.setRecent([])}>{t(T.clear)}</button>
-          </div>
-        </>
-      )}
     </>
   );
 }
@@ -110,14 +104,38 @@ function ToolPage({ tool }: { tool: ToolManifest }) {
   const View = loaded.value?.View;
   return (
     <>
-      <Bubble />
-      <h1>{t(tool.title)}</h1>
-      {failed.value && <p class="problem" role="alert">{t(T.failed)} <button onClick={load}>{t(T.retry)}</button></p>}
+      <Title back>{t(tool.title)}</Title>
+      <Asked />
+      <section class="says"><Badda /><Line /></section>
+      {failed.value && <p class="problem" role="alert">{t(T.failed)} <button onClick={load}><SyncIcon />{t(T.retry)}</button></p>}
       {View && (
         <View
           key={app.request.value} slots={app.slots.value} lang={app.lang.value} say={app.say}
           ctx={{ engines: app.engines, platform: app.platform }}
         />
+      )}
+    </>
+  );
+}
+
+const Title = ({ back, children }: { back?: boolean; children: ComponentChildren }) => (
+  <div class="title">
+    {back && <a class="icon" href="#/" aria-label={t(T.back)}><BackIcon /></a>}
+    <h1>{children}</h1>
+  </div>
+);
+
+function History() {
+  return (
+    <>
+      <Title>{t(T.history)}</Title>
+      {!app.recent.value.length ? <p>{t(T.noHistory)}</p> : (
+        <>
+          <ul class="picks">
+            {app.recent.value.map((r) => <li key={r}><button onClick={() => app.submit(r)}><HistoryIcon size={24} />{r}</button></li>)}
+          </ul>
+          <div class="actions"><button class="danger" onClick={() => app.setRecent([])}><DeleteIcon />{t(T.clear)}</button></div>
+        </>
       )}
     </>
   );
@@ -129,7 +147,7 @@ function Settings() {
   useEffect(() => platform.install.onChange(() => (canInstall.value = platform.install.prompt())), []);
   return (
     <>
-      <h1>{t(T.settings)}</h1>
+      <Title>{t(T.settings)}</Title>
       <div class="fields">
         <label class="field">
           <span>{t(T.language)}</span>
@@ -141,7 +159,7 @@ function Settings() {
       </div>
       <h2>{t(T.install)}</h2>
       {platform.device.standalone ? <p>{t(T.installed)}</p>
-        : canInstall.value ? <div class="actions"><button class="main" onClick={() => canInstall.value?.()}>{t(T.install)}</button></div>
+        : canInstall.value ? <div class="actions"><button class="main" onClick={() => canInstall.value?.()}><InstallIcon />{t(T.install)}</button></div>
         : <p>{t(platform.device.kind === 'ios' ? T.installIos : T.installOther)}</p>}
       <h2>{t(T.engines)}</h2>
       <p>{t(T.enginesHelp)}</p>
@@ -154,12 +172,9 @@ function Settings() {
         </label>
       </div>
       <h2>{t(T.about)}</h2>
+      <Wordmark />
       <p>{t(T.privacy)}</p>
       <p>{t(T.version)} {__VERSION__}. <a href="https://github.com/arcdipesh/badda">{t(T.source)}</a></p>
     </>
   );
-}
-
-function Missing() {
-  return <><h1>{t(T.missing)}</h1><p><a href="#/">{t(T.home)}</a></p></>;
 }

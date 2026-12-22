@@ -16,6 +16,7 @@ function readDevice(): DeviceInfo {
     memoryGB: nav.deviceMemory,
     gpu: 'gpu' in nav,
     saveData: nav.connection?.saveData ?? false,
+    language: nav.language || 'en',
     standalone: nav.standalone ?? matchMedia('(display-mode: standalone)').matches,
   };
 }

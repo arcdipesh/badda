@@ -14,18 +14,18 @@ Then add a phrase that uses it to `data/routing-tests.json`, so it keeps working
 
 ## Change what Badda says (no coding)
 
-Edit `data/replies.json`. Every line exists in three registers (`casual`, `friendly`, `formal`) and two languages. Keep the `{placeholders}`. Badda may understand crude words but never says them.
+Edit `data/replies.json`. Every line exists in three registers (`casual`, `friendly`, `formal`) and two languages. Keep the `{placeholders}`. `mood` picks the drawing that goes with the line. Badda may understand crude words but never says them.
 
 ## Add a tool
 
 1. Create `tools/<id>/` with `manifest.ts` and `view.tsx`. `tools/units/` is a small example.
-2. Export `manifest`, with an `id` equal to the folder name and at least three `examples`, including Nepali ones.
+2. Export `manifest`, with a short `label`, an `icon` from `@badda/ui`, an `order` on the home screen, an `id` equal to the folder name and at least three `examples`, including Nepali ones.
 3. Export `View` from `view.tsx`. It receives `slots`, `lang`, `say` and `ctx`.
 4. Add new phrases to `data/routing-tests.json` and a browser test to `e2e/`.
 
 If the tool can recognise a phrase by its shape, such as a date or a sum, add `claims` to the manifest.
 
-That is all: the app finds the folder by itself. A tool may import only `@badda/core`, Preact and its own files. For anything heavy, ask an engine slot: `ctx.engines.run('image-codec', ...)`.
+That is all: the app finds the folder by itself. A tool may import only `@badda/core`, `@badda/ui`, Preact and its own files. For anything heavy, ask an engine slot: `ctx.engines.run('image-codec', ...)`.
 
 ## Add or swap an engine
 
@@ -38,5 +38,7 @@ That is all: the app finds the folder by itself. A tool may import only `@badda/
 A new slot also needs its input and output types in `EngineIO` (`packages/core/src/contracts.ts`), a line in `engines.config.ts` and its own tests. Leave `fallback` empty for math and statistics, because they must never switch engines silently.
 
 Allowed licences: Apache-2.0, MIT, BSD, ISC, MPL-2.0 and OFL for fonts. Ask before using LGPL. GPL, AGPL and non-commercial licences are not accepted.
+
+Big files such as models go in `packages/engines/models/`, with their source, licence and checksum in the README there.
 
 By contributing you agree that your work is licensed under Apache-2.0.

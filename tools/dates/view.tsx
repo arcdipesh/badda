@@ -3,6 +3,7 @@ import {
   BS_LAST_YEAR, adToBs, bsToAd, weekday,
   type CalendarDate, type Lang, type Localized, type ToolViewProps,
 } from '@badda/core';
+import { DatesIcon } from '@badda/ui';
 import { AD_NAMES, BS_NAMES, DAYS } from './months';
 
 type Calendar = 'bs' | 'ad';
@@ -93,7 +94,7 @@ export function View({ slots, lang }: ToolViewProps) {
           {bs.year > (adToBs(now)?.year ?? BS_LAST_YEAR) && <p class="note">{TEXT.ahead[lang]}</p>}
         </>
       )}
-      <div class="actions"><button onClick={() => set('ad', today())}>{TEXT.today[lang]}</button></div>
+      <div class="actions"><button onClick={() => set('ad', today())}><DatesIcon />{TEXT.today[lang]}</button></div>
     </>
   );
 }

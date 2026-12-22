@@ -1,127 +1,176 @@
 {
   "greeting": {
+    "mood": "ready",
     "casual": { "en": "Oi! Ke garnu paryo?", "ne": "ओइ! के गर्नु पर्‍यो?" },
-    "friendly": { "en": "What do you need done?", "ne": "के काम गरिदिऊँ?" },
+    "friendly": { "en": "Namaste! What do you need?", "ne": "नमस्ते! के चाहियो?" },
     "formal": { "en": "How can I help you?", "ne": "हजुर, के सहयोग गरूँ?" }
   },
   "open": {
+    "mood": "explaining",
     "casual": { "en": "La, yo hera.", "ne": "ल, यो हेर।" },
     "friendly": { "en": "Here you go.", "ne": "यहाँ छ।" },
     "formal": { "en": "Certainly, here it is.", "ne": "हजुर, यहाँ छ।" }
   },
   "choose": {
+    "mood": "not-sure",
     "casual": { "en": "Pura bujhina yaar. Kun chai?", "ne": "पूरा बुझिनँ यार। कुन चाहिँ?" },
-    "friendly": { "en": "I'm not sure which one you mean. Pick one.", "ne": "कुन भनेको बुझिनँ। एउटा छान।" },
+    "friendly": { "en": "Which one did you mean?", "ne": "कुन भनेको?" },
     "formal": { "en": "I'm not certain what you need. Please choose one.", "ne": "कुन चाहिएको हो, कृपया छान्नुहोस्।" }
   },
   "none": {
+    "mood": "not-sure",
     "casual": { "en": "Yo ta malai aaudaina, ahile lai.", "ne": "यो त मलाई आउँदैन, अहिलेलाई।" },
     "friendly": { "en": "I can't do that one yet. Here's what I can do.", "ne": "यो अहिले आउँदैन। म यति गर्न सक्छु।" },
     "formal": { "en": "I'm not able to do that yet. These are available.", "ne": "यो सुविधा अहिले छैन। यी उपलब्ध छन्।" }
   },
   "photo-working": {
+    "mood": "working",
     "casual": { "en": "Ek chin parkha...", "ne": "एक छिन पर्ख..." },
     "friendly": { "en": "Working on it...", "ne": "गर्दै छु..." },
     "formal": { "en": "One moment, please...", "ne": "एक छिन पर्खनुहोस्..." }
   },
   "photo-done": {
-    "casual": { "en": "Sakyo! {from} bata {to}.", "ne": "सकियो! {from} बाट {to}।" },
+    "mood": "done",
+    "casual": { "en": "La, bhayo! {from} bata {to}.", "ne": "ल, भयो! {from} बाट {to}।" },
     "friendly": { "en": "Done. {from} is now {to}.", "ne": "भयो। {from} बाट {to} भयो।" },
     "formal": { "en": "Your photo is ready: {from} reduced to {to}.", "ne": "हजुरको फोटो तयार छ: {from} बाट {to}।" }
   },
   "photo-small": {
+    "mood": "explaining",
     "casual": { "en": "Yo ta paila nai sano chha, {from} matra.", "ne": "यो त पहिले नै सानो छ, {from} मात्र।" },
     "friendly": { "en": "It's already only {from}, so I left it alone.", "ne": "यो पहिले नै {from} मात्र छ, त्यसैले छोइनँ।" },
     "formal": { "en": "This photo is already {from}, so it was left unchanged.", "ne": "यो फोटो पहिले नै {from} छ, त्यसैले परिवर्तन गरिएन।" }
   },
   "photo-unreadable": {
+    "mood": "sorry",
     "casual": { "en": "Yo file khulena. JPG ki PNG de na.", "ne": "यो फाइल खुलेन। JPG कि PNG दे न।" },
     "friendly": { "en": "I can't open that file. Try a JPG, PNG or WebP photo.", "ne": "यो फाइल खुलेन। JPG, PNG वा WebP फोटो छान।" },
     "formal": { "en": "This file can't be opened. Please choose a JPG, PNG or WebP photo.", "ne": "यो फाइल खुलेन। कृपया JPG, PNG वा WebP फोटो छान्नुहोस्।" }
   },
   "photo-failed": {
+    "mood": "sorry",
     "casual": { "en": "Tyati sano ta bhayena. Ali thulo size rakha.", "ne": "त्यति सानो त भएन। अलि ठूलो साइज राख।" },
     "friendly": { "en": "I couldn't get it that small. Try a larger size limit.", "ne": "त्यति सानो भएन। अलि ठूलो साइज राख।" },
     "formal": { "en": "The photo could not be made that small. Please allow a larger size.", "ne": "त्यति सानो हुन सकेन। कृपया अलि ठूलो साइज राख्नुहोस्।" }
   },
   "photo-broken": {
+    "mood": "sorry",
     "casual": { "en": "Kehi bigriyo yaar. Feri try gara.", "ne": "केही बिग्रियो यार। फेरि ट्राई गर।" },
     "friendly": { "en": "Something went wrong with that photo. Try again, or choose another engine in Settings.", "ne": "यो फोटोमा केही बिग्रियो। फेरि कोसिस गर, वा सेटिङमा अर्को इन्जिन छान।" },
     "formal": { "en": "The photo could not be processed. Please try again, or choose another engine in Settings.", "ne": "फोटो तयार हुन सकेन। कृपया फेरि प्रयास गर्नुहोस्, वा सेटिङमा अर्को इन्जिन छान्नुहोस्।" }
   },
   "text-done": {
+    "mood": "done",
     "casual": { "en": "La, yo lekheko raichha.", "ne": "ल, यो लेखेको रैछ।" },
     "friendly": { "en": "Here's what it says.", "ne": "यस्तो लेखिएको छ।" },
     "formal": { "en": "Here is the text from your photo.", "ne": "हजुरको फोटोमा यस्तो लेखिएको छ।" }
   },
   "text-qr": {
+    "mood": "done",
     "casual": { "en": "QR bhetiyo!", "ne": "QR भेटियो!" },
     "friendly": { "en": "I found a QR code.", "ne": "QR कोड भेटियो।" },
     "formal": { "en": "Your photo contains this QR code.", "ne": "हजुरको फोटोमा यो QR कोड छ।" }
   },
   "text-none": {
+    "mood": "sorry",
     "casual": { "en": "Kehi padhna sakina. Ali najik bata khicha.", "ne": "केही पढ्न सकिनँ। अलि नजिकबाट खिच।" },
     "friendly": { "en": "I couldn't read any text. Try a closer, sharper photo.", "ne": "अक्षर भेटिनँ। नजिकबाट सफा फोटो खिचेर हेर।" },
     "formal": { "en": "No text was found. Please try a closer, sharper photo.", "ne": "अक्षर भेटिएन। कृपया नजिकबाट सफा फोटो प्रयोग गर्नुहोस्।" }
   },
-  "text-failed": {
-    "casual": { "en": "Yo chalena. Net chha ki chhaina hera ta.", "ne": "यो चलेन। नेट छ कि छैन हेर त।" },
-    "friendly": { "en": "The reader could not start. Check your connection and try again.", "ne": "यो चलेन। इन्टरनेट हेरेर फेरि कोसिस गर।" },
-    "formal": { "en": "The reader could not start. Please check your connection and try again.", "ne": "यो चल्न सकेन। कृपया इन्टरनेट जाँचेर फेरि प्रयास गर्नुहोस्।" }
-  },
   "pdf-done": {
+    "mood": "done",
     "casual": { "en": "La, tayar!", "ne": "ल, तयार!" },
     "friendly": { "en": "Your file is ready.", "ne": "फाइल तयार भयो।" },
     "formal": { "en": "Your file is ready.", "ne": "हजुरको फाइल तयार छ।" }
   },
   "pdf-locked": {
+    "mood": "sorry",
     "casual": { "en": "Yo PDF ma password chha. Pahila khola.", "ne": "यो PDF मा पासवर्ड छ। पहिला खोल।" },
     "friendly": { "en": "This PDF is locked with a password. Remove the password first.", "ne": "यो PDF मा पासवर्ड छ। पहिले पासवर्ड हटाऊ।" },
     "formal": { "en": "This PDF is locked with a password. Please remove it first.", "ne": "यो PDF मा पासवर्ड छ। कृपया पहिले हटाउनुहोस्।" }
   },
   "pdf-unreadable": {
+    "mood": "sorry",
     "casual": { "en": "Yo PDF khulena yaar.", "ne": "यो PDF खुलेन यार।" },
     "friendly": { "en": "I can't open that PDF. It may be damaged.", "ne": "यो PDF खुलेन। बिग्रिएको हुन सक्छ।" },
     "formal": { "en": "This PDF can't be opened. It may be damaged.", "ne": "यो PDF खुल्न सकेन। फाइल बिग्रिएको हुन सक्छ।" }
   },
   "pdf-no-smaller": {
+    "mood": "explaining",
     "casual": { "en": "Yo ta {from} mai thikka chha, yo bhanda sano hudaina.", "ne": "यो त {from} मै ठिक्क छ, योभन्दा सानो हुँदैन।" },
     "friendly": { "en": "It's already as small as I can make it, {from}.", "ne": "यो {from} छ, योभन्दा सानो हुँदैन।" },
     "formal": { "en": "This PDF is already {from} and could not be made smaller.", "ne": "यो PDF {from} छ, योभन्दा सानो हुन सकेन।" }
   },
   "game-start": {
+    "mood": "ready",
     "casual": { "en": "La aija, khelum!", "ne": "ल आइज, खेलौं!" },
     "friendly": { "en": "Let's play.", "ne": "ल, खेलौं।" },
     "formal": { "en": "Shall we play?", "ne": "हजुर, खेलौं।" }
   },
   "game-turn": {
+    "mood": "thinking",
     "casual": { "en": "Tero palo.", "ne": "तेरो पालो।" },
     "friendly": { "en": "Your turn.", "ne": "तिम्रो पालो।" },
     "formal": { "en": "Your turn.", "ne": "हजुरको पालो।" }
   },
   "game-took": {
+    "mood": "done",
     "casual": { "en": "Hehe, euta bakhra gayo!", "ne": "हेहे, एउटा बाख्रा गयो!" },
     "friendly": { "en": "I took a goat.", "ne": "एउटा बाख्रा मारेँ।" },
     "formal": { "en": "I have taken a goat.", "ne": "एउटा बाख्रा मारिदिएँ।" }
   },
   "game-ouch": {
+    "mood": "sorry",
     "casual": { "en": "Aiya! Mero bakhra!", "ne": "ऐया! मेरो बाख्रा!" },
     "friendly": { "en": "Ouch, you took a goat.", "ne": "ऐया, मेरो बाख्रा गयो।" },
     "formal": { "en": "Well played, you took a goat.", "ne": "राम्रो चाल, मेरो बाख्रा गयो।" }
   },
   "game-won": {
+    "mood": "won",
     "casual": { "en": "Lau, jityo ta! Feri khelum?", "ne": "लौ, जित्यो त! फेरि खेलौं?" },
     "friendly": { "en": "You won! Nicely done.", "ne": "तिमीले जित्यौ! क्या राम्रो।" },
     "formal": { "en": "You won. Very well played.", "ne": "हजुरले जित्नुभयो। निकै राम्रो।" }
   },
   "game-lost": {
+    "mood": "done",
     "casual": { "en": "Maile jite! Ajhai sikna parchha.", "ne": "मैले जितेँ! अझै सिक्नुपर्छ।" },
     "friendly": { "en": "I won this one. Try again?", "ne": "यो चोटि मैले जितेँ। फेरि खेलौं?" },
     "formal": { "en": "I won this time. Would you like another game?", "ne": "यसपालि मैले जितेँ। फेरि खेलौं?" }
   },
   "game-draw": {
+    "mood": "ready",
     "casual": { "en": "Barabar bhayo yaar.", "ne": "बराबर भयो यार।" },
     "friendly": { "en": "It's a draw.", "ne": "बराबरी भयो।" },
     "formal": { "en": "The game is a draw.", "ne": "खेल बराबरी भयो।" }
+  },
+  "engine-failed": {
+    "mood": "sorry",
+    "casual": { "en": "Yo chalena. Net chha ki chhaina hera ta.", "ne": "यो चलेन। नेट छ कि छैन हेर त।" },
+    "friendly": { "en": "This could not start. Check your connection and try again.", "ne": "यो चलेन। इन्टरनेट हेरेर फेरि कोसिस गर।" },
+    "formal": { "en": "This could not start. Please check your connection and try again.", "ne": "यो चल्न सकेन। कृपया इन्टरनेट जाँचेर फेरि प्रयास गर्नुहोस्।" }
+  },
+  "cutout-done": {
+    "mood": "done",
+    "casual": { "en": "Hataidiye! Kasto chha?", "ne": "हटाइदिएँ! कस्तो छ?" },
+    "friendly": { "en": "Background removed.", "ne": "ब्याकग्राउन्ड हटाएँ।" },
+    "formal": { "en": "The background has been removed.", "ne": "ब्याकग्राउन्ड हटाइयो।" }
+  },
+  "cutout-none": {
+    "mood": "sorry",
+    "casual": { "en": "Kun chai rakhne, chhuttyauna sakina.", "ne": "कुन चाहिँ राख्ने, छुट्याउन सकिनँ।" },
+    "friendly": { "en": "I couldn't tell what to keep. Try a photo with one clear subject.", "ne": "के राख्ने छुट्याउन सकिनँ। एउटा प्रस्ट मान्छे वा सामान भएको फोटो छान।" },
+    "formal": { "en": "The subject could not be found. Please try a photo with one clear subject.", "ne": "मुख्य विषय छुट्याउन सकिएन। कृपया प्रस्ट फोटो प्रयोग गर्नुहोस्।" }
+  },
+  "cutout-all": {
+    "mood": "sorry",
+    "casual": { "en": "Yesma hataune thau nai dekhina.", "ne": "यसमा हटाउने ठाउँ नै देखिनँ।" },
+    "friendly": { "en": "I found almost no background here. Try a photo with more space around the subject.", "ne": "यहाँ ब्याकग्राउन्ड खासै भेटिनँ। वरिपरि अलि ठाउँ भएको फोटो छान।" },
+    "formal": { "en": "Almost no background was found. Please try a photo with more space around the subject.", "ne": "ब्याकग्राउन्ड खासै भेटिएन। कृपया वरिपरि ठाउँ भएको फोटो प्रयोग गर्नुहोस्।" }
+  },
+  "offline": {
+    "mood": "offline",
+    "casual": { "en": "Net chhaina yaar. Net aaye pachhi feri gara.", "ne": "नेट छैन यार। नेट आएपछि फेरि गर।" },
+    "friendly": { "en": "No internet. This needs it once, then it works offline.", "ne": "इन्टरनेट छैन। यसलाई एक पटक चाहिन्छ, त्यसपछि अफलाइन चल्छ।" },
+    "formal": { "en": "You are offline. Please connect once; after that it works without internet.", "ne": "इन्टरनेट छैन। कृपया एक पटक जोड्नुहोस्, त्यसपछि बिना इन्टरनेट चल्छ।" }
   }
 }

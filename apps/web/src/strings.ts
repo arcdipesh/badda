@@ -1,14 +1,18 @@
 import type { Localized } from '@badda/core';
 
 export const T = {
-  ask: { en: 'Tell Badda what you need', ne: 'के चाहियो, Badda लाई भन' },
-  go: { en: 'Go', ne: 'गर' },
+  ask: { en: 'Ask Badda', ne: 'Badda लाई भन' },
+  send: { en: 'Send', ne: 'पठाऊ' },
+  hint: { en: 'photo compress garde ta', ne: 'photo compress garde ta' },
+  main: { en: 'Main', ne: 'मुख्य' },
   tools: { en: 'Tools', ne: 'साधनहरू' },
-  recent: { en: 'Recent', ne: 'भर्खरै' },
-  clear: { en: 'Clear', ne: 'मेटाउ' },
+  home: { en: 'Home', ne: 'होम' },
+  history: { en: 'History', ne: 'इतिहास' },
   settings: { en: 'Settings', ne: 'सेटिङ' },
+  back: { en: 'Back', ne: 'पछाडि' },
+  noHistory: { en: 'Nothing here yet. What you ask Badda shows up here, on this device only.', ne: 'अहिले केही छैन। Badda लाई भनेका कुरा यहाँ देखिन्छन्, यही डिभाइसमा मात्र।' },
+  clear: { en: 'Delete history', ne: 'इतिहास मेटाऊ' },
   language: { en: 'Language', ne: 'भाषा' },
-  otherLanguage: { en: 'नेपाली', ne: 'English' },
   install: { en: 'Install Badda', ne: 'Badda इन्स्टल गर' },
   installIos: {
     en: 'To install, open the Share menu in Safari and choose Add to Home Screen.',
@@ -24,7 +28,6 @@ export const T = {
   privacy: { en: 'Your files are handled on this device and never uploaded.', ne: 'तिम्रा फाइल यही डिभाइसमा रहन्छन्, कतै पठाइँदैन।' },
   source: { en: 'Source code on GitHub', ne: 'GitHub मा सोर्स कोड' },
   missing: { en: 'This page does not exist.', ne: 'यो पेज छैन।' },
-  home: { en: 'See all tools', ne: 'सबै साधन हेर' },
   update: { en: 'A new version is ready.', ne: 'नयाँ संस्करण तयार छ।' },
   reload: { en: 'Update now', ne: 'अहिले अपडेट गर' },
   failed: { en: 'This tool could not load. Check your connection and try again.', ne: 'यो साधन खुलेन। इन्टरनेट हेरेर फेरि कोसिस गर।' },

@@ -1,10 +1,14 @@
 import type { ToolManifest } from '@badda/core';
+import { EverydayMathIcon } from '@badda/ui';
 import { toExpression } from './read';
 
 export const manifest: ToolManifest = {
   id: 'calculator',
   phase: 1,
   title: { en: 'Calculator', ne: 'क्यालकुलेटर' },
+  label: { en: 'Calculator', ne: 'हिसाब' },
+  icon: EverydayMathIcon,
+  order: 60,
   summary: { en: 'Exact sums, percentages, lakh and crore', ne: 'जोड, घटाउ, प्रतिशत, लाख र करोड' },
   examples: ['1200 ko 13%', '5 lakh 50 hajar / 12', '1500 + 13%', '25 guna 4', 'hisab gara', 'calculator khola', 'सय जोड पचास हिसाब'],
   engines: ['arithmetic'],

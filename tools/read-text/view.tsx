@@ -1,6 +1,7 @@
 import { useSignal } from '@preact/signals';
 import { useEffect, useRef } from 'preact/hooks';
 import type { Localized, OcrLanguage, ToolViewProps } from '@badda/core';
+import { CopyIcon, DoneIcon, PhotoIcon } from '@badda/ui';
 
 const TEXT = {
   language: { en: 'Language in the photo', ne: 'फोटोमा भएको भाषा' },
@@ -74,7 +75,7 @@ export function View({ slots, ctx, lang, say }: ToolViewProps) {
     } catch (error) {
       if (mine.signal.aborted) return;
       console.error(error);
-      say('text-failed');
+      say('engine-failed');
     } finally {
       if (job.current === mine) progress.value = null;
     }
@@ -109,9 +110,9 @@ export function View({ slots, ctx, lang, say }: ToolViewProps) {
       )}
       {text.value !== null && <p class="note">{TEXT.check[lang]}</p>}
       <div class="actions">
-        {has && <button class="main" onClick={copy}>{(copied.value ? TEXT.copied : TEXT.copy)[lang]}</button>}
+        {has && <button class="main" onClick={copy}>{copied.value ? <DoneIcon /> : <CopyIcon />}{(copied.value ? TEXT.copied : TEXT.copy)[lang]}</button>}
         {link && <a class="button" href={link} target="_blank" rel="noopener noreferrer">{TEXT.open[lang]}</a>}
-        <button class={has ? '' : 'main'} disabled={busy} onClick={choose}>{(used.value ? TEXT.another : TEXT.choose)[lang]}</button>
+        <button class={has ? '' : 'main'} disabled={busy} onClick={choose}><PhotoIcon />{(used.value ? TEXT.another : TEXT.choose)[lang]}</button>
       </div>
       <p class="note">{TEXT.private[lang]}</p>
     </>

@@ -20,6 +20,6 @@ export class ToolRegistry {
   available(capabilities: Set<Capability>): ToolManifest[] {
     return [...this.tools.values()]
       .filter((t) => (t.needs ?? []).every((c) => capabilities.has(c)))
-      .sort((a, b) => a.phase - b.phase || a.id.localeCompare(b.id));
+      .sort((a, b) => a.order - b.order || a.id.localeCompare(b.id));
   }
 }

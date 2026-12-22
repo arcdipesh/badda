@@ -1,10 +1,14 @@
 import type { ToolManifest } from '@badda/core';
+import { LandIcon } from '@badda/ui';
 import { readLand } from './read';
 
 export const manifest: ToolManifest = {
   id: 'land-units',
   phase: 1,
   title: { en: 'Land units', ne: 'जग्गाको नाप' },
+  label: { en: 'Land', ne: 'जग्गा' },
+  icon: LandIcon,
+  order: 50,
   summary: { en: 'Ropani, aana, bigha, kattha, square metres and feet', ne: 'रोपनी, आना, बिघा, कट्ठा, वर्गमिटर र वर्गफिट' },
   examples: [
     '8 aana lai ropani',

@@ -29,7 +29,7 @@ F1 to F4 run in order. After Gate 1, P1 to P6 can run side by side. After Gate 2
 
 ## Engine slots
 
-Slots are added when their first tool is built. `intent`, `image-codec`, `arithmetic`, `ocr`, `qr`, `pdf-edit`, `pdf-render` and `game-ai` exist today.
+Slots are added when their first tool is built. `intent`, `image-codec`, `arithmetic`, `ocr`, `qr`, `pdf-edit`, `pdf-render`, `game-ai` and `cutout` exist today.
 
 | Slot | Default | Swap to |
 | --- | --- | --- |

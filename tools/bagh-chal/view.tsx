@@ -1,6 +1,7 @@
 import { useSignal } from '@preact/signals';
 import { useEffect, useRef } from 'preact/hooks';
 import type { GameRules, Localized, ToolViewProps } from '@badda/core';
+import { PlayIcon, UndoIcon } from '@badda/ui';
 import { LINES, START, TIGERS_WIN, moves, play, rules, winner, type Move, type Side, type State } from './rules';
 
 const TEXT = {
@@ -148,8 +149,8 @@ export function View({ slots, ctx, lang, say }: ToolViewProps) {
         <div><dt>{TEXT.taken[lang]}</dt><dd>{state.captured} / {TIGERS_WIN}</dd></div>
       </dl>
       <div class="actions">
-        <button class={ended ? 'main' : ''} onClick={restart}>{TEXT.again[lang]}</button>
-        <button disabled={past.value.length < (mine.value === 'goat' ? 2 : 3)} onClick={undo}>{TEXT.undo[lang]}</button>
+        <button class={ended ? 'main' : ''} onClick={restart}><PlayIcon />{TEXT.again[lang]}</button>
+        <button disabled={past.value.length < (mine.value === 'goat' ? 2 : 3)} onClick={undo}><UndoIcon />{TEXT.undo[lang]}</button>
       </div>
       <h2>{TEXT.how[lang]}</h2>
       <ul>{HOW.map((line) => <li key={line.en}>{line[lang]}</li>)}</ul>

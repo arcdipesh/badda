@@ -4,7 +4,7 @@ const point = (r: number, c: number) => new RegExp(`row ${r}, column ${c}:`);
 
 test('a game of Bagh-Chal: Badda answers, undo works', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('textbox', { name: /Badda/ }).fill('badda bagh chal khelum na');
+  await page.getByRole('textbox', { name: 'Ask Badda' }).fill('badda bagh chal khelum na');
   await page.keyboard.press('Enter');
   await expect(page.locator('.board .tiger')).toHaveCount(4);
   await expect(page.locator('.line')).toHaveText('La aija, khelum!');

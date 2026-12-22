@@ -1,6 +1,7 @@
 import { useSignal } from '@preact/signals';
 import { useEffect, useRef } from 'preact/hooks';
 import type { Localized, ToolViewProps } from '@badda/core';
+import { AddFileIcon, DoneIcon, ShareIcon } from '@badda/ui';
 import { readPages, type Task } from './read';
 import { Unreadable, countPages, joinPdfs, pagesToPhotos, photosToPdf, pickPages, shrinkPdf } from './run';
 
@@ -29,7 +30,7 @@ const TEXT = {
   private: { en: 'Your files stay on this device.', ne: 'फाइल यही डिभाइसमा रहन्छन्।' },
 } satisfies Record<string, Localized>;
 
-const show = (bytes: number) => (bytes < 1024 * 1024 ? `${Math.max(1, Math.round(bytes / 1024))} KB` : `${(bytes / 1024 / 1024).toFixed(1)} MB`);
+const show = (bytes: number) => (bytes < 1024 * 1024 ? `${Math.max(1, Math.round(bytes / 1024))}\u00a0KB` : `${(bytes / 1024 / 1024).toFixed(1)}\u00a0MB`);
 
 export function View({ slots, ctx, lang, say }: ToolViewProps) {
   const task = useSignal((slots.task ?? 'photos') as Task);
@@ -153,9 +154,9 @@ export function View({ slots, ctx, lang, say }: ToolViewProps) {
         </ul>
       )}
       <div class="actions">
-        {results.value.length > 0 && ctx.platform.share && <button onClick={() => ctx.platform.share!(results.value)}>{TEXT.share[lang]}</button>}
-        {files.value.length > 0 && !results.value.length && <button class="main" disabled={busy || !ready} onClick={start}>{TEXT.start[lang]}</button>}
-        <button class={files.value.length ? '' : 'main'} disabled={busy} onClick={choose}>{(many && files.value.length ? TEXT.more : label)[lang]}</button>
+        {results.value.length > 0 && ctx.platform.share && <button onClick={() => ctx.platform.share!(results.value)}><ShareIcon />{TEXT.share[lang]}</button>}
+        {files.value.length > 0 && !results.value.length && <button class="main" disabled={busy || !ready} onClick={start}><DoneIcon />{TEXT.start[lang]}</button>}
+        <button class={files.value.length ? '' : 'main'} disabled={busy} onClick={choose}><AddFileIcon />{(many && files.value.length ? TEXT.more : label)[lang]}</button>
       </div>
       <p class="note">{TEXT.private[lang]}</p>
     </>

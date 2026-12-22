@@ -1,6 +1,6 @@
 {
   "name": "badda",
-  "version": "2026.12.6",
+  "version": "2026.12.7",
   "private": true,
   "license": "Apache-2.0",
   "type": "module",
@@ -22,6 +22,7 @@
   "devDependencies": {
     "@badda/core": "workspace:*",
     "@badda/engines": "workspace:*",
+    "@badda/ui": "workspace:*",
     "@eslint/js": "^10.0.1",
     "@playwright/test": "^1.66.1",
     "@preact/signals": "^2.12.0",

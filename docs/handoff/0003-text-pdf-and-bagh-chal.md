@@ -11,5 +11,5 @@
 - Tesseract, PDF.js and pdf-lib load when first used. The first two are kept offline after that, not on the first visit (`globIgnores` in `apps/web/vite.config.ts`).
 - Tesseract.js 7 fails with "initialization failed" when language data is passed in as bytes, so it fetches from `/ocr/` instead.
 - `tests/tools.test.ts` holds the rules of Bagh-Chal and the test kit for every `game-ai` engine.
-- GitHub runs the browser tests in Safari and Firefox engines too. Look there after every push: Firefox once opened saved WebP photos in a tab instead of downloading them.
+- GitHub runs the browser tests in Safari and Firefox engines too. Look there after every push. Firefox opens a saved WebP in a new tab; changing the file's type did not stop it.
 - Use lower-case `tabindex` on SVG parts. `tabIndex` is ignored there.

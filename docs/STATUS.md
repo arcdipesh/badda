@@ -1,6 +1,6 @@
 # Status
 
-Last updated 22 Dec 2026, version 2026.12.5. Current step: finishing Foundations while the first Phase 1 tools are built.
+Last updated 22 Dec 2026, version 2026.12.6. Current step: finishing Foundations while the first Phase 1 tools are built.
 
 | Plan | State | Left to do |
 | --- | --- | --- |
@@ -32,6 +32,7 @@ Last updated 22 Dec 2026, version 2026.12.5. Current step: finishing Foundations
 
 - Text reading downloads about 9 MB the first time. It is made for print, not handwriting.
 - "Make smaller" turns PDF pages into pictures, so their text can no longer be selected.
+- Firefox opens a saved WebP photo in a new tab. Not yet checked by hand whether it also lands in Downloads.
 - PDFs with a password must be unlocked first.
 - HEIC photos open only where the browser can read them (Safari).
 - A number date such as 2030-01-15 is read as AD up to 2043 and as BS from 2044. The Calendar box switches it.

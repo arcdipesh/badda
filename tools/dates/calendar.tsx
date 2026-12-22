@@ -1,7 +1,8 @@
 import { useSignal, useSignalEffect, type Signal } from '@preact/signals';
-import { BS_FIRST_YEAR, BS_LAST_YEAR, bsMonthLength, bsToAd, weekday, type CalendarDate, type Lang, type Localized } from '@badda/core';
+import { BS_FIRST_YEAR, BS_LAST_YEAR, bsMonthLength, bsToAd, tithiOf, weekday, type CalendarDate, type Lang, type Localized } from '@badda/core';
 import { NextIcon, PreviousIcon } from '@badda/ui';
 import { HOLIDAYS, ONLY } from './holidays';
+import { tithiName } from './tithi';
 import { AD_NAMES, BS_NAMES, DAYS } from './months';
 
 const TEXT = {
@@ -67,7 +68,8 @@ export function MonthCalendar({ chosen, today, lang, onPick }: {
                 if (day < 1 || day > length) return <td key={d.en} />;
                 const date = { year, month: at, day }, ad = bsToAd(date)!;
                 const off = holidays?.filter((h) => h.bs[1] === day) ?? [];
-                const label = [`${digits(day, lang)} ${name(BS_NAMES, at)}`, d[lang], `${digits(ad.day, lang)} ${name(AD_NAMES, ad.month)}`, ...off.map((h) => h.name[lang])].join(', ');
+                const moon = tithiOf(ad).number;
+                const label = [`${digits(day, lang)} ${name(BS_NAMES, at)}`, d[lang], `${digits(ad.day, lang)} ${name(AD_NAMES, ad.month)}`, tithiName(moon)[lang], ...off.map((h) => h.name[lang])].join(', ');
                 return (
                   <td key={d.en}>
                     <button
@@ -75,6 +77,7 @@ export function MonthCalendar({ chosen, today, lang, onPick }: {
                       class={column === 6 || off.some((h) => !h.only) ? 'off' : off.length ? 'some' : ''} onClick={() => onPick(date)}
                     >
                       {digits(day, lang)}<small>{digits(ad.day, lang)}</small>
+                      {lang === 'ne' ? <i>{tithiName(moon).ne}</i> : moon % 15 === 0 && <i class={moon === 15 ? 'full' : 'new'} />}
                     </button>
                   </td>
                 );

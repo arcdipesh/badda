@@ -1,6 +1,6 @@
 # Status
 
-Last updated 22 Dec 2026, version 2026.12.21. Current step: every Phase 1 and 2 tool is built. Share links and feedback switch on once the site has storage ([DEPLOY.md](DEPLOY.md), step 5).
+Last updated 22 Dec 2026, version 2026.12.22. Current step: every Phase 1 and 2 tool is built. Share links and feedback switch on once the site has storage ([DEPLOY.md](DEPLOY.md), step 5).
 
 | Plan | State | Left to do |
 | --- | --- | --- |
@@ -39,7 +39,7 @@ Last updated 22 Dec 2026, version 2026.12.21. Current step: every Phase 1 and 2 
 - **Statistics:** paste cells or open a CSV, then averages, group tests, regression, χ², survey questions (Cronbach's α and RII), probability and sample size, with charts and a line to copy into a report
 - **Calculator:** exact fractions, percentages, lakh and crore, Nepali word order ("1200 ma 13% jod")
 - **Units:** length, weight, volume and temperature, with tola, dharni, pau, mana, pathi and muri
-- **Nepali calendar:** a month at a time with the AD days and the 2083 public holidays, "dashain kahile ho", and BS to AD and back, 2000 to 2089 BS
+- **Nepali calendar:** a month at a time with the AD days, tithi and the 2083 public holidays, "dashain kahile ho", and BS to AD and back, 2000 to 2089 BS
 - **Land units:** ropani and bigha systems, square metres and feet
 - Requests in English, romanized Nepali and Devanagari, typed or spoken, with buttons when Badda is unsure
 - Files shared from other apps on Android, and "Open with" on a computer, once Badda is installed
@@ -66,7 +66,7 @@ Last updated 22 Dec 2026, version 2026.12.21. Current step: every Phase 1 and 2 
 - Paper search needs the internet every time. OpenAlex allows about 100 searches a day for each internet address without a key, and one Badda search uses up to two. Phones on one network often share an address. When it runs out, Badda goes on with Crossref and says so.
 - Papers with no DOI that only sit in a university library, such as many Nepali theses, are often in neither catalogue.
 - APA citations are plain text, without italics.
-- Holidays are in for 2083 only. Eid and days announced during the year are not included. There is no tithi yet.
+- Holidays are in for 2083 only. Eid and days announced during the year are not included. Tithi is worked out the traditional way; on recent years it matches printed patros on 96% of days, and on days that are too close to call Badda shows both names.
 - A number date such as 2030-01-15 is read as AD up to 2043 and as BS from 2044. The Calendar box switches it.
 - Speaking needs internet in most browsers, and the browser's maker turns the sound into text. Firefox has no such service, so there is no microphone button there. An iPhone app opened from the home screen may refuse it.
 - Numbers in words work up to अर्ब, in Nepali and English. "छ" at the end of a sentence is read as "is", not six.

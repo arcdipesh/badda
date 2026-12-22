@@ -1,5 +1,6 @@
 export * from './contracts';
 export * from './calendar/bs';
+export * from './calendar/tithi';
 export * from './engine-host';
 export * from './math-text';
 export * from './numbers';

@@ -16,7 +16,7 @@ test('shows the BS month with holidays, and a tapped day is converted', async ({
 
   await calendar.getByRole('button', { name: 'Next month' }).click();
   await expect(calendar.locator('li').first()).toHaveText('1–6Dashain');
-  await calendar.getByRole('button', { name: '1 Kartik, Sunday, 18 October, Dashain' }).click();
+  await calendar.getByRole('button', { name: /^1 Kartik, Sunday, 18 October, .*Dashain$/ }).click();
   await expect(page.locator('.answer')).toHaveText('18 October 2026 Sunday');
 });
 

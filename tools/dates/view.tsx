@@ -5,6 +5,7 @@ import {
 } from '@badda/core';
 import { DatesIcon } from '@badda/ui';
 import { MonthCalendar } from './calendar';
+import { tithiText } from './tithi';
 import { AD_NAMES, BS_NAMES, DAYS } from './months';
 
 type Calendar = 'bs' | 'ad';
@@ -18,6 +19,8 @@ const TEXT = {
   day: { en: 'Day', ne: 'गते' },
   today: { en: 'Show today', ne: 'आजको मिति' },
   bad: { en: 'That date does not exist. Badda knows 2000 to 2089 BS (April 1943 to April 2033).', ne: 'यो मिति छैन। Badda लाई वि.सं. २००० देखि २०८९ सम्म थाहा छ।' },
+  tithi: { en: 'Tithi', ne: 'तिथि' },
+  lunar: { en: 'Tithi is worked out the traditional way, at sunrise in Kathmandu. A printed patro can differ by a day about once a month, so check one before a ritual.', ne: 'तिथि काठमाडौंको सूर्योदयमा परम्परागत तरिकाले निकालिएको हो। महिनाको एक दिनजति छापिएको पात्रोसँग फरक पर्न सक्छ, त्यसैले पूजाआजाअघि पात्रो हेर।' },
   ahead: { en: 'Future BS dates can shift by a day when the official calendar comes out.', ne: 'आधिकारिक पात्रो आएपछि आउने सालको मिति एक दिन तलमाथि हुन सक्छ।' },
 } satisfies Record<string, Localized>;
 
@@ -99,7 +102,9 @@ export function View({ slots, lang }: ToolViewProps) {
           <dl class="facts">
             <div><dt>{TEXT.bs[lang]}</dt><dd>{numeric(bs)}</dd></div>
             <div><dt>{TEXT.ad[lang]}</dt><dd>{numeric(ad)}</dd></div>
+            <div><dt>{TEXT.tithi[lang]}</dt><dd>{tithiText(ad, lang)}</dd></div>
           </dl>
+          <p class="quiet">{TEXT.lunar[lang]}</p>
           {bs.year > (adToBs(now)?.year ?? BS_LAST_YEAR) && <p class="note">{TEXT.ahead[lang]}</p>}
         </>
       )}

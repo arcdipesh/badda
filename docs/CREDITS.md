@@ -36,6 +36,8 @@ Third-party parts that ship inside the app.
 
 **Nepali words.** `nepali/words.txt` counts words in [Nepali Wikipedia](https://ne.wikipedia.org). NepType made the list; both it and Badda's shortened copy are under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). It ships as a separate file with `nepali/LICENSE.txt` beside it.
 
+**Tithi.** Worked out with the rules of the Surya Siddhanta, and checked against published patro data collected by [bibhuticoder](https://github.com/bibhuticoder/nepali-calendar-api) and [the-value-crew](https://github.com/the-value-crew/nepali-calendar-api). Their data is not in the app.
+
 **Public holidays, 2083 BS.** From the Ministry of Home Affairs notice in the Nepal Gazette of 18 Falgun 2082, as listed by [Pradhan & Associates](https://pradhanlaw.com/publications/list-of-public-holidays-2083-202627) and [College Nepal](https://www.collegenp.com/article/list-of-public-holidays-of-nepal-2083). The two agree on every dated day.
 
 **Dharni, pathi and tola.** Values from Nepal's 1968 weights and measures act, as listed at [nepalilanguage.org](https://nepalilanguage.org/numbers). They should be checked against the act itself.

@@ -19,6 +19,11 @@ async function takeShared(): Promise<File[]> {
 export function watchOpened(listener: (files: File[]) => void) {
   const tell = (files: File[]) => files.length && listener(files);
   void takeShared().then(tell, () => {});
+  // The iPhone app copies the files in and says where it serves them.
+  addEventListener('badda-opened', (event) => {
+    const list = (event as CustomEvent<{ url: string; name: string; type: string }[]>).detail;
+    void Promise.all(list.map(async ({ url, name, type }) => new File([await (await fetch(url)).blob()], name, { type }))).then(tell, () => {});
+  });
   // "Open with" on a computer, for the installed app in Chrome and Edge.
   const queue = (globalThis as { launchQueue?: { setConsumer(take: (launch: Launch) => void): void } }).launchQueue;
   queue?.setConsumer(({ files }) => void Promise.all((files ?? []).map((f) => f.getFile())).then(tell, () => {}));

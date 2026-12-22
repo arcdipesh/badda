@@ -1,0 +1,48 @@
+name: iPhone app
+on:
+  push:
+    branches: [main, ios-app]
+    paths: [apps/ios/**, .github/workflows/ios.yml]
+  pull_request:
+    paths: [apps/ios/**, .github/workflows/ios.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: brew install xcodegen
+      - name: Make the project
+        run: ./apps/ios/build.sh
+      - name: Test in a simulator
+        working-directory: apps/ios
+        run: |
+          xcodebuild -version
+          phone=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print([p['udid'] for r in sorted(d) if 'iOS' in r for p in d[r] if p['name'].startswith('iPhone')][-1])")
+          xcrun simctl boot "$phone" || true
+          xcodebuild test -project Badda.xcodeproj -scheme Badda -destination "id=$phone" -derivedDataPath build CODE_SIGNING_ALLOWED=NO 2>&1 | grep -E "error:|warning: .*swift|Test Case|facts:|XCTAssert|failed|TEST|BUILD" | tail -80
+          test "${PIPESTATUS[0]}" = 0
+          app=$(ls -d build/Build/Products/Debug-iphonesimulator/Badda.app)
+          du -sh "$app"
+          xcrun simctl install "$phone" "$app" && xcrun simctl launch "$phone" org.badda.app && sleep 12
+          xcrun simctl io "$phone" screenshot screen.png
+          sips -Z 700 -s format jpeg -s formatOptions 45 screen.png --out screen.jpg >/dev/null
+          echo "SCREEN $(base64 -i screen.jpg | tr -d '\n')"
+      - name: Build for a real iPhone, without a signature
+        working-directory: apps/ios
+        run: |
+          xcodebuild build -project Badda.xcodeproj -scheme Badda -configuration Release -destination "generic/platform=iOS" -derivedDataPath build CODE_SIGNING_ALLOWED=NO 2>&1 | grep -E "error:|BUILD" | tail
+          test "${PIPESTATUS[0]}" = 0
+      - uses: actions/upload-artifact@v4
+        with:
+          name: badda-iphone-screen
+          path: apps/ios/screen.png

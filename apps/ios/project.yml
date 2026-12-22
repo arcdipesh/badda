@@ -1,0 +1,55 @@
+# Turned into an Xcode project by XcodeGen, so that no one has to read or merge a .pbxproj file.
+name: Badda
+options:
+  deploymentTarget: { iOS: "17.0" }
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: ${BADDA_VERSION}
+    CURRENT_PROJECT_VERSION: ${BADDA_BUILD}
+    TARGETED_DEVICE_FAMILY: "1,2"
+    CODE_SIGN_STYLE: Automatic
+targets:
+  Badda:
+    type: application
+    platform: iOS
+    sources:
+      - Badda
+      # The built web app, copied here by build.sh.
+      - { path: site, type: folder }
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.badda.app
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    info:
+      path: Badda/Info.plist
+      properties:
+        CFBundleDisplayName: Badda
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleLocalizations: [en, ne]
+        UILaunchScreen: { UIColorName: Page }
+        UIApplicationSceneManifest: { UIApplicationSupportsMultipleScenes: false }
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        UISupportedInterfaceOrientations~ipad: [UIInterfaceOrientationPortrait, UIInterfaceOrientationPortraitUpsideDown, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        NSCameraUsageDescription: Badda uses the camera when you scan a page or a QR code. The pictures stay on your phone.
+        NSMicrophoneUsageDescription: Badda listens only after you press the microphone, to turn what you say into words.
+        NSSpeechRecognitionUsageDescription: Badda turns what you say into words after you press the microphone.
+        LSSupportsOpeningDocumentsInPlace: false
+        CFBundleDocumentTypes:
+          - CFBundleTypeName: Photos, documents and tables
+            CFBundleTypeRole: Editor
+            LSHandlerRank: Alternate
+            LSItemContentTypes: [public.image, com.adobe.pdf, public.comma-separated-values-text, public.plain-text]
+  BaddaTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [BaddaTests]
+    dependencies: [{ target: Badda }]
+    settings: { base: { GENERATE_INFOPLIST_FILE: YES, PRODUCT_BUNDLE_IDENTIFIER: org.badda.app.tests } }
+schemes:
+  Badda:
+    build: { targets: { Badda: all } }
+    test: { targets: [BaddaTests] }
+    archive: { config: Release }

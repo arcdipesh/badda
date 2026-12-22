@@ -5,3 +5,7 @@ playwright-report/
 .DS_Store
 *.log
 .env*
+apps/ios/site/
+apps/ios/build/
+apps/ios/*.xcodeproj/
+apps/ios/Badda/Info.plist

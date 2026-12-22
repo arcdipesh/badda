@@ -1,6 +1,6 @@
 # Status
 
-Last updated 22 Dec 2026, version 2026.12.9. Current step: finishing Foundations while the first Phase 1 tools are built.
+Last updated 22 Dec 2026, version 2026.12.10. Current step: Phase 1 tools are built except feedback, which needs the live site, so Phase 2 has started.
 
 | Plan | State | Left to do |
 | --- | --- | --- |
@@ -14,6 +14,7 @@ Last updated 22 Dec 2026, version 2026.12.9. Current step: finishing Foundations
 | P4 Background removal | Built | Time it on a real phone: the goal is under 5 s. On a 2-core test machine it takes about 3 s, plus 3 s to start the first time |
 | P5 Sums, units, dates | Built | Review by a second person |
 | P6 Bagh-Chal | Built, three levels | Players needed: is hard hard enough, and quick enough on a cheap phone? |
+| R1 Algebra and calculus | Built | A maths teacher to read the Nepali step lines; try it on a phone |
 | Brand | Mascot, logo, icons and screens in place | Nepali wordmark; check the look on real phones |
 
 ## What works today
@@ -24,6 +25,7 @@ Last updated 22 Dec 2026, version 2026.12.9. Current step: finishing Foundations
 - **PDF:** photos to PDF, join, pick pages, make smaller, pages to photos
 - **Bagh-Chal:** as goats or tigers, with undo
 - **Photo:** size limit, exact pixels, JPG, PNG and WebP
+- **Algebra and calculus:** equations, simultaneous equations, factors, derivatives, integrals and limits, with the steps
 - **Calculator:** exact fractions, percentages, lakh and crore, Nepali word order ("1200 ma 13% jod")
 - **Units:** length, weight, volume and temperature, with tola, dharni, pau, mana, pathi and muri
 - **Nepali dates:** BS to AD and back, 2000 to 2089 BS, with the weekday
@@ -41,6 +43,8 @@ Last updated 22 Dec 2026, version 2026.12.9. Current step: finishing Foundations
 - Opening HEIC photos downloads about 0.6 MB the first time, on devices that cannot open them alone.
 - The page finder was measured on 60 made-up photos: all within 3% of the true corners, 58 within 1.5%. Real photos will be harder.
 - The clean look can lighten a large grey picture, because it looks like shaded paper. "As in the photo" keeps it.
+- Algebra gives real answers for one letter at a time, plus sets of straight-line equations. No matrices, differential equations or inequalities yet.
+- On 875 problems marked by SymPy, algebra got all of them. On 66 or so textbook integrals it had not seen before, it could not do about 5, such as √(tan x), and said so.
 - A number date such as 2030-01-15 is read as AD up to 2043 and as BS from 2044. The Calendar box switches it.
 - Nepali number words work for units and land, but not inside sums.
 - Nepali reply lines need a review by a second native speaker.

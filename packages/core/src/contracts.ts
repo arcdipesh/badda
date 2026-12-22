@@ -74,6 +74,7 @@ export interface EngineIO {
   intent: { in: IntentInput; out: IntentMatch[] };
   'image-codec': { in: ImageEncodeInput; out: Blob };
   arithmetic: { in: { expression: string }; out: ArithmeticAnswer };
+  algebra: { in: AlgebraTask; out: AlgebraAnswer };
   ocr: { in: OcrInput; out: { text: string; /** 0 to 100 */ confidence: number } };
   cutout: { in: { image: ImageData }; out: CutoutMask };
   heic: { in: { file: Blob }; out: ImageData };
@@ -114,6 +115,52 @@ export interface CutoutMask {
   width: number;
   height: number;
 }
+
+/** A formula as a tree, so any engine can make one and any screen can draw it. */
+export type MathNode =
+  | { k: 'num'; n: bigint; d: bigint }
+  /** Variables, and the constants e, pi, i and inf. */
+  | { k: 'sym'; name: string }
+  | { k: 'sum'; of: MathNode[] }
+  | { k: 'prod'; of: MathNode[] }
+  | { k: 'pow'; base: MathNode; exp: MathNode }
+  | { k: 'fn'; name: string; arg: MathNode }
+  /* For showing work, never for calculating. */
+  | { k: 'eq'; left: MathNode; right: MathNode }
+  | { k: 'diff'; of: MathNode; by: string }
+  | { k: 'int'; of: MathNode; by: string; from?: MathNode; to?: MathNode }
+  | { k: 'lim'; of: MathNode; by: string; to: MathNode }
+  | { k: 'between'; of: MathNode; from: MathNode; to: MathNode };
+
+export type AlgebraOp = 'solve' | 'simplify' | 'expand' | 'factor' | 'derive' | 'integrate' | 'limit';
+export interface AlgebraTask {
+  op: AlgebraOp;
+  /** As typed: "x^2 sin x", or "x + y = 5, x - y = 1". */
+  text: string;
+  /** Limits of an integral, as typed. */
+  from?: string;
+  to?: string;
+  /** Where the variable goes in a limit, as typed. */
+  at?: string;
+}
+export interface MathStep {
+  /** Names a line of text in the tool, such as "product-rule". */
+  rule: string;
+  math: MathNode;
+}
+export type AlgebraAnswer =
+  | {
+    ok: true;
+    /** What the engine understood. */
+    problem: MathNode;
+    steps: MathStep[];
+    answer: MathNode[];
+    /** Decimals beside answers that are not whole. */
+    approx: (string | null)[];
+    /** Set when there is something to say about the answer. */
+    note?: 'none' | 'all' | 'no-real' | 'numeric' | 'plus-c' | 'no-limit';
+  }
+  | { ok: false; reason: 'syntax' | 'too-hard' | 'no-variable' | 'diverges' };
 
 export type OcrLanguage = 'nep' | 'eng';
 export interface OcrInput {

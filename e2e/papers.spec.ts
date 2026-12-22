@@ -1,6 +1,9 @@
 import { readFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
 
+// In Safari's engine, requests slip past `route` once the offline worker is running, and reach the real catalogues.
+test.use({ serviceWorkers: 'block' });
+
 const recorded = JSON.parse(readFileSync('tests/papers/recorded.json', 'utf8'));
 const headers = { 'access-control-allow-origin': '*' };
 /** Answers for the two catalogues, so that the tests never depend on the internet. */

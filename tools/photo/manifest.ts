@@ -14,7 +14,7 @@ export const manifest: ToolManifest = {
   opens: ['photo'],
   examples: [
     'photo compress garde 200 kb',
-    'oi badda yo photo compress garde ta',
+    'oi badda yo photo compress gardeu ta',
     'photo ko size ghatau',
     'make my image smaller',
     'photo resize 300x400',

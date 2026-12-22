@@ -70,6 +70,8 @@
     {"say": "twenty five times four", "tool": "calculator"}
   ],
   "open": [
+    {"say": "badda, 8 aana lai ropani ma badaldeu ta", "tool": "land-units"},
+    {"say": "oi badda yo photo compress garde ta", "tool": "photo"},
     {"say": "साथी नआएको बेला कलब्रेक खेल्छु", "tool": "callbreak"},
     {"say": "tash khelna man lagyo", "tool": "callbreak"},
     {"say": "call brake game", "tool": "callbreak"},

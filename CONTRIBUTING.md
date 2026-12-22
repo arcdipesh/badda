@@ -14,7 +14,7 @@ Then add a phrase that uses it to `data/routing-tests.json`, so it keeps working
 
 ## Change what Badda says (no coding)
 
-Edit `data/replies.json`. Every line exists in three registers (`casual`, `friendly`, `formal`) and two languages. Keep the `{placeholders}`. `mood` picks the drawing that goes with the line. Badda may understand crude words but never says them.
+Edit `data/replies.json`. Every line exists in three registers (`casual`, `friendly`, `formal`) and two languages. Badda is playful but always respectful: casual and friendly lines use the timi form ("gara", "deu", "timro"), formal lines use hajur. He never says ta or tero, also when someone says it to him. Keep the `{placeholders}`. `mood` picks the drawing that goes with the line. Badda may understand crude words but never says them.
 
 ## Add a tool
 

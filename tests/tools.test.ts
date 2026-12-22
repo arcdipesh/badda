@@ -7,6 +7,7 @@ import { readPages } from '../tools/pdf/read';
 import { applyLook } from '../tools/scan/look';
 import { flatten, isA4, pageShape } from '../tools/scan/warp';
 import { ticks } from '../tools/statistics/charts';
+import { nepalTime } from '../tools/dates/strip';
 import { only, readTable, together } from '../tools/statistics/table';
 import { phone } from './helpers';
 
@@ -256,5 +257,13 @@ describe('statistics data', () => {
   it('picks round axis numbers', () => {
     expect(ticks(0, 100)).toEqual([0, 20, 40, 60, 80, 100]);
     expect(ticks(0.13, 0.31, 4)).toEqual([0.15, 0.2, 0.25, 0.3]);
+  });
+});
+
+describe('the clock on the home page', () => {
+  it('shows the day and time in Nepal, wherever the phone is', () => {
+    // 18:14:59 in London is one second before midnight in Kathmandu.
+    expect(nepalTime(new Date('2026-12-22T18:14:59Z'))).toEqual({ ad: { year: 2026, month: 12, day: 22 }, hour: 23, minute: 59, second: 59 });
+    expect(nepalTime(new Date('2026-12-22T18:15:00Z'))).toEqual({ ad: { year: 2026, month: 12, day: 23 }, hour: 0, minute: 0, second: 0 });
   });
 });

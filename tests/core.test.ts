@@ -60,3 +60,13 @@ describe("Badda's lines", () => {
     }
   });
 });
+
+describe('how Badda talks', () => {
+  // The lowest form in Nepali: fine to understand, never to say.
+  const LOW = /\b(tero|taile|talai|aija|gareko chhas|\w+chhas|de na|bhan\.|hera? tan)\b|(?<![\p{L}\p{M}])(तँ|तेरो|तैँले|तैंले|तँलाई|आइज|जा|दे|[\p{L}\p{M}]+(छस्|इस्|लास्))(?![\p{L}\p{M}])/iu;
+  it('keeps to timi and hajur in every line', () => {
+    const lines = Object.entries(replies).flatMap(([key, r]) => (['casual', 'friendly', 'formal'] as const).flatMap((how) => [r[how].en, r[how].ne].map((text) => `${key}: ${text}`)));
+    expect(lines.filter((l) => LOW.test(l))).toEqual([]);
+    for (const low of ['Tero palo.', 'तेरो पालो।', 'ल आइज, खेलौं!', 'कति हात उठाउँछस्?', 'JPG कि PNG दे न।']) expect(low).toMatch(LOW);
+  });
+});

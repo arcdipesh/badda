@@ -14,13 +14,14 @@ export const fingerprint = async (text: string) => toText(new Uint8Array(await c
 
 const use = (key: string, purpose: 'encrypt' | 'decrypt') => crypto.subtle.importKey('raw', fromText(key), 'AES-GCM', false, [purpose]);
 
-export async function sealFile(name: string, file: Uint8Array): Promise<{ sealed: Uint8Array; key: string }> {
+/** Makes a new key, unless it gets one. */
+export async function sealFile(name: string, file: Uint8Array, key = secretWord()): Promise<{ sealed: Uint8Array; key: string }> {
   const label = new TextEncoder().encode(name).slice(0, 65_535);
   const inside = new Uint8Array(2 + label.length + file.length);
   inside.set([label.length >> 8, label.length & 255]);
   inside.set(label, 2);
   inside.set(file, 2 + label.length);
-  const key = secretWord(), iv = crypto.getRandomValues(new Uint8Array(IV));
+  const iv = crypto.getRandomValues(new Uint8Array(IV));
   const locked = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, await use(key, 'encrypt'), inside));
   const sealed = new Uint8Array(1 + IV + locked.length);
   sealed[0] = VERSION;

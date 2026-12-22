@@ -12,7 +12,7 @@ export const T = {
     ne: 'बोलेको कुरालाई अक्षरमा ब्राउजरले बदल्छ। त्यसका लागि धेरै ब्राउजरले आवाज आफ्नो कम्पनीलाई पठाउँछन्, जस्तै Google वा Apple। Badda ले शब्द मात्र पाउँछ, र ती यही डिभाइसमा रहन्छन्।',
   },
   speakStart: { en: 'OK, listen', ne: 'हुन्छ, सुन' },
-  hint: { en: 'photo compress garde ta', ne: 'photo compress garde ta' },
+  hint: { en: 'photo compress gardeu ta', ne: 'photo compress gardeu ta' },
   feedback: { en: 'Tell Badda', ne: 'Badda लाई भन' },
   notUnderstood: { en: "Badda didn't get it? Teach him", ne: 'Badda ले बुझेन? सिकाऊ' },
   notThis: { en: 'Not what you meant? Teach Badda', ne: 'यो भनेको होइन? Badda लाई सिकाऊ' },

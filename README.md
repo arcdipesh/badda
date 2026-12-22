@@ -4,9 +4,9 @@
 
 Handy tools for Nepal that run on your own phone or computer. Ask in English, Nepali or slang:
 
-> oi badda 8 aana lai ropani ma badla ta
+> badda, 8 aana lai ropani ma badaldeu ta
 
-- **Private.** Files are handled on the device and never uploaded. Only the paper search sends anything out: your search words, to two open catalogues.
+- **Private.** Files are handled on the device. The few things that need the internet, such as finding papers, speaking or making a share link, say what they send before they send it.
 - **Offline.** After one visit, Badda works without internet. Reading text, opening PDFs and removing backgrounds need one online use first, and finding papers needs the internet each time.
 - **Same input, same answer.** No LLM. Every result names the engine that made it.
 - **One app everywhere.** Android, iPhone, desktop and any modern browser.

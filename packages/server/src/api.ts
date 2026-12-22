@@ -16,6 +16,8 @@ export const LIMITS = {
   /** The lock adds a little to the file. */
   extraBytes: 1024,
   days: [1, 3, 7],
+  syncBytes: 512 * 1024,
+  syncDays: 180,
   feedbackBytes: 4096,
   feedbackDays: 180,
 };
@@ -40,6 +42,13 @@ export async function handle(request: Request, store: Store | undefined, now = D
       if (id === undefined || !/^[\w-]{22}$/.test(id)) return no(404, 'gone');
       if (request.method === 'GET') return await give(id, store, now);
       if (request.method === 'DELETE') return await drop(id, request, store);
+      return no(405, 'method');
+    }
+    if (what === 'sync') {
+      if (id === undefined || !/^[\w-]{22}$/.test(id)) return no(404, 'none');
+      if (request.method === 'GET') return await lists(id, store, now);
+      if (request.method === 'PUT') return await keepLists(id, request, store, now);
+      if (request.method === 'DELETE') return await endLists(id, store, now);
       return no(405, 'method');
     }
     if (what === 'feedback' && id === undefined) return request.method === 'POST' ? await hear(request, store, now) : no(405, 'method');
@@ -107,6 +116,30 @@ async function drop(id: string, request: Request, store: Store): Promise<Respons
   if (!found) return answer(204);
   if (await fingerprint(request.headers.get('X-Badda-Owner') ?? '') !== (found.note as FileNote).owner) return no(403, 'not-yours');
   await store.delete(`share/${id}`);
+  return answer(204);
+}
+
+/* ---- the same lists on all of someone's devices: locked bytes under a name that only their code gives ---- */
+
+interface ListNote { until: number; /** Switched off for every device. */ ended?: boolean }
+async function lists(id: string, store: Store, now: number): Promise<Response> {
+  const found = await store.get(`sync/${id}`), note = found?.note as ListNote | undefined;
+  if (!found || note!.until <= now) return no(404, 'none');
+  if (note!.ended) return no(410, 'ended');
+  return new Response(found.value, { headers: { 'Content-Type': 'application/octet-stream', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff', 'X-Badda-Until': String(note!.until) } });
+}
+async function keepLists(id: string, request: Request, store: Store, now: number): Promise<Response> {
+  const bytes = await readUpTo(request, LIMITS.syncBytes);
+  if (!bytes) return no(413, 'too-big');
+  if (!bytes.length) return no(400, 'bad-request');
+  if (((await store.get(`sync/${id}`))?.note as ListNote | undefined)?.ended) return no(410, 'ended');
+  const until = now + LIMITS.syncDays * DAY * 1000;
+  await store.put(`sync/${id}`, bytes.buffer as ArrayBuffer, { seconds: LIMITS.syncDays * DAY, note: { until } satisfies ListNote });
+  return answer(200, { until });
+}
+/** Leaves a mark in place of the lists, so that a device that was off does not bring them back. */
+async function endLists(id: string, store: Store, now: number): Promise<Response> {
+  await store.put(`sync/${id}`, '-', { seconds: LIMITS.syncDays * DAY, note: { until: now + LIMITS.syncDays * DAY * 1000, ended: true } satisfies ListNote });
   return answer(204);
 }
 

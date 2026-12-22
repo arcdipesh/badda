@@ -1,7 +1,7 @@
 {
   "greeting": {
     "mood": "ready",
-    "casual": { "en": "Oi! Ke garnu paryo?", "ne": "ओइ! के गर्नु पर्‍यो?" },
+    "casual": { "en": "La bhana, ke garnu paryo?", "ne": "ल भन, के गर्नु पर्‍यो?" },
     "friendly": { "en": "Namaste! What do you need?", "ne": "नमस्ते! के चाहियो?" },
     "formal": { "en": "How can I help you?", "ne": "हजुर, के सहयोग गरूँ?" }
   },
@@ -43,7 +43,7 @@
   },
   "photo-unreadable": {
     "mood": "sorry",
-    "casual": { "en": "Yo file khulena. JPG ki PNG de na.", "ne": "यो फाइल खुलेन। JPG कि PNG दे न।" },
+    "casual": { "en": "Yo file khulena. JPG ki PNG deu na.", "ne": "यो फाइल खुलेन। JPG कि PNG देऊ न।" },
     "friendly": { "en": "I can't open that file. Try a JPG, PNG or WebP photo.", "ne": "यो फाइल खुलेन। JPG, PNG वा WebP फोटो छान।" },
     "formal": { "en": "This file can't be opened. Please choose a JPG, PNG or WebP photo.", "ne": "यो फाइल खुलेन। कृपया JPG, PNG वा WebP फोटो छान्नुहोस्।" }
   },
@@ -103,13 +103,13 @@
   },
   "game-start": {
     "mood": "ready",
-    "casual": { "en": "La aija, khelum!", "ne": "ल आइज, खेलौं!" },
+    "casual": { "en": "La aau, khelaun!", "ne": "ल आऊ, खेलौं!" },
     "friendly": { "en": "Let's play.", "ne": "ल, खेलौं।" },
     "formal": { "en": "Shall we play?", "ne": "हजुर, खेलौं।" }
   },
   "game-turn": {
     "mood": "thinking",
-    "casual": { "en": "Tero palo.", "ne": "तेरो पालो।" },
+    "casual": { "en": "Timro palo.", "ne": "तिम्रो पालो।" },
     "friendly": { "en": "Your turn.", "ne": "तिम्रो पालो।" },
     "formal": { "en": "Your turn.", "ne": "हजुरको पालो।" }
   },
@@ -127,7 +127,7 @@
   },
   "game-won": {
     "mood": "won",
-    "casual": { "en": "Lau, jityo ta! Feri khelum?", "ne": "लौ, जित्यो त! फेरि खेलौं?" },
+    "casual": { "en": "Lau, jityau ta! Feri khelaun?", "ne": "लौ, जित्यौ त! फेरि खेलौं?" },
     "friendly": { "en": "You won! Nicely done.", "ne": "तिमीले जित्यौ! क्या राम्रो।" },
     "formal": { "en": "You won. Very well played.", "ne": "हजुरले जित्नुभयो। निकै राम्रो।" }
   },
@@ -181,13 +181,13 @@
   },
   "scan-lost": {
     "mood": "not-sure",
-    "casual": { "en": "Kagaj ko kuna dekhina yaar. Aafai mila na.", "ne": "कागजको कुना देखिनँ यार। आफैं मिला न।" },
+    "casual": { "en": "Kagaj ko kuna dekhina yaar. Aafai milau na.", "ne": "कागजको कुना देखिनँ यार। आफैं मिलाऊ न।" },
     "friendly": { "en": "I can't see the page's edges. Drag the corners to them.", "ne": "कागजको किनारा देखिनँ। कुनाहरू तानेर मिलाऊ।" },
     "formal": { "en": "The page's edges are not clear. Please drag the corners into place.", "ne": "कागजको किनारा प्रस्ट भएन। कृपया कुनाहरू तानेर मिलाउनुहोस्।" }
   },
   "scan-adjust": {
     "mood": "explaining",
-    "casual": { "en": "La, kuna mila.", "ne": "ल, कुना मिला।" },
+    "casual": { "en": "La, kuna milau.", "ne": "ल, कुना मिलाऊ।" },
     "friendly": { "en": "Drag the corners where you want them.", "ne": "कुनाहरू तानेर मिलाऊ।" },
     "formal": { "en": "Please drag the corners into place.", "ne": "कृपया कुनाहरू तानेर मिलाउनुहोस्।" }
   },
@@ -229,7 +229,7 @@
   },
   "voice-ask": {
     "mood": "explaining",
-    "casual": { "en": "Bhana. Pahila yo herna ta.", "ne": "भन। पहिला यो हेर त।" },
+    "casual": { "en": "Bhana. Pahila yo hera ta.", "ne": "भन। पहिला यो हेर त।" },
     "friendly": { "en": "You can say it instead. Read this first.", "ne": "बोलेर पनि भन्न मिल्छ। पहिले यो पढ।" },
     "formal": { "en": "You may speak your request. Please read this first.", "ne": "बोलेर पनि भन्न सक्नुहुन्छ। कृपया पहिले यो पढ्नुहोस्।" }
   },
@@ -373,13 +373,13 @@
   },
   "cards-call": {
     "mood": "thinking",
-    "casual": { "en": "Kati haat uthaauchhas? Bhan.", "ne": "कति हात उठाउँछस्? भन।" },
+    "casual": { "en": "Kati haat uthaauchhau? Bhana.", "ne": "कति हात उठाउँछौ? भन।" },
     "friendly": { "en": "How many tricks will you take?", "ne": "कति हात उठाउँछौ?" },
     "formal": { "en": "How many tricks will you take?", "ne": "हजुर कति हात उठाउनुहुन्छ?" }
   },
   "cards-made": {
     "mood": "won",
-    "casual": { "en": "Lau, bhaneko puryais!", "ne": "लौ, भनेको पुर्‍याइस्!" },
+    "casual": { "en": "Lau, bhaneko puryayau!", "ne": "लौ, भनेको पुर्‍यायौ!" },
     "friendly": { "en": "You made your call.", "ne": "भनेको पुर्‍यायौ।" },
     "formal": { "en": "You made your call. Well played.", "ne": "भनेको पुर्‍याउनुभयो। राम्रो।" }
   },

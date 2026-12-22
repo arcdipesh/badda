@@ -52,6 +52,14 @@ export function App() {
 
 const Asked = () => (app.asked.value ? <p class="asked">{app.asked.value}</p> : null);
 
+/** Something a tool shows every day, such as today's date. Its place is kept while it loads, so nothing jumps. */
+function StripOf({ tool }: { tool: ToolManifest }) {
+  const loaded = useSignal<Awaited<ReturnType<NonNullable<ToolManifest['strip']>>> | null>(null);
+  useEffect(() => { tool.strip!().then((m) => (loaded.value = m), () => {}); }, []);
+  const Strip = loaded.value?.Strip;
+  return <a class="strip" href={`#/t/${tool.id}`} aria-label={t(tool.title)}>{Strip && <Strip lang={app.lang.value} />}</a>;
+}
+
 function Home() {
   const text = useSignal('');
   useEffect(() => stopListening, []);
@@ -76,6 +84,7 @@ function Home() {
         </form>
         <SpeakPanel text={text} />
       </header>
+      {app.tools.filter((tool) => tool.strip).map((tool) => <StripOf key={tool.id} tool={tool} />)}
       <h2 class="hidden">{t(T.tools)}</h2>
       <ul class="tools">
         {app.tools.map(({ id, kind, label, title, icon: Icon }) => (

@@ -16,4 +16,5 @@ export const manifest: ToolManifest = {
   claims: (query) => (readDate(query).from ? 1 : query.tokens.some((w) => w === 'calendar' || w === 'holiday') ? 0.8 : 0),
   readSlots: readDate,
   load: async () => import('./view'),
+  strip: async () => import('./strip'),
 };

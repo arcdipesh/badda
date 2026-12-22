@@ -7,10 +7,10 @@ test('a game of Bagh-Chal: Badda answers, undo works', async ({ page }) => {
   await page.getByRole('textbox', { name: 'Ask Badda' }).fill('badda bagh chal khelum na');
   await page.keyboard.press('Enter');
   await expect(page.locator('.board .tiger')).toHaveCount(4);
-  await expect(page.locator('.line')).toHaveText('La aija, khelum!');
+  await expect(page.locator('.line')).toHaveText('La aau, khelaun!');
   await page.getByRole('button', { name: point(1, 3) }).click();
   await expect(page.locator('.board .goat')).toHaveCount(1);
-  await expect(page.locator('.line')).toHaveText('Tero palo.', { timeout: 10_000 });
+  await expect(page.locator('.line')).toHaveText('Timro palo.', { timeout: 10_000 });
   await expect(page.locator('.facts')).toContainText('19');
   await page.getByRole('button', { name: 'Undo' }).click();
   await expect(page.locator('.board .goat')).toHaveCount(0);

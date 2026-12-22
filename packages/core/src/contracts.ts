@@ -57,6 +57,8 @@ export interface ToolManifest {
   readSlots?: (query: CleanQuery) => Slots;
   /** Lazy, so a tool nobody opens costs nothing. */
   load: () => Promise<Tool>;
+  /** A line or two for the home screen, which opens the tool when pressed. For things worth a glance every day, not for news. */
+  strip?: () => Promise<{ Strip: ComponentType<{ lang: Lang }> }>;
 }
 
 export interface Tool {

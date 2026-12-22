@@ -36,7 +36,7 @@ export default defineConfig({
   ],
   resolve: { dedupe: ['preact', '@preact/signals'] },
   // jSquash finds its .wasm next to its own file, which pre-bundling would break.
-  optimizeDeps: { exclude: ['@jsquash/jpeg'] },
+  optimizeDeps: { exclude: ['@jsquash/jpeg', '@jsquash/webp'] },
   worker: { format: 'es' },
   server: { fs: { allow: ['../..'] } },
 });

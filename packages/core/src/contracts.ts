@@ -33,6 +33,11 @@ export interface ToolManifest {
   engines: EngineSlot[];
   /** The tool is hidden on devices without these. */
   needs?: Capability[];
+  /**
+   * How sure the tool is that a phrase is its own, 0 to 1, from its shape and not its words:
+   * "25 * 4" or "2081-05-12". Checked before the intent engine.
+   */
+  claims?: (query: CleanQuery) => number;
   /** Pull values such as sizes and units out of the query. */
   readSlots?: (query: CleanQuery) => Slots;
   /** Lazy, so a tool nobody opens costs nothing. */
@@ -62,6 +67,7 @@ export interface ToolViewProps {
 export interface EngineIO {
   intent: { in: IntentInput; out: IntentMatch[] };
   'image-codec': { in: ImageEncodeInput; out: Blob };
+  arithmetic: { in: { expression: string }; out: ArithmeticAnswer };
 }
 export type EngineSlot = keyof EngineIO;
 
@@ -76,9 +82,16 @@ export interface IntentMatch {
 }
 export interface ImageEncodeInput {
   image: ImageData;
-  /** 1 to 100. */
+  format: ImageFormat;
+  /** 1 to 100. PNG ignores it. */
   quality: number;
 }
+export type ImageFormat = 'image/jpeg' | 'image/png' | 'image/webp';
+
+/** A sum that has no answer is still an answer, not an engine failure. */
+export type ArithmeticAnswer =
+  | { ok: true; /** Digits only, "-1234.5" */ decimal: string; /** "1/3" when it is not whole */ fraction?: string; exact: boolean }
+  | { ok: false; reason: 'syntax' | 'divide-by-zero' | 'too-big' | 'no-answer' };
 
 export interface EngineInfo {
   id: string;

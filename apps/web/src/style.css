@@ -63,11 +63,12 @@ p { margin: .5rem 0; max-width: 38rem; }
 .facts dt { color: var(--quiet); }
 .facts dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; }
 
+.actions button { max-width: 100%; overflow-wrap: anywhere; }
 .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1.25rem 0; }
 .actions button, .problem button, .update button { min-height: 3rem; padding: .4rem 1.2rem; border: 2px solid var(--text); border-radius: .75rem; background: none; color: var(--text); font: 600 1.0625rem var(--display); cursor: pointer; }
 .actions .main { background: var(--text); color: var(--paper); }
 button:disabled { opacity: .5; cursor: default; }
-.plain { border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.actions .plain, .plain { border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
 .photo { margin: 1.25rem 0; }
 .photo img { display: block; max-width: 100%; max-height: 60vh; border-radius: .5rem; }
 .note { color: var(--quiet); }

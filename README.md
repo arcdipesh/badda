@@ -9,7 +9,7 @@ Handy tools for Nepal that run on your own phone or computer. Ask in English, Ne
 - **Same input, same answer.** No LLM. Every result names the engine that made it.
 - **One app everywhere.** Android, iPhone, desktop and any modern browser.
 
-Badda is in Foundations. [docs/STATUS.md](docs/STATUS.md) says what works today and [docs/PLAN.md](docs/PLAN.md) says what comes next.
+Today Badda does land units, photos, sums, everyday units and Nepali dates. [docs/STATUS.md](docs/STATUS.md) says what works today and [docs/PLAN.md](docs/PLAN.md) says what comes next.
 
 ## Run it
 

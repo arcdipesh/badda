@@ -34,6 +34,9 @@ export function App() {
   );
 }
 
+/** Tools whose first example is shown under the box. */
+const SUGGESTED = app.tools.slice(0, 3).map((tool) => tool.id);
+
 /** Everything Badda says comes out of this bubble. */
 function Bubble({ big }: { big?: boolean }) {
   const text = useSignal('');
@@ -59,7 +62,7 @@ function Bubble({ big }: { big?: boolean }) {
         </div>
       ) : big && (
         <div class="picks">
-          {app.tools.map((c) => (
+          {SUGGESTED.map((id) => app.registry.get(id)!).map((c) => (
             <button key={c.id} onClick={() => { text.value = c.examples[0]!; void app.submit(c.examples[0]!); }}>{c.examples[0]}</button>
           ))}
         </div>
@@ -80,6 +83,15 @@ function Home() {
           </li>
         ))}
       </ul>
+      {app.recent.value.length > 0 && (
+        <>
+          <h1>{t(T.recent)}</h1>
+          <div class="actions">
+            {app.recent.value.map((r) => <button key={r} onClick={() => app.submit(r)}>{r}</button>)}
+            <button class="plain" onClick={() => app.setRecent([])}>{t(T.clear)}</button>
+          </div>
+        </>
+      )}
     </>
   );
 }

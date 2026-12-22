@@ -66,10 +66,10 @@ test('the whole app switches to Nepali and remembers it', async ({ page }) => {
 });
 
 // The image-codec test kit: every engine meets the same limit, and no tool code changes.
-for (const [id, name] of [['mozjpeg', 'MozJPEG'], ['canvas', 'Browser']] as const) {
+for (const [id, name] of [['jsquash', 'jSquash'], ['canvas', 'Browser']] as const) {
   test(`photo compression meets the limit with the ${name} engine`, async ({ page }) => {
     await page.getByRole('link', { name: 'Settings' }).click();
-    await page.getByLabel('Photo compression').selectOption(id);
+    await page.getByLabel('Photo engine').selectOption(id);
     await page.getByRole('link', { name: 'Badda', exact: true }).click();
     await ask(page, 'photo compress garde 100kb');
     await expect(page.getByLabel('Size limit in KB')).toHaveValue('100');
@@ -85,7 +85,7 @@ for (const [id, name] of [['mozjpeg', 'MozJPEG'], ['canvas', 'Browser']] as cons
     const saving = page.waitForEvent('download');
     await page.getByRole('button', { name: 'Save photo' }).click();
     const download = await saving;
-    expect(download.suggestedFilename()).toBe('ghar-small.jpg');
+    expect(download.suggestedFilename()).toBe('ghar-badda.jpg');
     const bytes = readFileSync(await download.path());
     expect(bytes.length).toBeLessThanOrEqual(100 * 1024);
     expect(bytes.length).toBeGreaterThan(20 * 1024);
@@ -94,7 +94,7 @@ for (const [id, name] of [['mozjpeg', 'MozJPEG'], ['canvas', 'Browser']] as cons
 }
 
 test('a file that is not a photo is explained', async ({ page }) => {
-  await page.goto('/#/t/photo-compress');
+  await page.goto('/#/t/photo');
   const chooser = page.waitForEvent('filechooser');
   await page.getByRole('button', { name: 'Choose a photo' }).click();
   await (await chooser).setFiles({ name: 'notes.jpg', mimeType: 'image/jpeg', buffer: Buffer.alloc(300 * 1024, 'x') });
@@ -108,20 +108,62 @@ test('everything works offline after one visit', async ({ page, context, browser
   await page.reload();
   await ask(page, '1 bigha kati kattha');
   await expect(page.locator('.answer')).toHaveText('20 kattha');
-  await page.goto('/#/t/photo-compress');
+  await page.goto('/#/t/photo');
   await expect(page.getByRole('button', { name: 'Choose a photo' })).toBeEnabled();
   const photo = await makePhoto(page, 800, 600);
   const chooser = page.waitForEvent('filechooser');
   await page.getByRole('button', { name: 'Choose a photo' }).click();
   await (await chooser).setFiles({ name: 'a.png', mimeType: 'image/png', buffer: photo });
-  await expect(page.locator('.facts')).toContainText('MozJPEG', { timeout: 25_000 });
+  await expect(page.locator('.facts')).toContainText('jSquash', { timeout: 25_000 });
 });
 
 test('nothing runs off the side of the screen', async ({ page }) => {
-  for (const at of ['/#/', '/#/t/land-units', '/#/t/photo-compress', '/#/settings']) {
+  for (const at of ['/#/', '/#/t/land-units', '/#/t/photo', '/#/t/calculator', '/#/t/units', '/#/t/dates', '/#/settings']) {
     await page.goto(at);
     await expect(page.getByRole('heading').first()).toBeVisible();
     const over = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
     expect(over, at).toBeLessThanOrEqual(0);
   }
+});
+
+test('sums, units and dates answer straight from the box', async ({ page }) => {
+  await ask(page, '1 lakh 20 hajar ko 13%');
+  await expect(page.locator('.answer')).toHaveText('15,600');
+  await ask(page, '10 / 0');
+  await expect(page.locator('.problem')).toHaveText('Nothing can be divided by zero.');
+  await ask(page, '10 tola kati gram');
+  await expect(page.locator('.answer')).toHaveText('116.638 grams');
+  await ask(page, '2072-01-12 lai AD ma');
+  await expect(page.locator('.answer')).toHaveText('25 April 2015 Saturday');
+  await page.getByLabel('Calendar').selectOption('ad');
+  await expect(page.locator('.answer')).toHaveText('12 Baisakh 2072 Saturday');
+  await page.getByLabel('Day').fill('31');
+  await expect(page.locator('.problem')).toBeVisible();
+});
+
+test('a photo is resized and saved in another format', async ({ page, browserName }) => {
+  for (const [say, type, start] of [['photo 300x400 png', 'png', [0x89, 0x50, 0x4e]], ['photo 300x400 webp', 'webp', [0x52, 0x49, 0x46]]] as const) {
+    await ask(page, say);
+    const chooser = page.waitForEvent('filechooser');
+    await page.getByRole('button', { name: 'Choose a photo' }).click();
+    await (await chooser).setFiles({ name: 'me.png', mimeType: 'image/png', buffer: await makePhoto(page, 900, 700) });
+    await expect(page.locator('.facts'), browserName).toContainText('300 × 400', { timeout: 25_000 });
+    expect(await page.locator('.photo img').evaluate((i: HTMLImageElement) => i.decode().then(() => [i.naturalWidth, i.naturalHeight]))).toEqual([300, 400]);
+    const saving = page.waitForEvent('download');
+    await page.getByRole('button', { name: 'Save photo' }).click();
+    const download = await saving;
+    expect(download.suggestedFilename()).toBe(`me-badda.${type}`);
+    expect([...readFileSync(await download.path()).subarray(0, 3)]).toEqual(start);
+  }
+});
+
+test('recent requests come back and can be cleared', async ({ page }) => {
+  await ask(page, '3 pathi kati litre');
+  await page.getByRole('link', { name: 'Badda', exact: true }).click();
+  await page.reload();
+  await page.getByRole('button', { name: '3 pathi kati litre' }).click();
+  await expect(page.locator('.answer')).toHaveText('13.6379 litres');
+  await page.getByRole('link', { name: 'Badda', exact: true }).click();
+  await page.getByRole('button', { name: 'Clear' }).click();
+  await expect(page.getByRole('heading', { name: 'Recent' })).toHaveCount(0);
 });

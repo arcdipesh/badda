@@ -29,12 +29,12 @@ F1 to F4 run in order. After Gate 1, P1 to P6 can run side by side. After Gate 2
 
 ## Engine slots
 
-Slots are added when their first tool is built. `intent` and `image-codec` exist today.
+Slots are added when their first tool is built. `intent`, `image-codec` and `arithmetic` exist today.
 
 | Slot | Default | Swap to |
 | --- | --- | --- |
 | intent | Word rules | Trained word-pattern model |
-| image-codec | MozJPEG | Browser |
+| image-codec | jSquash (MozJPEG, libwebp) | Browser |
 | heic | HEIC decoder | Browser's own |
 | cutout | U²-Netp | BiRefNet lite, desktop only |
 | ocr | Tesseract | ONNX OCR model |
@@ -42,7 +42,7 @@ Slots are added when their first tool is built. `intent` and `image-codec` exist
 | scan-edges | Own scanner | OpenCV.js |
 | pdf-render | pdf.js | PDFium |
 | pdf-edit | pdf-lib | qpdf |
-| arithmetic | Own parser with math.js | Another parser |
+| arithmetic | Own exact-fraction engine | math.js |
 | algebra | nerdamer | SymPy on Pyodide |
 | stats | simple-statistics with jStat | SciPy on Pyodide |
 | game-ai | Alpha-beta search | Monte Carlo search |

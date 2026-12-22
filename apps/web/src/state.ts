@@ -39,6 +39,15 @@ for (const slot of engines.slots()) {
   engineChoice.value = { ...engineChoice.value, [slot]: engines.current(slot) };
 }
 
+const saved = platform.settings.get('recent');
+/** The last few requests, kept only on this device. */
+export const recent = signal<string[]>(saved ? saved.split('\n').filter(Boolean) : []);
+const remember = (raw: string) => setRecent([raw, ...recent.value.filter((r) => r !== raw)].slice(0, 5));
+export function setRecent(list: string[]) {
+  recent.value = list;
+  platform.settings.set('recent', list.join('\n'));
+}
+
 effect(() => {
   document.documentElement.lang = lang.value;
   platform.settings.set('lang', lang.value);
@@ -77,7 +86,10 @@ export async function submit(raw: string) {
   if (!raw.trim()) return;
   const route = await ask(raw);
   register.value = route.query.register;
-  if (route.kind === 'open') return openTool(route.tool, route.tool.readSlots?.(route.query));
+  if (route.kind === 'open') {
+    remember(raw.trim());
+    return openTool(route.tool, route.tool.readSlots?.(route.query));
+  }
   choices.value = route.kind === 'choose' ? route.tools : tools;
   slots.value = {};
   say(route.kind);

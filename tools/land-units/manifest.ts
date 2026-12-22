@@ -16,6 +16,7 @@ export const manifest: ToolManifest = {
     '५ आना कति वर्गमिटर',
   ],
   engines: [],
+  claims: (query) => (readLand(query).from ? 0.8 : 0),
   readSlots: readLand,
   load: async () => import('./view'),
 };

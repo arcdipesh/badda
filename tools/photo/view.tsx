@@ -1,29 +1,46 @@
 import { useSignal } from '@preact/signals';
 import { useEffect, useRef } from 'preact/hooks';
-import type { Localized, ToolViewProps } from '@badda/core';
-import { TooSmallTarget, UnreadablePhoto, compress, type Compressed } from './run';
+import type { ImageFormat, Localized, ToolViewProps } from '@badda/core';
+import { TooSmallTarget, UnreadablePhoto, processPhoto, type Processed } from './run';
 
 const TEXT = {
   limit: { en: 'Size limit in KB', ne: 'साइजको सीमा (KB)' },
+  width: { en: 'Width in pixels', ne: 'चौडाइ (पिक्सेल)' },
+  height: { en: 'Height in pixels', ne: 'उचाइ (पिक्सेल)' },
+  format: { en: 'Save as', ne: 'यसमा सेभ गर' },
+  blank: { en: 'Leave a box empty to keep it as it is. With both width and height, the edges are cropped to fit.', ne: 'नचाहिने ठाउँ खाली छोड। चौडाइ र उचाइ दुवै दिए किनारा काटेर मिलाइन्छ।' },
   choose: { en: 'Choose a photo', ne: 'फोटो छान' },
   another: { en: 'Choose another photo', ne: 'अर्को फोटो छान' },
-  again: { en: 'Compress again', ne: 'फेरि सानो बनाऊ' },
+  again: { en: 'Apply again', ne: 'फेरि गर' },
   save: { en: 'Save photo', ne: 'फोटो सेभ गर' },
   share: { en: 'Share photo', ne: 'फोटो पठाऊ' },
-  bad: { en: 'Enter a limit of 5 KB or more.', ne: '५ KB वा त्योभन्दा बढी राख।' },
+  bad: { en: 'Use a limit of 5 KB or more, and a width and height from 1 to 8000.', ne: 'सीमा ५ KB वा बढी, चौडाइ र उचाइ १ देखि ८००० सम्म राख।' },
   private: { en: 'Your photo stays on this device.', ne: 'फोटो यही डिभाइसमा रहन्छ।' },
   size: { en: 'Dimensions', ne: 'नाप' },
   made: { en: 'Engine', ne: 'इन्जिन' },
-  alt: { en: 'Compressed photo', ne: 'सानो बनाइएको फोटो' },
+  alt: { en: 'Finished photo', ne: 'तयार फोटो' },
 } satisfies Record<string, Localized>;
+const FORMATS: Record<ImageFormat, [name: string, ending: string]> = {
+  'image/jpeg': ['JPG', 'jpg'], 'image/png': ['PNG', 'png'], 'image/webp': ['WebP', 'webp'],
+};
 
 const show = (bytes: number) =>
   bytes < 1024 * 1024 ? `${Math.max(1, Math.round(bytes / 1024))} KB` : `${(bytes / 1024 / 1024).toFixed(1)} MB`;
+/** Undefined for an empty box, NaN for a bad value. */
+const read = (text: string, min: number, max: number) => {
+  if (!text.trim()) return undefined;
+  const n = Number(text);
+  return n >= min && n <= max ? Math.round(n) : NaN;
+};
 
 export function View({ slots, ctx, lang, say }: ToolViewProps) {
-  const limit = useSignal(String(slots.kb ?? 200));
+  const only = slots.width || slots.format;
+  const limit = useSignal(String(slots.kb ?? (only ? '' : 200)));
+  const width = useSignal(String(slots.width ?? ''));
+  const height = useSignal(String(slots.height ?? ''));
+  const format = useSignal((slots.format ?? 'image/jpeg') as ImageFormat);
   const photo = useSignal<File | null>(null);
-  const done = useSignal<{ file: File; url: string; info: Compressed } | null>(null);
+  const done = useSignal<{ file: File; url: string; info: Processed } | null>(null);
   const busy = useSignal(false);
   const job = useRef<AbortController | null>(null);
 
@@ -36,24 +53,27 @@ export function View({ slots, ctx, lang, say }: ToolViewProps) {
     clear();
   }, []);
 
-  const kb = Number(limit.value);
-  const ok = Number.isFinite(kb) && kb >= 5;
+  const kb = read(limit.value, 5, 100_000);
+  const w = read(width.value, 1, 8000), h = read(height.value, 1, 8000);
+  const ok = ![kb, w, h].some(Number.isNaN);
 
   async function work(file: File) {
     job.current?.abort();
     const mine = (job.current = new AbortController());
     clear();
     photo.value = file;
-    if (file.size <= kb * 1024 && file.type === 'image/jpeg') {
+    if (kb && !w && !h && file.type === format.value && file.size <= kb * 1024) {
       busy.value = false;
       return say('photo-small', { from: show(file.size) });
     }
     busy.value = true;
     say('photo-working');
     try {
-      const info = await compress(file, kb * 1024, ctx.engines, mine.signal);
+      const options = { format: format.value, maxBytes: kb && kb * 1024, width: w, height: h };
+      const info = await processPhoto(file, options, ctx.engines, mine.signal);
       if (mine.signal.aborted) return;
-      const result = new File([info.value], `${file.name.replace(/\.[^.]+$/, '')}-small.jpg`, { type: 'image/jpeg' });
+      const name = `${file.name.replace(/\.[^.]+$/, '')}-badda.${FORMATS[options.format][1]}`;
+      const result = new File([info.value], name, { type: options.format });
       done.value = { file: result, url: URL.createObjectURL(result), info };
       say('photo-done', { from: show(file.size), to: show(result.size) });
     } catch (error) {
@@ -63,7 +83,7 @@ export function View({ slots, ctx, lang, say }: ToolViewProps) {
         say('photo-unreadable');
       } else {
         if (!(error instanceof TooSmallTarget)) console.error(error);
-        say('photo-failed');
+        say(error instanceof TooSmallTarget ? 'photo-failed' : 'photo-broken');
       }
     } finally {
       if (job.current === mine) busy.value = false;
@@ -75,15 +95,27 @@ export function View({ slots, ctx, lang, say }: ToolViewProps) {
     if (file) await work(file);
   }
 
+  const number = (label: Localized, signal: typeof limit, value: number | undefined) => (
+    <label class="field">
+      <span>{label[lang]}</span>
+      <input inputMode="numeric" value={signal.value} aria-invalid={Number.isNaN(value)} onInput={(e) => (signal.value = e.currentTarget.value)} />
+    </label>
+  );
   const result = done.value;
   return (
     <>
       <div class="fields">
+        {number(TEXT.limit, limit, kb)}
         <label class="field">
-          <span>{TEXT.limit[lang]}</span>
-          <input inputMode="numeric" value={limit.value} aria-invalid={!ok} onInput={(e) => (limit.value = e.currentTarget.value)} />
+          <span>{TEXT.format[lang]}</span>
+          <select value={format.value} onChange={(e) => (format.value = e.currentTarget.value as ImageFormat)}>
+            {Object.entries(FORMATS).map(([type, [name]]) => <option key={type} value={type}>{name}</option>)}
+          </select>
         </label>
+        {number(TEXT.width, width, w)}
+        {number(TEXT.height, height, h)}
       </div>
+      <p class="note">{TEXT.blank[lang]}</p>
       {!ok && <p class="problem" role="alert">{TEXT.bad[lang]}</p>}
       {result && (
         <figure class="photo">

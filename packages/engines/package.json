@@ -9,6 +9,7 @@
   },
   "dependencies": {
     "@badda/core": "workspace:*",
-    "@jsquash/jpeg": "^1.6.0"
+    "@jsquash/jpeg": "^1.6.0",
+    "@jsquash/webp": "^1.5.0"
   }
 }

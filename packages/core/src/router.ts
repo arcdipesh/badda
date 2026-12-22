@@ -19,6 +19,8 @@ export function createRouter(engines: EngineRunner, clean: Cleaner, tools: ToolM
 
   return async (raw: string): Promise<Route> => {
     const query = clean(raw);
+    const claims = tools.map((tool) => ({ tool, score: tool.claims?.(query) ?? 0 })).sort((a, b) => b.score - a.score);
+    if (claims[0] && claims[0].score >= OPEN_AT) return { kind: 'open', tool: claims[0].tool, query };
     const { value } = await engines.run('intent', { tokens: query.tokens, tools: trained });
     const matches = value.filter((m) => m.score >= SHOW_AT).slice(0, 3);
     const [first, second] = matches;

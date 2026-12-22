@@ -6,5 +6,6 @@ import type { EngineConfig } from '@badda/core';
  */
 export const engineConfig: EngineConfig = {
   intent: { default: 'rules', fallback: [] },
-  'image-codec': { default: 'mozjpeg', fallback: ['canvas'] },
+  'image-codec': { default: 'jsquash', fallback: ['jsquash', 'canvas'] },
+  arithmetic: { default: 'exact', fallback: [] },
 };

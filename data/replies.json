@@ -43,5 +43,10 @@
     "casual": { "en": "Tyati sano ta bhayena. Ali thulo size rakha.", "ne": "त्यति सानो त भएन। अलि ठूलो साइज राख।" },
     "friendly": { "en": "I couldn't get it that small. Try a larger size limit.", "ne": "त्यति सानो भएन। अलि ठूलो साइज राख।" },
     "formal": { "en": "The photo could not be made that small. Please allow a larger size.", "ne": "त्यति सानो हुन सकेन। कृपया अलि ठूलो साइज राख्नुहोस्।" }
+  },
+  "photo-broken": {
+    "casual": { "en": "Kehi bigriyo yaar. Feri try gara.", "ne": "केही बिग्रियो यार। फेरि ट्राई गर।" },
+    "friendly": { "en": "Something went wrong with that photo. Try again, or choose another engine in Settings.", "ne": "यो फोटोमा केही बिग्रियो। फेरि कोसिस गर, वा सेटिङमा अर्को इन्जिन छान।" },
+    "formal": { "en": "The photo could not be processed. Please try again, or choose another engine in Settings.", "ne": "फोटो तयार हुन सकेन। कृपया फेरि प्रयास गर्नुहोस्, वा सेटिङमा अर्को इन्जिन छान्नुहोस्।" }
   }
 }

@@ -24,7 +24,7 @@ function readDevice(): DeviceInfo {
 }
 
 /** Browser, installed web app and the Android launcher all use this one. */
-export function createWebPlatform({ server = false }: { server?: boolean } = {}): Platform {
+export function createWebPlatform({ server = false, helper = false }: { server?: boolean; helper?: boolean } = {}): Platform {
   const device = readDevice();
   const memory = new Map<string, string>();
   const listeners = new Set<() => void>();
@@ -82,7 +82,7 @@ export function createWebPlatform({ server = false }: { server?: boolean } = {})
         setTimeout(() => URL.revokeObjectURL(url), 60_000);
       },
     },
-    server: server ? { origin: location.origin, send: (path, init) => fetch(`/api${path}`, init) } : undefined,
+    server: server ? { origin: location.origin, helper, send: (path, init) => fetch(`/api${path}`, init) } : undefined,
     onOpened: watchOpened,
     copy: (text) => navigator.clipboard.writeText(text),
     share: canShare ? (files) => sharing({ files }) : undefined,

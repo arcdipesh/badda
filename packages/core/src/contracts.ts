@@ -478,6 +478,8 @@ export interface Platform {
   server?: {
     /** Such as "https://badda.org". */
     origin: string;
+    /** It can ask a language model which tool a request means. Only when the person switched that on. */
+    helper: boolean;
     /** `path` starts after /api. Fails like fetch when there is no internet. */
     send(path: string, init?: RequestInit): Promise<Response>;
   };

@@ -62,6 +62,8 @@ const namedFiles: Plugin = {
 
 /** Badda's server, for `pnpm dev` and `pnpm preview`. It is the same code as on the live site, but forgets everything when it stops. */
 const SERVER = process.env.BADDA_API === '1';
+/** The optional second look by a language model. It needs the server too. */
+const HELPER = SERVER && process.env.BADDA_AI === '1';
 const api: Plugin = (() => {
   const store = memoryStore();
   const mount = ({ middlewares }: { middlewares: Connect.Server }) => {
@@ -83,7 +85,7 @@ const OPENS = { 'image/jpeg': ['.jpg', '.jpeg'], 'image/png': ['.png'], 'image/w
 
 export default defineConfig({
   preview: { headers },
-  define: { __VERSION__: JSON.stringify(root.version), __SERVER__: JSON.stringify(SERVER) },
+  define: { __VERSION__: JSON.stringify(root.version), __SERVER__: JSON.stringify(SERVER), __HELPER__: JSON.stringify(HELPER) },
   plugins: [
     preact(),
     namedFiles,

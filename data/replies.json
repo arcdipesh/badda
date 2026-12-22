@@ -436,5 +436,17 @@
     "casual": { "en": "Metaidiye. Aba pathaudaina.", "ne": "मेटाइदिएँ। अब पठाउँदैन।" },
     "friendly": { "en": "Deleted. Nothing more is sent.", "ne": "मेटाएँ। अब केही पठाइँदैन।" },
     "formal": { "en": "The copy is deleted. Nothing more is sent.", "ne": "मेटाइदिएँ। अब केही पठाइँदैन।" }
+  },
+  "helper-asking": {
+    "mood": "thinking",
+    "casual": { "en": "Ek chin, sodhera aauchhu...", "ne": "एक छिन, सोधेर आउँछु..." },
+    "friendly": { "en": "I'm not sure. Let me ask an AI...", "ne": "पक्का भएन। AI लाई सोध्दै छु..." },
+    "formal": { "en": "I am not sure. Let me ask an AI...", "ne": "पक्का भएन। AI लाई सोध्दै छु..." }
+  },
+  "helper-picked": {
+    "mood": "not-sure",
+    "casual": { "en": "AI le yo bhanyo. Milyo?", "ne": "AI ले यो भन्यो। मिल्यो?" },
+    "friendly": { "en": "An AI picked this one. Is it right?", "ne": "यो AI ले छानेको हो। मिल्यो?" },
+    "formal": { "en": "An AI chose this one. Is it right?", "ne": "यो AI ले छानेको हो। मिल्यो?" }
   }
 }

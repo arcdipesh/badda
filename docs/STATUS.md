@@ -1,6 +1,6 @@
 # Status
 
-Last updated 22 Dec 2026, version 2026.12.27. Current step: every Phase 1 and 2 tool is built. Share links and feedback switch on once the site has storage ([DEPLOY.md](DEPLOY.md), step 5).
+Last updated 22 Dec 2026, version 2026.12.28. Current step: every Phase 1 and 2 tool is built. Share links and feedback switch on once the site has storage ([DEPLOY.md](DEPLOY.md), step 5).
 
 | Plan | State | Left to do |
 | --- | --- | --- |
@@ -32,6 +32,7 @@ Last updated 22 Dec 2026, version 2026.12.27. Current step: every Phase 1 and 2 
 - **Remove a background:** clear, white, blue, red or any colour
 - **Share:** a locked link to a photo or document that runs out after 1, 3 or 7 days (once the site has storage)
 - **PDF:** photos to PDF, join, pick pages, make smaller, pages to photos
+- **Ask an AI:** a second look at requests Badda missed. Off by default, it can only name a tool (once the site has the binding)
 - **Your other devices:** history, saved papers, spellings and language kept the same, locked, with a code instead of an account (once the site has storage)
 - **Home page:** today's Nepali date, tithi or holiday, and a clock
 - **Games:** Bagh-Chal as goats or tigers, Callbreak with three players from Badda, and Tin Guti, each at three levels

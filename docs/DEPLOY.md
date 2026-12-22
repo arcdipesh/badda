@@ -21,6 +21,13 @@ Share links and "Your other devices" stay hidden, and feedback goes to GitHub, u
 
 The free plan stores 1 GB and takes 1,000 writes a day. At the limit Badda says it is busy; nothing is charged.
 
+## 6. Switch on the AI second look (optional)
+
+1. In the Pages project, under Settings, Bindings, add a Workers AI binding. The variable name must be `AI`.
+2. Add the environment variable `BADDA_AI` with the value `1`, and deploy again. A switch appears in Badda's Settings, off for everyone.
+
+It uses the free 10,000 neurons a day. On the Workers Free plan it stops there. On a paid plan Cloudflare charges for more, so set a spending limit first.
+
 ## Reading the feedback
 
 In the dashboard, open the KV namespace and search for keys that start with `feedback/`. Or, for a list of everything with the words in it:

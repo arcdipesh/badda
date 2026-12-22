@@ -33,6 +33,8 @@ export const T = {
   },
   privacyShare: { en: 'The one exception is a share link, where a locked copy is stored until the link runs out.', ne: 'सेयर लिङ्कमा मात्र लक गरिएको प्रति लिङ्क सकिएसम्म राखिन्छ।' },
   privacyMore: { en: 'Privacy', ne: 'गोपनीयता' },
+  helper: { en: 'Ask an AI when Badda does not understand', ne: 'Badda ले नबुझेको कुरा AI लाई सोध' },
+  helperHow: { en: 'Only the request you typed is sent, to a language model at Cloudflare. It may only name a tool, and can be wrong. Cloudflare does not keep the text or train on it. Off, everything stays on this device.', ne: 'तिमीले लेखेको अनुरोध मात्र Cloudflare को AI मोडेलमा जान्छ। त्यसले साधनको नाम मात्र भन्छ, र गल्ती पनि हुन सक्छ। Cloudflare ले त्यो राख्दैन, त्यसबाट AI सिकाउँदैन। बन्द गरे सबै यही डिभाइसमा रहन्छ।' },
   sync: { en: 'Your other devices', ne: 'तिम्रा अरू डिभाइस' },
   syncMissing: { en: 'This copy of Badda has no server, so it cannot do this.', ne: 'Badda को यो प्रतिसँग सर्भर छैन, त्यसैले यो मिल्दैन।' },
   syncWhat: { en: 'Badda can keep your history, saved papers, spelling choices and language the same on your phone and computer. Photos, files and sums stay where they are.', ne: 'Badda ले इतिहास, सेभ गरेका शोधपत्र, हिज्जेका रोजाइ र भाषा तिम्रो फोन र कम्प्युटरमा एउटै राख्न सक्छ। फोटो, फाइल र हिसाब जहाँ छन् त्यहीँ रहन्छन्।' },

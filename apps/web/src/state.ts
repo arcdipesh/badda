@@ -8,7 +8,7 @@ import { createWebPlatform } from '@badda/platform';
 import lexicon from '../../../data/lexicon.json';
 import replies from '../../../data/replies.json';
 
-export const platform = createWebPlatform({ server: __SERVER__ });
+export const platform = createWebPlatform({ server: __SERVER__, helper: __HELPER__ });
 export const engines = new EngineHost(adapters, engineConfig, platform.device);
 
 // Adding a folder under tools/ is all it takes: the shell is never edited.
@@ -72,6 +72,7 @@ effect(() => {
 /** The page the last request opened. While it is on show, its values must stay. */
 let requested: string | null = null;
 addEventListener('hashchange', () => {
+  if (location.hash !== requested) turn++;
   path.value = location.hash.slice(1) || '/';
   // Compare addresses, not event order: two quick changes can arrive as events late, both showing the last page.
   if (location.hash === requested) return;
@@ -109,14 +110,43 @@ function go(hash: string) {
   scrollTo(0, 0);
 }
 
+/** Off until the person switches it on in Settings. */
+export const helperOn = signal(!!platform.server?.helper && platform.settings.get('helper') === 'yes');
+export function setHelper(on: boolean) {
+  helperOn.value = on;
+  platform.settings.set('helper', on ? 'yes' : 'no');
+}
+/** Asks a language model which tool a request means. Null when it does not know, takes too long or cannot be reached. */
+async function secondLook(raw: string): Promise<ToolManifest | null> {
+  try {
+    const answer = await platform.server!.send('/understand', { method: 'POST', body: JSON.stringify({ said: [...raw.trim()].slice(0, 200).join('') }), signal: AbortSignal.timeout(8000) });
+    const { tool } = answer.ok ? (await answer.json()) as { tool: string | null } : { tool: null };
+    return tools.find((t) => t.id === tool) ?? null;
+  } catch {
+    return null;
+  }
+}
+
+let turn = 0;
 export async function submit(raw: string) {
   if (!raw.trim()) return;
-  const route = await ask(raw);
+  const mine = ++turn, route = await ask(raw);
   register.value = route.query.register;
   asked.value = raw.trim();
   if (route.kind === 'open') {
     remember(raw.trim());
     return openTool(route.tool, route.tool.readSlots?.(route.query));
+  }
+  if (helperOn.value) {
+    say('helper-asking');
+    const tool = await secondLook(raw);
+    // Something else was asked, or another page opened, while waiting.
+    if (mine !== turn) return;
+    if (tool) {
+      remember(raw.trim());
+      openTool(tool, tool.readSlots?.(route.query));
+      return say('helper-picked');
+    }
   }
   choices.value = route.kind === 'choose' ? route.tools : tools;
   slots.value = {};

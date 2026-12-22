@@ -221,6 +221,12 @@ function Settings() {
           </select>
         </label>
       </div>
+      {platform.server?.helper && (
+        <>
+          <label class="inline"><input type="checkbox" checked={app.helperOn.value} onChange={(e) => app.setHelper(e.currentTarget.checked)} />{t(T.helper)}</label>
+          <p class="quiet">{t(T.helperHow)}</p>
+        </>
+      )}
       <h2>{t(T.about)}</h2>
       <Wordmark />
       <p>{t(T.privacy)}{app.platform.server && ` ${t(T.privacyShare)}`} <a href="./privacy.html">{t(T.privacyMore)}</a></p>

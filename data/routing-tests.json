@@ -71,6 +71,8 @@
     {"say": "twenty five times four", "tool": "calculator"}
   ],
   "open": [
+    {"say": "म्याट्रिक्सको डिटरमिनान्ट निकाल", "tool": "algebra"},
+    {"say": "3x3 matrix multiply garnu cha", "tool": "algebra"},
     {"say": "preeti font lai nepali unicode banau", "tool": "preeti"},
     {"say": "yo priti ma lekheko cha", "tool": "preeti"},
     {"say": "yo file share gardeu", "tool": "share"},
@@ -151,6 +153,10 @@
     "yo k ho"
   ],
   "slots": [
+    {"say": "determinant of [1 2; 3 4]", "tool": "algebra", "slots": {"matrix": "determinant", "grid": "[[\"1\",\"2\"],[\"3\",\"4\"]]"}},
+    {"say": "matrix ko inverse nikala 2 0 | 1 -1/2", "tool": "algebra", "slots": {"matrix": "inverse", "grid": "[[\"2\",\"0\"],[\"1\",\"-1/2\"]]"}},
+    {"say": "eigenvalues of [[2,1],[1,2]]", "tool": "algebra", "slots": {"matrix": "eigen", "grid": "[[\"2\",\"1\"],[\"1\",\"2\"]]"}},
+    {"say": "matrix multiplication", "tool": "algebra", "slots": {"matrix": "multiply"}},
     {"say": "8 aana lai ropani", "tool": "land-units", "slots": {"value": 8, "from": "aana", "to": "ropani"}},
     {"say": "2 ropani 8 aana lai sq ft", "tool": "land-units", "slots": {"value": 2.5, "from": "ropani", "to": "sqft"}},
     {"say": "पाँच आना कति वर्ग मिटर", "tool": "land-units", "slots": {"value": 5, "from": "aana", "to": "sqm"}},

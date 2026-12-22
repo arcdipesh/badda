@@ -86,6 +86,7 @@ export interface EngineIO {
   'image-codec': { in: ImageEncodeInput; out: Blob };
   arithmetic: { in: { expression: string }; out: ArithmeticAnswer };
   algebra: { in: AlgebraTask; out: AlgebraAnswer };
+  matrix: { in: MatrixTask; out: MatrixAnswer };
   stats: { in: StatsTask; out: StatsAnswer };
   papers: { in: PaperQuery; out: PaperResults };
   'legacy-font': { in: { text: string; to: 'unicode' | 'preeti' }; out: string };
@@ -176,6 +177,40 @@ export type AlgebraAnswer =
     note?: 'none' | 'all' | 'no-real' | 'numeric' | 'plus-c' | 'no-limit';
   }
   | { ok: false; reason: 'syntax' | 'too-hard' | 'no-variable' | 'diverges' };
+
+export type MatrixOp = 'determinant' | 'inverse' | 'solve' | 'multiply' | 'add' | 'subtract' | 'transpose' | 'rank' | 'eigen';
+export interface MatrixTask {
+  op: MatrixOp;
+  /** As typed: "2", "-1/3" or "0.5". Empty is 0. */
+  a: string[][];
+  /** The second matrix, or one column for `solve`. */
+  b?: string[][];
+}
+export interface MatrixGrid {
+  cells: MathNode[][];
+  /** Draw a line before this column, as in [A | B]. */
+  bar?: number;
+}
+export interface MatrixStep {
+  /** Names a line of text in the tool. */
+  rule: string;
+  /** Row operations, such as "R₂ → R₂ − 3R₁". The same in every language. */
+  ops?: string[];
+  grid?: MatrixGrid;
+  math?: MathNode;
+}
+export type MatrixAnswer =
+  | {
+    ok: true;
+    grid?: MatrixGrid;
+    number?: MathNode;
+    /** x₁ = 2 and so on. */
+    values?: MathNode[];
+    eigen?: { value: MathNode; about?: number; vectors: MathNode[][] }[];
+    note?: 'no-inverse' | 'no-solution' | 'endless' | 'no-vectors';
+    steps: MatrixStep[];
+  }
+  | { ok: false; reason: 'number' | 'square' | 'same-size' | 'inner-size' | 'one-column' | 'too-big' | 'too-hard' };
 
 export type Distribution = 'normal' | 't' | 'chi2' | 'f' | 'binomial' | 'poisson';
 /** Lists hold numbers only: the tool leaves out empty cells, in pairs where rows belong together. */

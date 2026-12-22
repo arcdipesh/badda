@@ -301,3 +301,15 @@ input[type='checkbox'] { flex: none; width: 1.375rem; height: 1.375rem; margin: 
 .typed.plain { font-size: 1.25rem; }
 :lang(ne) .calendar td button { padding-right: .55rem; }
 :lang(ne) .calendar td small { top: 2px; right: 3px; font-size: .6875rem; }
+
+/* Matrices */
+.cells { display: grid; gap: 6px; max-width: 30rem; margin: 1rem 0; padding: 0; border: 0; }
+.cells legend { padding: 0 0 .3rem; font-weight: 600; }
+.cells input { width: 100%; min-width: 0; min-height: 50px; padding: 0 .25rem; border: 1px solid var(--edge); border-radius: 14px; background: var(--card); color: var(--ink); font: inherit; text-align: center; }
+.matrix { display: inline-block; max-width: 100%; margin: .5rem 0; padding: 0 .4rem; border: 2px solid var(--ink); border-width: 0 2px; border-radius: 10px; vertical-align: middle; }
+.matrix table { width: auto; }
+.grid.matrix :is(td, td:first-child) { min-width: 0; padding: .35rem .7rem; border: 0; text-align: center; font: 400 1.125rem/1.3 'Mukta', sans-serif; }
+.steps .matrix { display: block; width: fit-content; }
+.grid.matrix td.bar.bar.bar { border-left: 1.5px solid var(--edge); }
+.pairs { align-items: center; }
+.op { display: inline-block; margin-right: 1rem; font-weight: 600; white-space: nowrap; }

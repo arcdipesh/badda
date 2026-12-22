@@ -15,6 +15,8 @@ export const HINTS: Record<AlgebraOp, string> = {
 export const TEXT = {
   task: { en: 'What to do', ne: 'के गर्ने' },
   formula: { en: 'Formula', ne: 'सूत्र' },
+  matrix: { en: 'Matrix', ne: 'म्याट्रिक्स' },
+  kind: { en: 'Formula or matrix', ne: 'सूत्र कि म्याट्रिक्स' },
   equation: { en: 'Equation', ne: 'समीकरण' },
   several: { en: 'For several equations, put a comma between them.', ne: 'धेरै समीकरण भए बीचमा कमा राख।' },
   from: { en: 'From (optional)', ne: 'देखि (नभए पनि हुन्छ)' },

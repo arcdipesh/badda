@@ -54,7 +54,7 @@ function Factors({ e }: { e: MathNode }) {
   );
 }
 
-function Part({ e }: { e: MathNode }): preact.JSX.Element {
+export function Part({ e }: { e: MathNode }): preact.JSX.Element {
   switch (e.k) {
     case 'num':
       // A decimal that came from measuring, not from algebra.

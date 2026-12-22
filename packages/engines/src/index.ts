@@ -1,5 +1,6 @@
 import type { EngineAdapter } from '@badda/core';
 import { stepsAlgebra } from './algebra/engine';
+import { exactMatrix } from './matrix/engine';
 import { classicStats } from './stats/engine';
 import { paperCatalogues } from './papers/engine';
 import { exactArithmetic } from './arithmetic/exact';
@@ -19,6 +20,6 @@ import { wordListTranslit } from './translit/engine';
 
 /** Every adapter in the app. Add yours here; engines.config.ts decides which one runs. */
 export const adapters = [
-  rulesIntent, jsquashCodec, canvasCodec, exactArithmetic, stepsAlgebra, classicStats, paperCatalogues, wordListTranslit, preetiFont, tesseractOcr, u2netpCutout, lineScanEdges, libheifOpener, jsqrReader, pdfLibEdit, pdfjsRender, alphaBeta,
+  rulesIntent, jsquashCodec, canvasCodec, exactArithmetic, stepsAlgebra, exactMatrix, classicStats, paperCatalogues, wordListTranslit, preetiFont, tesseractOcr, u2netpCutout, lineScanEdges, libheifOpener, jsqrReader, pdfLibEdit, pdfjsRender, alphaBeta,
 ] as unknown as EngineAdapter[];
 export { engineConfig } from './engines.config';

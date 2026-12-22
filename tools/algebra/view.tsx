@@ -3,13 +3,27 @@ import { useEffect, useRef } from 'preact/hooks';
 import { mathText, type AlgebraAnswer, type AlgebraOp, type MathNode, type ToolViewProps } from '@badda/core';
 import { CopyIcon, DoneIcon } from '@badda/ui';
 import { Formula } from './math';
+import { MatrixView } from './matrix';
 import { HINTS, NOTES, OPS, PROBLEMS, RULES, TEXT } from './words';
 
 /** What each key shows and what it types. */
 const KEYS: [string, string][] = [['x²', '^2'], ['xⁿ', '^'], ['√', 'sqrt('], ['(', '('], [')', ')'], ['/', '/'], ['=', '='], ['π', 'pi'], ['∞', 'inf'], ['sin', 'sin '], ['cos', 'cos '], ['tan', 'tan '], ['ln', 'ln '], ['eˣ', 'e^']];
 const C: MathNode = { k: 'sym', name: 'C' };
 
-export function View({ slots, ctx, lang }: ToolViewProps) {
+export function View(props: ToolViewProps) {
+  const matrix = useSignal(!!props.slots.matrix);
+  return (
+    <>
+      <div class="pair" role="group" aria-label={TEXT.kind[props.lang]}>
+        <button type="button" aria-pressed={!matrix.value} onClick={() => (matrix.value = false)}>{TEXT.formula[props.lang]}</button>
+        <button type="button" aria-pressed={matrix.value} onClick={() => (matrix.value = true)}>{TEXT.matrix[props.lang]}</button>
+      </div>
+      {matrix.value ? <MatrixView {...props} /> : <FormulaView {...props} />}
+    </>
+  );
+}
+
+function FormulaView({ slots, ctx, lang }: ToolViewProps) {
   const slot = (name: string) => useSignal(String(slots[name] ?? ''));
   const op = useSignal<AlgebraOp>(typeof slots.op === 'string' && slots.op in OPS ? slots.op as AlgebraOp : 'solve');
   const text = slot('text'), from = slot('from'), to = slot('to'), at = slot('at');

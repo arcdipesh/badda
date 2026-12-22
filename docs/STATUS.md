@@ -1,6 +1,6 @@
 # Status
 
-Last updated 22 Dec 2026, version 2026.12.22. Current step: every Phase 1 and 2 tool is built. Share links and feedback switch on once the site has storage ([DEPLOY.md](DEPLOY.md), step 5).
+Last updated 22 Dec 2026, version 2026.12.23. Current step: every Phase 1 and 2 tool is built. Share links and feedback switch on once the site has storage ([DEPLOY.md](DEPLOY.md), step 5).
 
 | Plan | State | Left to do |
 | --- | --- | --- |
@@ -34,7 +34,7 @@ Last updated 22 Dec 2026, version 2026.12.22. Current step: every Phase 1 and 2 
 - **PDF:** photos to PDF, join, pick pages, make smaller, pages to photos
 - **Bagh-Chal:** as goats or tigers, with undo
 - **Photo:** size limit, exact pixels, JPG, PNG and WebP
-- **Algebra and calculus:** equations, simultaneous equations, factors, derivatives, integrals and limits, with the steps
+- **Algebra and calculus:** equations, simultaneous equations, factors, derivatives, integrals and limits, and matrices, with the steps
 - **Research papers:** papers about Nepal or by people working there, free ones first, with a list to keep and citations as APA, for Zotero and Mendeley, and for LaTeX
 - **Statistics:** paste cells or open a CSV, then averages, group tests, regression, χ², survey questions (Cronbach's α and RII), probability and sample size, with charts and a line to copy into a report
 - **Calculator:** exact fractions, percentages, lakh and crore, Nepali word order ("1200 ma 13% jod")
@@ -59,7 +59,8 @@ Last updated 22 Dec 2026, version 2026.12.22. Current step: every Phase 1 and 2 
 - Opening HEIC photos downloads about 0.6 MB the first time, on devices that cannot open them alone.
 - The page finder was measured on 60 made-up photos: all within 3% of the true corners, 58 within 1.5%. Real photos will be harder.
 - The clean look can lighten a large grey picture, because it looks like shaded paper. "As in the photo" keeps it.
-- Algebra gives real answers for one letter at a time, plus sets of straight-line equations. No matrices, differential equations or inequalities yet.
+- Matrices go up to 5 × 5, numbers only. Eigenvalues up to 3 × 3, with vectors when the value is a whole number or a fraction.
+- Algebra gives real answers for one letter at a time, plus sets of straight-line equations. No differential equations or inequalities yet.
 - On 875 problems marked by SymPy, algebra got all of them. On 63 textbook integrals it had not seen before, it could not do 5, such as √(tan x), and said so.
 - Statistics reads CSV and pasted cells, not Excel files. It draws at most 400 dots a group and 1,500 in a scatter, but always counts every value.
 - No repeated-measures or two-way ANOVA, logistic regression or factor analysis yet.

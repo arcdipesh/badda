@@ -1,6 +1,6 @@
 # Status
 
-Last updated 22 Dec 2026, version 2026.12.29. Current step: every Phase 1 and 2 tool is built. Share links and feedback switch on once the site has storage ([DEPLOY.md](DEPLOY.md), step 5).
+Last updated 22 Dec 2026, version 2026.12.30. Current step: every Phase 1 and 2 tool is built. Share links and feedback switch on once the site has storage ([DEPLOY.md](DEPLOY.md), step 5).
 
 | Plan | State | Left to do |
 | --- | --- | --- |

@@ -1,0 +1,15 @@
+// How Cloudflare Workers builds and serves badda.org. `npx wrangler deploy` reads this, and so does the Git connection in the dashboard.
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "badda",
+  "main": "worker/cloudflare.ts",
+  "compatibility_date": "2026-12-01",
+  // Builds the app with share links and "Your other devices" switched on.
+  "build": { "command": "pnpm build:live" },
+  "assets": { "directory": "apps/web/dist", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
+  // Cloudflare makes this storage by itself on the first deploy.
+  "kv_namespaces": [{ "binding": "BADDA" }],
+  "ai": { "binding": "AI" },
+  "ratelimits": [{ "name": "LIMIT", "namespace_id": "2083", "simple": { "limit": 60, "period": 60 } }],
+  "observability": { "enabled": false }
+}

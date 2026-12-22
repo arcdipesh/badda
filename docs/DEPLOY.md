@@ -1,32 +1,28 @@
 # Deploy
 
-Badda is a folder of static files on Cloudflare Pages, with one small function for share links, feedback and keeping someone's devices the same. No keys are stored in this repository.
+Badda runs on Cloudflare Workers: a folder of static files, and one small server under `/api/` for share links, feedback, "Your other devices" and the AI second look. `wrangler.jsonc` holds every setting. No keys are stored in this repository.
 
-1. In the Cloudflare dashboard, create a Pages project and connect `arcdipesh/badda`.
-2. Set the build command to `pnpm build` and the output folder to `apps/web/dist`. Leave the root folder empty, so that `functions/` is found.
-3. Add the environment variable `NODE_VERSION` with the value `22`.
-4. Under Custom domains, add `badda.org`.
+1. In the Cloudflare dashboard, under Workers & Pages, create a Worker from the repository `arcdipesh/badda`. Name it `badda`.
+2. Leave the build command empty and the deploy command as `npx wrangler deploy`. If a build command is already there, it does no harm.
+3. Under Settings, Domains & Routes, add `badda.org`.
 
-After that, every push to `main` updates the site and every pull request gets its own preview link.
+After that, every push to `main` updates the site.
 
-## 5. Switch on share links and feedback
+## What Cloudflare sets up by itself
 
-Share links and "Your other devices" stay hidden, and feedback goes to GitHub, until this is done.
+| Binding | For | Free each day |
+| --- | --- | --- |
+| `BADDA`, KV storage | Share links, feedback, "Your other devices" | 1,000 writes, 1 GB in all |
+| `AI`, Workers AI | The second look at requests Badda missed | 10,000 neurons, about 1,000 requests |
+| `LIMIT` | At most 60 requests a minute from one address in one place | Everything |
 
-1. Under Storage & databases, open KV and create a namespace called `badda`.
-2. In the Pages project, under Settings, Bindings, add a KV namespace binding. The variable name must be `BADDA`.
-3. Add the environment variable `BADDA_API` with the value `1`.
-4. Deploy again. A Share button appears on the home screen.
-5. Under the domain's Security rules, add a rate limiting rule: path starts with `/api/`, 20 requests in 10 seconds from one address, then block. It keeps one person from using up the day's limit.
+On the free plan each stops at its limit and Badda says it is busy; nothing is charged. On a paid plan Cloudflare charges for more AI, so set a spending limit there.
 
-The free plan stores 1 GB and takes 1,000 writes a day. At the limit Badda says it is busy; nothing is charged.
+The switch "Ask an AI" stays hidden until `build:live` in `package.json` also sets `BADDA_AI=1`. Try it first: GitHub, Actions, "Live site", with the box for the AI ticked.
 
-## 6. Switch on the AI second look (optional)
+## Checking the live site
 
-1. In the Pages project, under Settings, Bindings, add a Workers AI binding. The variable name must be `AI`.
-2. Add the environment variable `BADDA_AI` with the value `1`, and deploy again. A switch appears in Badda's Settings, off for everyone.
-
-It uses the free 10,000 neurons a day. On the Workers Free plan it stops there. On a paid plan Cloudflare charges for more, so set a spending limit first.
+GitHub, Actions, "Live site", Run workflow. It opens the real address as an Android phone and an iPhone, tries offline use, a paper search, a share link and two devices, and deletes what it made.
 
 ## Reading the feedback
 
@@ -48,13 +44,7 @@ See [PLAY.md](PLAY.md).
 
 ## Checking it on your computer
 
-`BADDA_API=1 pnpm build && BADDA_API=1 pnpm preview` runs the site with the same server code, in memory. For Cloudflare's own runtime:
-
-```sh
-BADDA_API=1 pnpm build
-npx wrangler pages dev apps/web/dist --kv BADDA --port 4173
-pnpm e2e e2e/server.spec.ts
-```
+`BADDA_API=1 pnpm build && BADDA_API=1 pnpm preview` runs the site with the same server code, in memory. For Cloudflare's own runtime, `npx wrangler dev --port 4173`, then `pnpm e2e e2e/server.spec.ts`.
 
 `apps/web/public/_headers` holds the security policy and cache rules. The browser tests run with the same policy.
 

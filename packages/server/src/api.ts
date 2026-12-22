@@ -1,6 +1,6 @@
 /**
  * Everything the site does on a server: keep locked files for a while, and take feedback.
- * It runs on Cloudflare (functions/api), in `pnpm preview` and in the tests, always this same code.
+ * It runs on Cloudflare (worker/cloudflare.ts), in `pnpm preview` and in the tests, always this same code.
  */
 
 /** Keys with a time limit. Cloudflare Workers KV in real life, a Map in tests. */

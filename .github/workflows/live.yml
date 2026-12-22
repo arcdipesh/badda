@@ -1,0 +1,46 @@
+name: Live site
+# Opens the real site from outside and tries it. Started by hand, with the address.
+on:
+  workflow_dispatch:
+    inputs:
+      address:
+        description: Address of the site, such as https://badda.org
+        required: true
+        default: https://badda.org
+      ai:
+        description: Also try the AI second look (uses about 60 of the day's free requests)
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      SITE: ${{ inputs.address }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Does it answer?
+        run: |
+          for a in "$SITE" https://badda.org https://www.badda.org https://badda.pages.dev; do
+            echo "$a → $(curl -sS -o /dev/null -m 20 -w '%{http_code} %{url_effective}' -L "$a/" 2>&1 | tail -1)"
+          done
+          curl -fsS -m 20 -D - -o page.html "$SITE/" | grep -iE '^(HTTP|server|content-security|cache-control|content-type|x-robots)' || true
+          grep -q '<title>Badda</title>' page.html
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium webkit
+      - run: pnpm exec playwright test --config playwright.live.config.ts
+      - name: Try the AI on phrases with known answers
+        if: inputs.ai
+        run: node scripts/try-ai.mjs "$SITE"
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: live-site-failures
+          path: test-results

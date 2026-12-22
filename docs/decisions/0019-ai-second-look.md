@@ -10,6 +10,6 @@ Badda works without a language model, and that stays so. This adds one narrow us
 - **It says so.** The page opens with "An AI picked this one. Is it right?", and a link to say no.
 - **Only the typed words are sent**, at most 200 letters. Nothing is stored by us.
 
-It runs on Cloudflare Workers AI, so there is no key to keep. The model is one line in `functions/api`: `@cf/google/gemma-4-26b-a4b-it`, chosen from the list on 22 December 2026 for its price and its languages. By that list, a request of about 900 words in and one word out costs roughly 10 of the 10,000 free neurons a day, so around 1,000 requests. On the free Workers plan it then stops; on the paid plan it would be charged.
+It runs on Cloudflare Workers AI, so there is no key to keep. The model is one line in `worker/cloudflare.ts`: `@cf/google/gemma-4-26b-a4b-it`, chosen from the list on 22 December 2026 for its price and its languages. By that list, a request of about 900 words in and one word out costs roughly 10 of the 10,000 free neurons a day, so around 1,000 requests. On the free Workers plan it then stops; on the paid plan it would be charged.
 
 **Not known yet:** how well the model reads romanized Nepali. It has not been tried, because that needs the live site. Ask it the phrases in `data/routing-tests.json` before switching it on for everyone.

@@ -17,7 +17,7 @@ export default ts.config(
         { name: 'MutationObserver', message: 'React to signals instead of watching the page.' }],
     },
   },
-  { files: ['packages/platform/**', 'e2e/**'], rules: { 'no-restricted-globals': 'off' } },
+  { files: ['packages/platform/**', 'e2e/**', 'live/**'], rules: { 'no-restricted-globals': 'off' } },
   { files: ['packages/core/src/**'], rules: deny({ group: ['@badda/*', '**/apps/**', '**/tools/**'], message: 'Core is the bottom layer: it imports no other part of Badda.' }) },
   { files: ['packages/engines/src/**'], rules: deny({ group: ['@badda/platform', '@badda/web', '**/apps/**', '**/tools/**'], message: 'Engines may import core only.' }) },
   { files: ['packages/platform/src/**'], rules: deny({ group: ['@badda/engines', '@badda/web', '**/apps/**', '**/tools/**'], message: 'Platform may import core only.' }) },

@@ -19,7 +19,7 @@ Set `CHROMIUM_PATH` to use a browser that is already installed.
 | `packages/core` | Nothing else from Badda |
 | `packages/engines`, `packages/platform` | `@badda/core` |
 | `packages/ui` | `lucide-preact` |
-| `packages/server` | Nothing. `functions/api` connects it to Cloudflare |
+| `packages/server` | Nothing. `worker/cloudflare.ts` connects it to Cloudflare |
 | `tools/<id>` | `@badda/core`, `@badda/ui`, Preact, its own files |
 | `apps/web` | Everything |
 

@@ -31,7 +31,7 @@ export function View(props: ToolViewProps) {
   return props.slots.link ? <Received {...props} /> : <Send {...props} />;
 }
 
-function Send({ ctx: { platform }, lang, say }: ToolViewProps) {
+function Send({ opened, ctx: { platform }, lang, say }: ToolViewProps) {
   const days = useSignal<number>(1);
   const busy = useSignal(false);
   const made = useSignal<Link | null>(null);
@@ -49,7 +49,11 @@ function Send({ ctx: { platform }, lang, say }: ToolViewProps) {
 
   async function choose() {
     const [file] = await platform.files.pick({ accept: ACCEPT });
-    if (!file) return;
+    if (file) await take(file);
+  }
+  useEffect(() => { if (opened?.[0]) void take(opened[0]); }, []);
+
+  async function take(file: File) {
     const name = safeName(file.name);
     if (!kindOf(name)) return say('share-kind');
     if (file.size > MOST_BYTES) return say('share-big');

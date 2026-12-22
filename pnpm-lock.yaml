@@ -120,6 +120,9 @@ importers:
       jsqr:
         specifier: ^1.4.0
         version: 1.4.0
+      legacy-fonts-to-unicode:
+        specifier: 1.0.0
+        version: 1.0.0
       libheif-js:
         specifier: ^1.23.7
         version: 1.23.7
@@ -144,6 +147,8 @@ importers:
       '@badda/core':
         specifier: workspace:*
         version: link:../core
+
+  packages/server: {}
 
   packages/ui:
     dependencies:
@@ -2031,6 +2036,10 @@ packages:
 
   kolorist@1.8.0:
     resolution: {integrity: sha512-Y+60/zizpJ3HRH8DCss+q95yr6145JXZo46OTpFvDZWLfRCE4qChOyk1b26nMaNpfHHgxagk9dXT5OP0Tfe+dQ==}
+
+  legacy-fonts-to-unicode@1.0.0:
+    resolution: {integrity: sha512-bSu8yEc/7mq9RSZxtd1rhMA1+ZM7IQuDXCRmjkP2kCWwUefOogzQ36LOZlTFaRYMKg9At4K3wpF1LBNPzAEcwQ==}
+    engines: {node: '>=20'}
 
   leven@3.1.0:
     resolution: {integrity: sha512-qsda+H8jTaUaN/x5vzW2rzc+8Rw4TAQ/4KjB46IwK5VH+IlVeeeje/EoZRpiXvIqjFgK84QffqPztGI3VBLG1A==}
@@ -4921,6 +4930,8 @@ snapshots:
       '@keyv/serialize': 1.1.1
 
   kolorist@1.8.0: {}
+
+  legacy-fonts-to-unicode@1.0.0: {}
 
   leven@3.1.0: {}
 

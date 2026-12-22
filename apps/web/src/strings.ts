@@ -43,12 +43,8 @@ export const T = {
   clear: { en: 'Delete history', ne: 'इतिहास मेटाऊ' },
   language: { en: 'Language', ne: 'भाषा' },
   install: { en: 'Install Badda', ne: 'Badda इन्स्टल गर' },
-  installIos: {
-    en: 'To install, open the Share menu in Safari and choose Add to Home Screen.',
-    ne: 'इन्स्टल गर्न Safari को Share मेनु खोल अनि Add to Home Screen छान।',
-  },
+  cannotOpen: { en: 'Badda has no tool that opens these files together.', ne: 'यी फाइल सँगै खोल्ने साधन Badda सँग छैन।' },
   installed: { en: 'Badda is installed on this device.', ne: 'Badda यो डिभाइसमा इन्स्टल भइसकेको छ।' },
-  installOther: { en: 'To install, use the install option in your browser menu.', ne: 'इन्स्टल गर्न ब्राउजरको मेनुबाट इन्स्टल छान।' },
   engines: { en: 'Engines', ne: 'इन्जिन' },
   enginesHelp: { en: 'Badda picks the best one. Change it if a tool is slow on your phone.', ne: 'Badda आफैं राम्रो छान्छ। फोनमा ढिलो भए बदल।' },
   photoEngine: { en: 'Photo engine', ne: 'फोटो इन्जिन' },

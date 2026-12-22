@@ -31,7 +31,7 @@ const TEXT = {
 
 interface Edit { file: File; url: string; width: number; height: number; /** The page being changed, or null for a new one. */ page: Page | null }
 
-export function View({ slots, ctx, lang, say }: ToolViewProps) {
+export function View({ slots, opened, ctx, lang, say }: ToolViewProps) {
   const look = useSignal<Look>(slots.look === 'print' ? 'print' : 'clean');
   const pages = useSignal<Page[]>([]);
   const edit = useSignal<Edit | null>(null);
@@ -107,7 +107,11 @@ export function View({ slots, ctx, lang, say }: ToolViewProps) {
   }
 
   async function add(camera: boolean) {
-    const files = await ctx.platform.files.pick({ accept: PHOTO_TYPES, multiple: !camera, camera });
+    await take(await ctx.platform.files.pick({ accept: PHOTO_TYPES, multiple: !camera, camera }));
+  }
+  useEffect(() => { if (opened) void take(opened); }, []);
+
+  async function take(files: File[]) {
     if (!files.length) return;
     queue.value = files.slice(1);
     await open(files[0]!, null);

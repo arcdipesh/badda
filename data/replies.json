@@ -358,5 +358,17 @@
     "casual": { "en": "Share garna yaha mildaina.", "ne": "सेयर गर्न यहाँ मिल्दैन।" },
     "friendly": { "en": "Share links aren't switched on here yet.", "ne": "सेयर लिङ्क यहाँ अहिले चालु छैन।" },
     "formal": { "en": "Share links are not available here yet.", "ne": "सेयर लिङ्क यहाँ अहिले उपलब्ध छैन।" }
+  },
+  "files-opened": {
+    "mood": "ready",
+    "casual": { "en": "Yo file ke garne?", "ne": "यो फाइल के गर्ने?" },
+    "friendly": { "en": "Got it. What shall we do with it?", "ne": "पाएँ। यसलाई के गरौँ?" },
+    "formal": { "en": "Your file has arrived. What would you like to do?", "ne": "हजुरको फाइल आयो। के गर्न चाहनुहुन्छ?" }
+  },
+  "files-none": {
+    "mood": "not-sure",
+    "casual": { "en": "Kunai file aayena.", "ne": "कुनै फाइल आएन।" },
+    "friendly": { "en": "No file came through. Share it again, or open a tool here.", "ne": "कुनै फाइल आएन। फेरि सेयर गर, वा यहीँ साधन खोल।" },
+    "formal": { "en": "No file has arrived. Please share it again, or open a tool here.", "ne": "कुनै फाइल आएन। कृपया फेरि सेयर गर्नुहोस्, वा यहीँ साधन खोल्नुहोस्।" }
   }
 }

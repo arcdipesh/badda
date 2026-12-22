@@ -39,7 +39,7 @@ async function open(file: Blob, engines: EngineRunner): Promise<ImageData> {
   return paper.getImageData(0, 0, canvas.width, canvas.height);
 }
 
-export function View({ slots, ctx, lang, say }: ToolViewProps) {
+export function View({ slots, opened, ctx, lang, say }: ToolViewProps) {
   const choice = useSignal<Choice>((slots.background as Choice | undefined) ?? 'clear');
   const own = useSignal('#8fb8ff');
   const cut = useSignal<{ name: string; photo: ImageData; solid: Uint8ClampedArray } | null>(null);
@@ -80,7 +80,11 @@ export function View({ slots, ctx, lang, say }: ToolViewProps) {
 
   async function choose() {
     const [file] = await ctx.platform.files.pick({ accept: PHOTO_TYPES });
-    if (!file) return;
+    if (file) await take(file);
+  }
+  useEffect(() => { if (opened?.[0]) void take(opened[0]); }, []);
+
+  async function take(file: File) {
     job.current.abort();
     const { signal } = (job.current = new AbortController());
     clear();

@@ -40,7 +40,7 @@ async function prepare(file: Blob, engines: EngineRunner) {
   return { image, blob };
 }
 
-export function View({ slots, ctx, lang, say }: ToolViewProps) {
+export function View({ slots, opened, ctx, lang, say }: ToolViewProps) {
   const language = useSignal(String(slots.languages ?? 'both'));
   const text = useSignal<string | null>(null);
   const qr = useSignal<string | null>(null);
@@ -52,7 +52,11 @@ export function View({ slots, ctx, lang, say }: ToolViewProps) {
 
   async function choose() {
     const [file] = await ctx.platform.files.pick({ accept: PHOTO_TYPES });
-    if (!file) return;
+    if (file) await take(file);
+  }
+  useEffect(() => { if (opened?.[0]) void take(opened[0]); }, []);
+
+  async function take(file: File) {
     job.current?.abort();
     const mine = (job.current = new AbortController());
     [text.value, qr.value, copied.value, used.value, progress.value] = [null, null, false, true, 0];

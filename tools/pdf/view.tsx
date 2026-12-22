@@ -1,6 +1,6 @@
 import { useSignal } from '@preact/signals';
 import { useEffect, useRef } from 'preact/hooks';
-import { PHOTO_TYPES, type Localized, type ToolViewProps } from '@badda/core';
+import { fileKind, PHOTO_TYPES, type Localized, type ToolViewProps } from '@badda/core';
 import { AddFileIcon, DoneIcon, ShareIcon } from '@badda/ui';
 import { readPages, type Task } from './read';
 import { Unreadable, countPages, joinPdfs, pagesToPhotos, photosToPdf, pickPages, shrinkPdf } from './run';
@@ -30,10 +30,13 @@ const TEXT = {
   private: { en: 'Your files stay on this device.', ne: 'फाइल यही डिभाइसमा रहन्छन्।' },
 } satisfies Record<string, Localized>;
 
+/** One PDF is most often too big, several want joining, and photos want to become a PDF. */
+const startWith = (opened?: File[]): Task => (opened?.some((f) => fileKind(f) === 'pdf') ? (opened.length > 1 ? 'join' : 'shrink') : 'photos');
+
 const show = (bytes: number) => (bytes < 1024 * 1024 ? `${Math.max(1, Math.round(bytes / 1024))}\u00a0KB` : `${(bytes / 1024 / 1024).toFixed(1)}\u00a0MB`);
 
-export function View({ slots, ctx, lang, say }: ToolViewProps) {
-  const task = useSignal((slots.task ?? 'photos') as Task);
+export function View({ slots, opened, ctx, lang, say }: ToolViewProps) {
+  const task = useSignal((slots.task ?? startWith(opened)) as Task);
   const files = useSignal<File[]>([]);
   const count = useSignal(0);
   const pages = useSignal('');
@@ -61,7 +64,11 @@ export function View({ slots, ctx, lang, say }: ToolViewProps) {
   };
 
   async function choose() {
-    const picked = await ctx.platform.files.pick({ accept: task.value === 'photos' ? PHOTO_TYPES : 'application/pdf,.pdf', multiple: many });
+    await take(await ctx.platform.files.pick({ accept: task.value === 'photos' ? PHOTO_TYPES : 'application/pdf,.pdf', multiple: many }));
+  }
+  useEffect(() => { if (opened) void take(opened); }, []);
+
+  async function take(picked: File[]) {
     if (!picked.length) return;
     results.value = [];
     files.value = many ? [...files.value, ...picked] : picked;

@@ -10,6 +10,7 @@ export const manifest: ToolManifest = {
   kind: 'files',
   order: 55,
   summary: { en: 'A locked link that stops working after a few days', ne: 'केही दिनपछि आफैं बन्द हुने सुरक्षित लिङ्क' },
+  opens: ['photo', 'pdf', 'table', 'text', 'office'],
   examples: ['file share garnu cha', 'share link banau', 'file ko link banaideu', 'sathi lai file pathau', 'send a file', 'file sharing', 'फाइल पठाउ', 'लिङ्क बनाउ', 'फाइल सेयर गर'],
   engines: [],
   needs: ['server'],

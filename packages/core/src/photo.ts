@@ -1,4 +1,15 @@
-import type { EngineRunner } from './contracts';
+import type { EngineRunner, FileKind } from './contracts';
+
+/** What a file is, from its type and, when that is missing, the end of its name. */
+export function fileKind({ name, type }: Pick<File, 'name' | 'type'>): FileKind | null {
+  const end = /\.([a-z0-9]+)$/i.exec(name)?.[1]?.toLowerCase() ?? '';
+  if (type === 'application/pdf' || end === 'pdf') return 'pdf';
+  if (/^image\/(jpeg|png|webp|hei[cf])$/.test(type) || /^(jpe?g|png|webp|hei[cf])$/.test(end)) return 'photo';
+  if (/^text\/(csv|tab-separated-values)$/.test(type) || /^(csv|tsv)$/.test(end)) return 'table';
+  if (type === 'text/plain' || end === 'txt') return 'text';
+  if (/^(docx|xlsx|pptx)$/.test(end)) return 'office';
+  return null;
+}
 
 /** What to offer in a file picker. Some phones leave HEIC out of image/*. */
 export const PHOTO_TYPES = 'image/*,.heic,.heif';

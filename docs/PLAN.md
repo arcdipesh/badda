@@ -38,6 +38,7 @@ Slots are added when their first tool is built. `intent`, `image-codec`, `arithm
 | heic | libheif, only where the browser cannot open HEIC | Another decoder |
 | cutout | U²-Netp | BiRefNet lite, desktop only |
 | ocr | Tesseract | ONNX OCR model |
+| legacy-font | legacy-fonts-to-unicode | Own table |
 | translit | Badda's own, on a Nepali word list | NepType on a desktop |
 | qr | jsQR | Browser BarcodeDetector |
 | scan-edges | Badda's own line finder | OpenCV.js |

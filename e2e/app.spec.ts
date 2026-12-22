@@ -139,7 +139,7 @@ test('everything works offline after one visit', async ({ page, context, browser
 });
 
 test('nothing runs off the side of the screen', async ({ page }) => {
-  for (const at of ['/#/', '/#/t/land-units', '/#/t/photo', '/#/t/calculator', '/#/t/units', '/#/t/dates', '/#/t/pdf', '/#/t/read-text', '/#/t/typing', '/#/t/bagh-chal', '/#/t/cutout', '/#/t/scan', '/#/t/share', '/#/feedback', '/#/history', '/#/settings']) {
+  for (const at of ['/#/', '/#/t/land-units', '/#/t/photo', '/#/t/calculator', '/#/t/units', '/#/t/dates', '/#/t/pdf', '/#/t/read-text', '/#/t/typing', '/#/t/preeti', '/#/t/bagh-chal', '/#/t/cutout', '/#/t/scan', '/#/t/share', '/#/feedback', '/#/history', '/#/settings']) {
     await page.goto(at);
     await expect(page.getByRole('heading').first()).toBeVisible();
     const over = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);

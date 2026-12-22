@@ -24,7 +24,11 @@ const ask = createRouter(engines, createCleaner(lexicon), tools);
 const savedLang = platform.settings.get('lang') ?? platform.device.language.slice(0, 2);
 export const lang = signal<Lang>(savedLang === 'ne' ? 'ne' : 'en');
 export const register = signal<Register>('friendly');
-export const line = signal<{ key: string; values?: Record<string, string> }>({ key: 'greeting' });
+/** The page on show, from the part of the address after #. */
+export const path = signal(location.hash.slice(1) || '/');
+/** What Badda says when a page opens by its address and not by a request. */
+const opening = (at: string) => (at.startsWith('/t/') ? 'open' : at === '/feedback' ? 'feedback-ask' : at === '/open' ? 'files-none' : 'greeting');
+export const line = signal<{ key: string; values?: Record<string, string> }>({ key: opening(path.value) });
 export const spoken = computed(() => reply(replies, line.value.key, register.value, lang.value, line.value.values));
 export const mood = computed(() => (replies as ReplyBank)[line.value.key]!.mood as Mood);
 /** The request on show, in the person's own words. Null when they opened a tool by its button. */
@@ -33,7 +37,16 @@ export const choices = signal<ToolManifest[] | null>(null);
 export const slots = signal<Slots>({});
 /** Changes with every request, so asking again reopens the tool with new values. */
 export const request = signal(0);
-export const path = signal(location.hash.slice(1) || '/');
+/** Files from another app, waiting for the person to say what to do with them. */
+export const waiting = signal<File[]>([]);
+/** The files the tool on show was opened with. */
+export const opened = signal<File[] | undefined>(undefined);
+platform.onOpened((files) => {
+  waiting.value = files;
+  go('#/open');
+  path.value = '/open';
+  say('files-opened');
+});
 export const engineChoice = signal<Partial<Record<EngineSlot, string>>>({});
 
 for (const slot of engines.slots()) {
@@ -63,11 +76,12 @@ addEventListener('hashchange', () => {
   // Compare addresses, not event order: two quick changes can arrive as events late, both showing the last page.
   if (location.hash === requested) return;
   requested = null;
+  opened.value = undefined;
   slots.value = {};
   choices.value = null;
   asked.value = null;
   register.value = 'friendly';
-  say(path.value.startsWith('/t/') ? 'open' : path.value === '/feedback' ? 'feedback-ask' : 'greeting');
+  say(opening(path.value));
   scrollTo(0, 0);
 });
 
@@ -77,7 +91,9 @@ export function say(key: string, values?: Record<string, string>) {
   line.value = offline ? { key: 'offline' } : { key, values };
 }
 
-export function openTool(tool: ToolManifest, withSlots: Slots = {}) {
+export function openTool(tool: ToolManifest, withSlots: Slots = {}, files?: File[]) {
+  opened.value = files;
+  waiting.value = [];
   slots.value = withSlots;
   choices.value = null;
   request.value++;

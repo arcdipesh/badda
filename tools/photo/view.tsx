@@ -34,7 +34,7 @@ const read = (text: string, min: number, max: number) => {
   return n >= min && n <= max ? Math.round(n) : NaN;
 };
 
-export function View({ slots, ctx, lang, say }: ToolViewProps) {
+export function View({ slots, opened, ctx, lang, say }: ToolViewProps) {
   const only = slots.width || slots.format;
   const limit = useSignal(String(slots.kb ?? (only ? '' : 200)));
   const width = useSignal(String(slots.width ?? ''));
@@ -95,6 +95,8 @@ export function View({ slots, ctx, lang, say }: ToolViewProps) {
     const [file] = await ctx.platform.files.pick({ accept: PHOTO_TYPES });
     if (file) await work(file);
   }
+
+  useEffect(() => { if (opened?.[0]) void work(opened[0]); }, []);
 
   const number = (label: Localized, signal: typeof limit, value: number | undefined) => (
     <label class="field">

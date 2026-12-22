@@ -10,12 +10,15 @@ const everywhere = [
   { name: 'firefox', use: { ...devices['Desktop Firefox'] } },
 ];
 
+/** Another port lets two copies be tested at once. */
+const port = process.env.PORT ?? '4173';
+
 export default defineConfig({
   testDir: 'e2e',
   forbidOnly: !!process.env.CI,
   reporter: 'list',
-  use: { baseURL: 'http://localhost:4173', screenshot: 'only-on-failure' },
+  use: { baseURL: `http://localhost:${port}`, screenshot: 'only-on-failure' },
   // ALL_BROWSERS=1 adds the Safari and Firefox engines; CI always does.
   projects: process.env.CI || process.env.ALL_BROWSERS ? [...local, ...everywhere] : local,
-  webServer: { command: 'pnpm build && pnpm preview', env: { BADDA_API: '1' }, url: 'http://localhost:4173', reuseExistingServer: !process.env.CI },
+  webServer: { command: `pnpm build && pnpm preview --port ${port} --strictPort`, env: { BADDA_API: '1' }, url: `http://localhost:${port}`, reuseExistingServer: !process.env.CI },
 });

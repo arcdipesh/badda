@@ -17,6 +17,7 @@ export {
   ChartColumn as StatisticsIcon,
   GraduationCap as PapersIcon,
   Keyboard as TypingIcon,
+  CaseSensitive as FontIcon,
   Dices as MoreGamesIcon,
   RefreshCw as SyncIcon,
   Bot as LlmFallbackIcon,

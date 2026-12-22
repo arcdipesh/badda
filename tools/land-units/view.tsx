@@ -17,6 +17,7 @@ const NAMES: Record<LandUnit, Localized> = {
 };
 const UNITS = Object.keys(LAND_UNITS) as LandUnit[];
 const TEXT = {
+  kitta: { en: 'To draw a plot, trace it from a naksa or divide it, use', ne: 'जग्गाको नक्सा कोर्न, नापी नक्साबाट ट्रेस गर्न वा कित्ताकाट गर्न:' },
   size: { en: 'Land size', ne: 'जग्गाको नाप' },
   unit: { en: 'Unit', ne: 'एकाइ' },
   to: { en: 'Convert to', ne: 'यसमा बदल' },
@@ -70,6 +71,7 @@ export function View({ slots, lang }: ToolViewProps) {
           </dl>
         </>
       )}
+      <p class="quiet">{TEXT.kitta[lang]} <a href="https://kitta.cc" target="_blank" rel="noreferrer">Kitta</a></p>
     </>
   );
 }

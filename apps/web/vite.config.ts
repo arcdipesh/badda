@@ -13,6 +13,8 @@ const headers = Object.fromEntries([...everyPage!.matchAll(/^ {2}([\w-]+): (.+)$
 /** Files that engines ask for by name, so they keep fixed addresses. */
 const from = (path: string) => new URL(`../../packages/engines/node_modules/${path}`, import.meta.url);
 const NAMED: Record<string, URL> = {
+  // The offline worker loads this one by name.
+  'open-with.js': new URL('../../packages/platform/src/open-with.js', import.meta.url),
   // PDF.js needs these when a page holds a JPEG 2000 or JBIG2 scan.
   'pdfjs/openjpeg.wasm': from('pdfjs-dist/wasm/openjpeg.wasm'),
   'pdfjs/jbig2.wasm': from('pdfjs-dist/wasm/jbig2.wasm'),
@@ -76,6 +78,9 @@ const api: Plugin = (() => {
   return { name: 'badda-server', configureServer: mount, configurePreviewServer: mount };
 })();
 
+/** Files that Android and installed desktop apps may hand to Badda. apps/android repeats the types. */
+const OPENS = { 'image/jpeg': ['.jpg', '.jpeg'], 'image/png': ['.png'], 'image/webp': ['.webp'], 'image/heic': ['.heic', '.heif'], 'application/pdf': ['.pdf'], 'text/csv': ['.csv'] };
+
 export default defineConfig({
   preview: { headers },
   define: { __VERSION__: JSON.stringify(root.version), __SERVER__: JSON.stringify(SERVER) },
@@ -96,6 +101,9 @@ export default defineConfig({
         display: 'standalone',
         background_color: '#f3f4f6',
         theme_color: '#dfe8f6',
+        share_target: { action: '/open', method: 'POST', enctype: 'multipart/form-data', params: { files: [{ name: 'files', accept: Object.keys(OPENS) }] } },
+        file_handlers: [{ action: '/', accept: OPENS }],
+        launch_handler: { client_mode: 'navigate-existing' },
         categories: ['utilities', 'productivity'],
         icons: [
           { src: '/icon-192.png', sizes: '192x192', type: 'image/png' },
@@ -104,6 +112,7 @@ export default defineConfig({
         ],
       },
       workbox: {
+        importScripts: ['/open-with.js'],
         globPatterns: ['**/*.{html,js,mjs,css,wasm,woff2,png,svg}'],
         // Big engines are kept the first time they are used, not on the first visit.
         globIgnores: ['**/tesseract*', 'assets/worker.min*', '**/pdf.worker*', 'assets/pdf.min*', 'pdfjs/**', 'cutout/**', 'heic/**', 'assets/ort-*', 'assets/u2netp*'],

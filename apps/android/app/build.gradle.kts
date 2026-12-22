@@ -21,6 +21,7 @@ android {
         versionCode = year.toInt() * 100_000 + month.toInt() * 1000 + count.toInt()
         versionName = "$year.$month.$count"
         manifestPlaceholders["site"] = site
+        resValue("string", "share_target", """{ \"action\": \"https://$site/open\", \"method\": \"POST\", \"enctype\": \"multipart/form-data\", \"params\": { \"files\": [{ \"name\": \"files\", \"accept\": [\"image/*\", \"application/pdf\", \"text/csv\"] }] } }""")
         resValue("string", "asset_statements", """[{ \"relation\": [\"delegate_permission/common.handle_all_urls\"], \"target\": { \"namespace\": \"web\", \"site\": \"https://$site\" } }]""")
     }
 

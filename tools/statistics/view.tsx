@@ -32,7 +32,7 @@ const pText = (p: number) => (p < 0.001 ? '<\u00a00.001' : `=\u00a0${pOnly(p)}`)
 const LEVELS = [0.9, 0.95, 0.99];
 const DATA_TASKS: Task[] = ['summary', 'compare', 'paired', 'relation', 'counts', 'survey'];
 
-export function View({ slots, ctx, lang }: ToolViewProps) {
+export function View({ slots, opened, ctx, lang }: ToolViewProps) {
   const task = useSignal<Task>(typeof slots.task === 'string' && slots.task in TASKS ? slots.task as Task : 'summary');
   const text = useSignal(String(slots.data ?? ''));
   const named = useSignal<boolean | undefined>(undefined);
@@ -124,7 +124,11 @@ export function View({ slots, ctx, lang }: ToolViewProps) {
 
   async function open() {
     const [file] = await ctx.platform.files.pick({ accept: '.csv,.tsv,.txt,text/csv,text/plain,text/tab-separated-values' });
-    if (!file) return;
+    if (file) await take(file);
+  }
+  useEffect(() => { if (opened?.[0]) void take(opened[0]); }, []);
+
+  async function take(file: File) {
     const bytes = new Uint8Array(await file.arrayBuffer());
     // Excel files are zip files, and those start with PK.
     if ((bytes[0] === 0x50 && bytes[1] === 0x4b) || (bytes[0] === 0xd0 && bytes[1] === 0xcf)) { wrong.value = 'excel'; return; }

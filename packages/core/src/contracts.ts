@@ -22,6 +22,9 @@ export type Slots = Record<string, string | number | undefined>;
 
 export type Capability = 'camera' | 'share' | 'online' | 'server';
 
+/** What a tool can start from when another app hands Badda a file. */
+export type FileKind = 'photo' | 'pdf' | 'table' | 'text' | 'office';
+
 export interface ToolManifest {
   /** Must match the folder name. */
   id: string;
@@ -36,6 +39,10 @@ export interface ToolManifest {
   /** Place on the home screen, lowest first. */
   order: number;
   summary: Localized;
+  /** Files it can start with, when they come from another app. */
+  opens?: FileKind[];
+  /** It can take several of them at once. */
+  opensMany?: boolean;
   /** Phrases people type. They train the router AND test it. The first is shown as a hint. */
   examples: string[];
   engines: EngineSlot[];
@@ -63,6 +70,8 @@ export interface ToolContext {
 
 export interface ToolViewProps {
   slots: Slots;
+  /** Files from another app. Start with them as if the person had just chosen them. */
+  opened?: File[];
   ctx: ToolContext;
   lang: Lang;
   /** Ask Badda to say a line from data/replies.json. */
@@ -79,6 +88,7 @@ export interface EngineIO {
   algebra: { in: AlgebraTask; out: AlgebraAnswer };
   stats: { in: StatsTask; out: StatsAnswer };
   papers: { in: PaperQuery; out: PaperResults };
+  'legacy-font': { in: { text: string; to: 'unicode' | 'preeti' }; out: string };
   translit: { in: { text: string }; out: TypedPart[] };
   ocr: { in: OcrInput; out: { text: string; /** 0 to 100 */ confidence: number } };
   cutout: { in: { image: ImageData }; out: CutoutMask };
@@ -389,6 +399,8 @@ export interface Platform {
     pick(options: { accept: string; multiple?: boolean; camera?: boolean }): Promise<File[]>;
     save(file: File): Promise<void>;
   };
+  /** Calls back when another app hands files to Badda: Android's share sheet, or "Open with" on a computer. */
+  onOpened(listener: (files: File[]) => void): void;
   /** Only works right after a tap or click. */
   copy(text: string): Promise<void>;
   share?: (files: File[]) => Promise<void>;

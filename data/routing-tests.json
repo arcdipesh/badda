@@ -71,6 +71,8 @@
     {"say": "twenty five times four", "tool": "calculator"}
   ],
   "open": [
+    {"say": "preeti font lai nepali unicode banau", "tool": "preeti"},
+    {"say": "yo priti ma lekheko cha", "tool": "preeti"},
     {"say": "yo file share gardeu", "tool": "share"},
     {"say": "link banayera file pathaune", "tool": "share"},
     {"say": "dashain kahile ho", "tool": "dates"},

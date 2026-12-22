@@ -1,4 +1,5 @@
 import type { Capability, DeviceInfo, Platform } from '@badda/core';
+import { watchOpened } from './opened';
 import { createListen } from './speech';
 
 interface InstallEvent extends Event {
@@ -82,6 +83,7 @@ export function createWebPlatform({ server = false }: { server?: boolean } = {})
       },
     },
     server: server ? { origin: location.origin, send: (path, init) => fetch(`/api${path}`, init) } : undefined,
+    onOpened: watchOpened,
     copy: (text) => navigator.clipboard.writeText(text),
     share: canShare ? (files) => sharing({ files }) : undefined,
     shareText: typeof navigator.share === 'function' ? (text) => sharing(/^https?:\S+$/.test(text) ? { url: text } : { text }) : undefined,

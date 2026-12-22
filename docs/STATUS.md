@@ -1,6 +1,6 @@
 # Status
 
-Last updated 22 Dec 2026, version 2026.12.19. Current step: every Phase 1 and 2 tool is built. Share links and feedback switch on once the site has storage ([DEPLOY.md](DEPLOY.md), step 5).
+Last updated 22 Dec 2026, version 2026.12.21. Current step: every Phase 1 and 2 tool is built. Share links and feedback switch on once the site has storage ([DEPLOY.md](DEPLOY.md), step 5).
 
 | Plan | State | Left to do |
 | --- | --- | --- |
@@ -27,6 +27,7 @@ Last updated 22 Dec 2026, version 2026.12.19. Current step: every Phase 1 and 2 
 
 - **Scan:** finds the page, straightens it, cleans it up, and joins pages into one A4 PDF
 - **Type Nepali:** romanized words to Nepali letters, offline, with other spellings one tap away
+- **Preeti and Unicode:** old Preeti text to Unicode and back; it works out which way by itself
 - **Read text:** printed Nepali and English, and QR codes
 - **Remove a background:** clear, white, blue, red or any colour
 - **Share:** a locked link to a photo or document that runs out after 1, 3 or 7 days (once the site has storage)
@@ -41,6 +42,7 @@ Last updated 22 Dec 2026, version 2026.12.19. Current step: every Phase 1 and 2 
 - **Nepali calendar:** a month at a time with the AD days and the 2083 public holidays, "dashain kahile ho", and BS to AD and back, 2000 to 2089 BS
 - **Land units:** ropani and bigha systems, square metres and feet
 - Requests in English, romanized Nepali and Devanagari, typed or spoken, with buttons when Badda is unsure
+- Files shared from other apps on Android, and "Open with" on a computer, once Badda is installed
 - History, English and Nepali screens, light and dark, offline after one visit
 
 ## Known limits
@@ -52,6 +54,7 @@ Last updated 22 Dec 2026, version 2026.12.19. Current step: every Phase 1 and 2 
 - Nepali typing is weaker on foreign names and rare words: on 4,092 mixed test words, about half come out right first time. Everyday sentences do much better (see [decision 0010](decisions/0010-nepali-typing.md)).
 - Share links hold one file of up to 10 MB. The free Cloudflare plan stores 1 GB in all and takes 1,000 new links and notes a day; after that Badda says it is busy, and nothing is charged.
 - A stopped link can still open for up to about a minute in places that opened it before.
+- Preeti text only, not whole Word files. English words inside Preeti text change too.
 - PDFs with a password must be unlocked first.
 - Opening HEIC photos downloads about 0.6 MB the first time, on devices that cannot open them alone.
 - The page finder was measured on 60 made-up photos: all within 3% of the true corners, 58 within 1.5%. Real photos will be harder.

@@ -1,11 +1,12 @@
 import { signal, useSignal } from '@preact/signals';
 import { useEffect } from 'preact/hooks';
 import type { ComponentChildren, ComponentType } from 'preact';
-import type { Localized, Tool, ToolManifest } from '@badda/core';
+import { fileKind, type Localized, type Tool, type ToolManifest } from '@badda/core';
 import { BackIcon, DeleteIcon, FeedbackIcon, HistoryIcon, HomeIcon, InstallIcon, SendIcon, SettingsIcon, SyncIcon } from '@badda/ui';
 import { registerSW } from 'virtual:pwa-register';
 import { Badda, Line, Wordmark } from './badda';
 import { Feedback } from './feedback';
+import { InstallHelp } from './install';
 import { SpeakButton, SpeakPanel, stopListening } from './speak';
 import * as app from './state';
 import { T } from './strings';
@@ -34,6 +35,7 @@ export function App() {
           : path === '/' || path === '/which' ? <Home />
           : path === '/history' ? <History />
           : path === '/settings' ? <Settings />
+          : path === '/open' ? <Opened />
           : path === '/feedback' ? <><Title back>{t(T.feedback)}</Title><Feedback /></>
           : tool ? <ToolPage key={tool.id + link} tool={tool} link={link} />
           : <><h1>{t(T.missing)}</h1><p><a href="#/">{t(T.home)}</a></p></>}
@@ -121,10 +123,28 @@ function ToolPage({ tool, link }: { tool: ToolManifest; link: string }) {
       {View && (
         <View
           key={app.request.value} slots={link ? { link } : app.slots.value} lang={app.lang.value} say={app.say}
-          ctx={{ engines: app.engines, platform: app.platform }}
+          opened={app.opened.value} ctx={{ engines: app.engines, platform: app.platform }}
         />
       )}
       {View && app.asked.value && <p class="quiet missed"><button type="button" onClick={() => app.openFeedback(tool.id)}><FeedbackIcon size={20} />{t(T.notThis)}</button></p>}
+    </>
+  );
+}
+
+/** Another app handed over files: which tool should have them? */
+function Opened() {
+  const files = app.waiting.value;
+  const kinds = files.map(fileKind);
+  const able = app.tools.filter((tool) => kinds.length && (kinds.length === 1 || tool.opensMany) && kinds.every((kind) => kind && tool.opens?.includes(kind)));
+  return (
+    <>
+      <section class="which"><Badda /><h1><Line /></h1></section>
+      {files.length > 0 && <p class="quiet names">{files.slice(0, 3).map((f) => f.name).join(', ')}{files.length > 3 && ` +${files.length - 3}`}</p>}
+      {files.length > 0 && !able.length && <p class="problem">{t(T.cannotOpen)}</p>}
+      <ul class="picks">
+        {able.map((c) => <li key={c.id}><button onClick={() => app.openTool(c, {}, files)}><span class={`badge ${c.kind}-kind`}><c.icon size={28} /></span>{t(c.title)}</button></li>)}
+      </ul>
+      {!able.length && <p><a href="#/">{t(T.home)}</a></p>}
     </>
   );
 }
@@ -171,7 +191,7 @@ function Settings() {
       <h2>{t(T.install)}</h2>
       {platform.device.standalone ? <p>{t(T.installed)}</p>
         : canInstall.value ? <div class="actions"><button class="main" onClick={() => canInstall.value?.()}><InstallIcon />{t(T.install)}</button></div>
-        : <p>{t(platform.device.kind === 'ios' ? T.installIos : T.installOther)}</p>}
+        : <InstallHelp />}
       <h2>{t(T.engines)}</h2>
       <p>{t(T.enginesHelp)}</p>
       <div class="fields">

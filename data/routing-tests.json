@@ -70,6 +70,14 @@
     {"say": "twenty five times four", "tool": "calculator"}
   ],
   "open": [
+    {"say": "bida ko nibedan", "tool": "letter"},
+    {"say": "bholi dekhi 3 din ko bida ko nibedan lekhideu", "tool": "letter"},
+    {"say": "ward office lai basobas sifaris ko nibedan", "tool": "letter"},
+    {"say": "write an application letter for leave", "tool": "letter"},
+    {"say": "निवेदन लेखिदेऊ", "tool": "letter"},
+    {"say": "job application in nepali", "tool": "letter"},
+    {"say": "nagarikta harayo nibedan lekhnu cha", "tool": "letter"},
+    {"say": "bank statement ko lagi nibedan", "tool": "letter"},
     {"say": "connect these three concepts", "tool": "board"},
     {"say": "organize these notes by category", "tool": "board"},
     {"say": "visualize my data", "tool": "statistics"},
@@ -209,7 +217,6 @@
     {"say": "badda sanga khelau", "tools": ["bagh-chal", "callbreak", "tin-guti"]}
   ],
   "notOpen": [
-    "bida ko nibedan",
     "connect four",
     "",
     "42",

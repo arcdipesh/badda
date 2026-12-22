@@ -652,5 +652,23 @@
     "casual": { "en": "La, tayar bhayo! {to}.", "ne": "ल, तयार भयो! {to}।" },
     "friendly": { "en": "Your photo is ready, {to}.", "ne": "फोटो तयार छ, {to}।" },
     "formal": { "en": "Your photo is ready, {to}.", "ne": "तपाईंको फोटो तयार छ, {to}।" }
+  },
+  "letter-which": {
+    "mood": "explaining",
+    "casual": { "en": "Kasto nibedan lekhidiu?", "ne": "कस्तो निवेदन लेखिदिऊँ?" },
+    "friendly": { "en": "What is the letter for?", "ne": "के का लागि निवेदन लेखौँ?" },
+    "formal": { "en": "What would you like the letter to be for?", "ne": "के का लागि निवेदन लेखिदिऊँ?" }
+  },
+  "letter-ready": {
+    "mood": "done",
+    "casual": { "en": "La, nibedan tayar chha. Herera milau.", "ne": "ल, निवेदन तयार छ। हेरेर मिलाऊ।" },
+    "friendly": { "en": "Here is your letter. Check it, and fill in the dots.", "ne": "यो रह्यो निवेदन। हेर, र थोप्ला भएको ठाउँ भर।" },
+    "formal": { "en": "Here is your letter. Please check it, and fill in the dots.", "ne": "यो रह्यो तपाईंको निवेदन। हेर्नुहोस्, र थोप्ला भएको ठाउँ भर्नुहोस्।" }
+  },
+  "letter-pdf": {
+    "mood": "done",
+    "casual": { "en": "PDF banyo. Chhapera sahi gara.", "ne": "PDF बन्यो। छापेर सही गर।" },
+    "friendly": { "en": "The PDF is ready. Print it and sign it.", "ne": "PDF तयार छ। छापेर सही गर।" },
+    "formal": { "en": "The PDF is ready. Please print it and sign it.", "ne": "PDF तयार छ। छापेर सही गर्नुहोस्।" }
   }
 }

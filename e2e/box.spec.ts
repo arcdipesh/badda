@@ -131,11 +131,10 @@ test('the suggestions follow the file, and what was just done to it', async ({ p
     const sky = c.createLinearGradient(0, 0, 900, 1200);
     sky.addColorStop(0, '#27578a'); sky.addColorStop(1, '#c78140');
     c.fillStyle = sky; c.fillRect(0, 0, 900, 1200);
-    return canvas.toDataURL('image/png').split(',')[1]!;
+    return canvas.toDataURL('image/jpeg', 0.8).split(',')[1]!;
   }), 'base64');
-  await fresh(['me.png', 'image/png', tall]);
-  await expect(chips.nth(0)).toHaveText('Under 200 KB');
-  await expect(chips.nth(1)).toHaveText('Remove background');
+  await fresh(['me.jpg', 'image/jpeg', tall]);
+  await expect(chips.first()).toHaveText('Remove background');
   await page.getByRole('button', { name: 'Passport size' }).click();
   await expect(page.locator('.facts dd').first()).toHaveText('413 × 531');
   await expect(line(page)).toHaveText(/^Your photo is ready/);

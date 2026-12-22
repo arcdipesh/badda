@@ -1,6 +1,6 @@
 # Status
 
-Last updated 23 Dec 2026, version 2026.12.37. Current step: the site is live at https://badda.dipesh-air.workers.dev. Next: letters in Nepali (N1 in [PLAN.md](PLAN.md)), and connect badda.org.
+Last updated 23 Dec 2026, version 2026.12.38. Current step: the site is live at https://badda.dipesh-air.workers.dev. Next: government services (N2 in [PLAN.md](PLAN.md)), and connect badda.org.
 
 | Plan | State | Left to do |
 | --- | --- | --- |
@@ -27,6 +27,7 @@ Last updated 23 Dec 2026, version 2026.12.37. Current step: the site is live at 
 
 ## What works today
 
+- **Nibedan:** 13 letters for the ward, office, school, bank and more, in Nepali or English, from one sentence, as a PDF to print
 - **Next steps:** the suggestions under the box follow the file (a letter, a face, an iPhone photo, a table, Preeti text) and what was just done to it
 - **Badda Board:** mind maps, flowcharts, timelines and groups, made by talking or by hand. Pipes have meanings, so it can say what comes first and what waits for what. Takes photos, CSV and indented text; saves a picture or a list
 - **Scan:** finds the page, straightens it, cleans it up, and joins pages into one A4 PDF

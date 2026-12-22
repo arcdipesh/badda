@@ -1,5 +1,7 @@
 {
   "words": {
+    "nibedan": ["niwedan", "nivedan", "nibedhan", "निवेदन"],
+    "sifaris": ["sipharis", "sifarish", "सिफारिस"],
     "board": ["whiteboard", "बोर्ड", "canvas"],
     "mindmap": ["mindmaps", "माइन्डम्याप"],
     "flowchart": ["flowcharts", "फ्लोचार्ट"],

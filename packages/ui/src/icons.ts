@@ -62,6 +62,7 @@ export {
   Maximize as WholeIcon,
   Cable as ConnectIcon,
   Workflow as BoardIcon,
+  FilePenLine as LetterIcon,
   Palette as ColourIcon,
   ArrowLeftRight as TurnRoundIcon,
   Shapes as ShapeIcon,

@@ -1,0 +1,17 @@
+.paper { margin: 1.25rem 0; padding: clamp(1.1rem, 5vw, 2.6rem); border: 1px solid var(--edge); border-radius: 6px; background: #fff; color: #111; font: 400 1.03rem/1.7 'Mukta', sans-serif; box-shadow: 0 6px 24px -14px rgb(0 0 0 / .5); overflow-wrap: anywhere; }
+.paper p { max-width: none; margin: 0; }
+.paper .date { text-align: right; }
+.paper .to { margin: 1rem 0; }
+.paper .subject { margin: 1.2rem 0; font-weight: 600; text-align: center; }
+.paper .body p { margin: .5rem 0; text-indent: 2.2rem; }
+.paper .sign { width: min(100%, 17rem); margin: 1.6rem 0 0 auto; }
+.paper .sign p:first-child, .paper .attached p { font-weight: 600; }
+.paper .attached { margin-top: 1.4rem; }
+.paper .attached ol { margin: 0; padding-left: 1.4rem; }
+.paper textarea { width: 100%; padding: .6rem; border: 1px solid #8a93a3; border-radius: 10px; background: #fff; color: #111; font: inherit; }
+.spell { justify-self: start; min-height: 36px; padding: .1rem .8rem; border: 0; border-radius: 1rem; background: var(--sky); color: var(--sky-strong); font: 600 1rem/1.3 'Mukta', sans-serif; cursor: pointer; }
+.answers { display: flex; flex-wrap: wrap; gap: 6px; }
+.answers button { min-height: 38px; padding: .15rem .8rem; border: 1px solid var(--edge); border-radius: 19px; background: var(--card); color: var(--ink); font: 600 .95rem/1.25 'Mukta', sans-serif; text-align: left; cursor: pointer; }
+.answers [aria-pressed='true'] { border-color: transparent; background: var(--sky); color: var(--sky-strong); }
+.keep-me { display: flex; align-items: center; gap: .6rem; min-height: 44px; font-weight: 600; cursor: pointer; }
+.keep-me input { width: 22px; height: 22px; accent-color: var(--accent); }

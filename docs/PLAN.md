@@ -31,7 +31,7 @@ Badda is a free place to get everyday things done in Nepal. The first builds cov
 | --- | --- | --- |
 | Digital tools | Strong | Crop a photo by hand; open Excel files |
 | Badda Board | 2D built | Boards on other devices, dates on steps, then 3D |
-| Letters (nibedan) | Not built | **N1** Fill-in letters in proper Nepali, from one sentence, to PDF. Never shown as sent or official |
+| Letters (nibedan) | 13 letters built (N1) | A native reader checks the wording; a Word file |
 | Government services (sarkari sewa) | Not built | **N2** Find the right office and its official site. Every link has a source and the date it was last checked |
 | Old and new addresses | Not built | **N3** Old VDC and ward to today's municipality and ward, from the government's own lists, with dates |
 | Study and jobs (Lok Sewa) | Only research papers | **N4** Official syllabuses and notices, practice questions |

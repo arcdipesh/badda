@@ -1,0 +1,24 @@
+{
+  "open": [
+    { "say": "8 aana kati ropani huncha", "tool": "land-units" },
+    { "say": "oi badda 3 kattha lai sq ft ma badla ta", "tool": "land-units" },
+    { "say": "mero jagga 12 dhur", "tool": "land-units" },
+    { "say": "१ रोपनी कति आना", "tool": "land-units" },
+    { "say": "2 bighaa in square meters", "tool": "land-units" },
+    { "say": "yo foto sano gardeu na yaar", "tool": "photo-compress" },
+    { "say": "compres my pic to 100kb", "tool": "photo-compress" },
+    { "say": "hajur photo ghataidinuhos", "tool": "photo-compress" },
+    { "say": "तस्बिर कम गर्नुहोस्", "tool": "photo-compress" }
+  ],
+  "notOpen": ["", "42", "namaste", "aaja mausam kasto chha", "photo of my jagga", "yo k ho"],
+  "slots": [
+    { "say": "8 aana lai ropani", "tool": "land-units", "slots": { "value": 8, "from": "aana", "to": "ropani" } },
+    { "say": "2 ropani 8 aana lai sq ft", "tool": "land-units", "slots": { "value": 2.5, "from": "ropani", "to": "sqft" } },
+    { "say": "पाँच आना कति वर्ग मिटर", "tool": "land-units", "slots": { "value": 5, "from": "aana", "to": "sqm" } },
+    { "say": "1,500 sq m to aana", "tool": "land-units", "slots": { "value": 1500, "from": "sqm", "to": "aana" } },
+    { "say": "adha ropani", "tool": "land-units", "slots": { "value": 0.5, "from": "ropani" } },
+    { "say": "photo 200kb", "tool": "photo-compress", "slots": { "kb": 200 } },
+    { "say": "photo 1.5 MB ma", "tool": "photo-compress", "slots": { "kb": 1536 } },
+    { "say": "photo sano gara", "tool": "photo-compress", "slots": {} }
+  ]
+}

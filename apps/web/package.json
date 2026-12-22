@@ -1,0 +1,27 @@
+{
+  "name": "@badda/web",
+  "version": "0.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --port 4173 --strictPort"
+  },
+  "dependencies": {
+    "@badda/core": "workspace:*",
+    "@badda/engines": "workspace:*",
+    "@badda/platform": "workspace:*",
+    "@fontsource-variable/baloo-2": "^5.3.1",
+    "@fontsource/mukta": "^5.3.1",
+    "@preact/signals": "^2.12.0",
+    "preact": "^11.3.0"
+  },
+  "devDependencies": {
+    "@preact/preset-vite": "^2.10.6",
+    "vite": "^8.4.5",
+    "vite-plugin-pwa": "^2.0.0",
+    "workbox-window": "^7.4.1"
+  }
+}

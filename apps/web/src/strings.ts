@@ -1,0 +1,31 @@
+import type { Localized } from '@badda/core';
+
+export const T = {
+  ask: { en: 'Tell Badda what you need', ne: 'के चाहियो, Badda लाई भन' },
+  go: { en: 'Go', ne: 'गर' },
+  tools: { en: 'Tools', ne: 'साधनहरू' },
+  back: { en: 'Back', ne: 'पछाडि' },
+  settings: { en: 'Settings', ne: 'सेटिङ' },
+  language: { en: 'Language', ne: 'भाषा' },
+  otherLanguage: { en: 'नेपाली', ne: 'English' },
+  install: { en: 'Install Badda', ne: 'Badda इन्स्टल गर' },
+  installIos: {
+    en: 'To install, open the Share menu in Safari and choose Add to Home Screen.',
+    ne: 'इन्स्टल गर्न Safari को Share मेनु खोल अनि Add to Home Screen छान।',
+  },
+  installed: { en: 'Badda is installed on this device.', ne: 'Badda यो डिभाइसमा इन्स्टल भइसकेको छ।' },
+  installOther: { en: 'To install, use the install option in your browser menu.', ne: 'इन्स्टल गर्न ब्राउजरको मेनुबाट इन्स्टल छान।' },
+  engines: { en: 'Engines', ne: 'इन्जिन' },
+  enginesHelp: { en: 'Badda picks the best one. Change it if a tool is slow on your phone.', ne: 'Badda आफैं राम्रो छान्छ। फोनमा ढिलो भए बदल।' },
+  photoEngine: { en: 'Photo compression', ne: 'फोटो सानो बनाउने' },
+  about: { en: 'About', ne: 'बारेमा' },
+  version: { en: 'Version', ne: 'संस्करण' },
+  privacy: { en: 'Your files are handled on this device and never uploaded.', ne: 'तिम्रा फाइल यही डिभाइसमा रहन्छन्, कतै पठाइँदैन।' },
+  source: { en: 'Source code on GitHub', ne: 'GitHub मा सोर्स कोड' },
+  missing: { en: 'This page does not exist.', ne: 'यो पेज छैन।' },
+  home: { en: 'See all tools', ne: 'सबै साधन हेर' },
+  update: { en: 'A new version is ready.', ne: 'नयाँ संस्करण तयार छ।' },
+  reload: { en: 'Update now', ne: 'अहिले अपडेट गर' },
+  failed: { en: 'This tool could not load. Check your connection and try again.', ne: 'यो साधन खुलेन। इन्टरनेट हेरेर फेरि कोसिस गर।' },
+  retry: { en: 'Try again', ne: 'फेरि कोसिस गर' },
+} satisfies Record<string, Localized>;

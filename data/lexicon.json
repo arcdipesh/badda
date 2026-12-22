@@ -1,0 +1,36 @@
+{
+  "words": {
+    "photo": ["foto", "fotto", "photos", "pic", "pics", "picture", "image", "img", "tasbir", "फोटो", "तस्बिर", "तस्वीर"],
+    "compress": ["compres", "kompress", "kam", "sano", "saano", "ghatau", "ghataide", "ghataideu", "ghataunu", "ghataidinus", "ghataidinuhos", "ghataunuhos", "reduce", "shrink", "smaller", "कम्प्रेस", "सानो", "घटाउ", "घटाइदेउ", "घटाउनु", "घटाउनुहोस्", "घटाइदिनुहोस्", "कम"],
+    "size": ["saiz", "साइज"],
+    "kb": ["केबी", "kilobyte", "kilobytes"],
+    "mb": ["एमबी", "megabyte", "megabytes"],
+    "land": ["jagga", "jaggaa", "jamin", "जग्गा", "जमिन"],
+    "area": ["chhetrafal", "क्षेत्रफल"],
+    "convert": ["badla", "badal", "badaldeu", "change", "बदल", "बदल्नु"],
+    "ropani": ["ropni", "ropanee", "रोपनी"],
+    "aana": ["ana", "anaa", "aanaa", "आना"],
+    "paisa": ["paisaa", "पैसा"],
+    "daam": ["dam", "दाम"],
+    "bigha": ["biga", "bigaha", "बिघा", "विघा"],
+    "kattha": ["katha", "kaththa", "कट्ठा", "कठ्ठा"],
+    "dhur": ["dhoor", "धुर"],
+    "sqm": ["sq m", "sq meter", "sq metre", "square meter", "square meters", "square metre", "square metres", "m²", "वर्गमिटर", "वर्ग मिटर"],
+    "sqft": ["sq ft", "sq feet", "square foot", "square feet", "वर्गफिट", "वर्ग फिट"]
+  },
+  "numbers": {
+    "ek": 1, "dui": 2, "tin": 3, "teen": 3, "char": 4, "panch": 5, "paanch": 5, "saat": 7, "aath": 8, "nau": 9, "das": 10,
+    "bis": 20, "pachis": 25, "pachas": 50, "saya": 100, "adha": 0.5, "aadha": 0.5, "dedh": 1.5,
+    "एक": 1, "दुई": 2, "तीन": 3, "चार": 4, "पाँच": 5, "छ": 6, "सात": 7, "आठ": 8, "नौ": 9, "दश": 10,
+    "बीस": 20, "पच्चीस": 25, "पचास": 50, "सय": 100, "आधा": 0.5, "डेढ": 1.5
+  },
+  "fillers": [
+    "oi", "oii", "badda", "yo", "yesko", "yeslai", "tyo", "mero", "euta", "auta", "ta", "la", "na", "hai", "ni", "yaar", "yar", "bro", "dai", "bhai",
+    "lai", "ko", "ma", "bata", "samma", "kati", "ho", "hunchha", "huncha", "cha", "chha", "gara", "gar", "garde", "gardeu", "garnu", "garnus", "garnuhos",
+    "gardinus", "gardinuhos", "garidinuhos", "dinus", "dinuhos", "hajur", "kripaya", "please", "plz", "pls", "malai", "chahiyo",
+    "to", "in", "into", "the", "a", "an", "my", "this", "is", "of", "how", "many", "much", "me", "can", "you", "for", "make", "it",
+    "ओइ", "बड्डा", "यो", "यसको", "यसलाई", "त्यो", "मेरो", "लाई", "को", "मा", "बाट", "कति", "हो", "हुन्छ", "गर", "गरिदेउ", "गर्नु", "गर्नुहोस्", "गरिदिनुहोस्", "हजुर", "कृपया", "मलाई", "चाहियो", "त", "ल", "न", "है"
+  ],
+  "casual": ["oi", "oii", "badda", "yaar", "yar", "bro", "garde", "gardeu", "ta", "ओइ", "बड्डा", "गरिदेउ", "यार"],
+  "formal": ["hajur", "kripaya", "garnuhos", "gardinus", "gardinuhos", "garidinuhos", "dinuhos", "dinus", "please", "हजुर", "कृपया", "गर्नुहोस्", "गरिदिनुहोस्"]
+}

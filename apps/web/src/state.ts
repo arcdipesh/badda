@@ -1,0 +1,100 @@
+import { computed, effect, signal } from '@preact/signals';
+import {
+  EngineHost, ToolRegistry, createCleaner, createRouter, reply,
+  type EngineSlot, type Lang, type Register, type Slots, type ToolManifest,
+} from '@badda/core';
+import { adapters, engineConfig } from '@badda/engines';
+import { createWebPlatform } from '@badda/platform';
+import lexicon from '../../../data/lexicon.json';
+import replies from '../../../data/replies.json';
+
+export const platform = createWebPlatform();
+export const engines = new EngineHost(adapters, engineConfig, platform.device);
+
+// Adding a folder under tools/ is all it takes: the shell is never edited.
+const found = import.meta.glob<{ manifest: ToolManifest }>('../../../tools/*/manifest.ts', { eager: true });
+export const registry = new ToolRegistry(
+  Object.fromEntries(Object.entries(found).map(([path, module]) => [path.split('/').at(-2)!, module.manifest])),
+);
+export const tools = registry.available(platform.capabilities());
+const ask = createRouter(engines, createCleaner(lexicon), tools);
+
+/* ---- the one state store ---- */
+
+const savedLang = platform.settings.get('lang');
+export const lang = signal<Lang>(savedLang === 'ne' ? 'ne' : 'en');
+export const register = signal<Register>('friendly');
+export const line = signal<{ key: string; values?: Record<string, string> }>({ key: 'greeting' });
+export const spoken = computed(() => reply(replies, line.value.key, register.value, lang.value, line.value.values));
+export const choices = signal<ToolManifest[] | null>(null);
+export const slots = signal<Slots>({});
+/** Changes with every request, so asking again reopens the tool with new values. */
+export const request = signal(0);
+export const path = signal(location.hash.slice(1) || '/');
+export const engineChoice = signal<Partial<Record<EngineSlot, string>>>({});
+
+for (const slot of engines.slots()) {
+  const saved = platform.settings.get(`engine.${slot}`);
+  if (saved && engines.list(slot).some((a) => a.info.id === saved)) engines.use(slot, saved);
+  engineChoice.value = { ...engineChoice.value, [slot]: engines.current(slot) };
+}
+
+effect(() => {
+  document.documentElement.lang = lang.value;
+  platform.settings.set('lang', lang.value);
+});
+
+let opening = false;
+addEventListener('hashchange', () => {
+  path.value = location.hash.slice(1) || '/';
+  // Arriving by link or the back button, not from a request.
+  if (!opening) {
+    slots.value = {};
+    choices.value = null;
+    say(path.value.startsWith('/t/') ? 'open' : 'greeting');
+  }
+  opening = false;
+  scrollTo(0, 0);
+});
+
+export function say(key: string, values?: Record<string, string>) {
+  line.value = { key, values };
+}
+
+export function openTool(tool: ToolManifest, withSlots: Slots = {}) {
+  slots.value = withSlots;
+  choices.value = null;
+  request.value++;
+  say('open');
+  const target = `#/t/${tool.id}`;
+  if (location.hash !== target) {
+    opening = true;
+    location.hash = target;
+  }
+}
+
+export async function submit(raw: string) {
+  if (!raw.trim()) return;
+  const route = await ask(raw);
+  register.value = route.query.register;
+  if (route.kind === 'open') return openTool(route.tool, route.tool.readSlots?.(route.query));
+  choices.value = route.kind === 'choose' ? route.tools : tools;
+  slots.value = {};
+  say(route.kind);
+  pending = route.query;
+}
+
+let pending: Parameters<NonNullable<ToolManifest['readSlots']>>[0] | null = null;
+
+/** The person picked one of the buttons Badda offered. */
+export function pickChoice(tool: ToolManifest) {
+  openTool(tool, pending ? tool.readSlots?.(pending) : {});
+  pending = null;
+}
+
+export async function setEngine(slot: EngineSlot, id: string) {
+  await engines.release([slot]);
+  engines.use(slot, id);
+  engineChoice.value = { ...engineChoice.value, [slot]: id };
+  platform.settings.set(`engine.${slot}`, id);
+}

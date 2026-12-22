@@ -1,0 +1,47 @@
+{
+  "greeting": {
+    "casual": { "en": "Oi! Ke garnu paryo?", "ne": "ओइ! के गर्नु पर्‍यो?" },
+    "friendly": { "en": "What do you need done?", "ne": "के काम गरिदिऊँ?" },
+    "formal": { "en": "How can I help you?", "ne": "हजुर, के सहयोग गरूँ?" }
+  },
+  "open": {
+    "casual": { "en": "La, yo hera.", "ne": "ल, यो हेर।" },
+    "friendly": { "en": "Here you go.", "ne": "यहाँ छ।" },
+    "formal": { "en": "Certainly, here it is.", "ne": "हजुर, यहाँ छ।" }
+  },
+  "choose": {
+    "casual": { "en": "Pura bujhina yaar. Kun chai?", "ne": "पूरा बुझिनँ यार। कुन चाहिँ?" },
+    "friendly": { "en": "I'm not sure which one you mean. Pick one.", "ne": "कुन भनेको बुझिनँ। एउटा छान।" },
+    "formal": { "en": "I'm not certain what you need. Please choose one.", "ne": "कुन चाहिएको हो, कृपया छान्नुहोस्।" }
+  },
+  "none": {
+    "casual": { "en": "Yo ta malai aaudaina, ahile lai.", "ne": "यो त मलाई आउँदैन, अहिलेलाई।" },
+    "friendly": { "en": "I can't do that one yet. Here's what I can do.", "ne": "यो अहिले आउँदैन। म यति गर्न सक्छु।" },
+    "formal": { "en": "I'm not able to do that yet. These are available.", "ne": "यो सुविधा अहिले छैन। यी उपलब्ध छन्।" }
+  },
+  "photo-working": {
+    "casual": { "en": "Ek chin parkha...", "ne": "एक छिन पर्ख..." },
+    "friendly": { "en": "Working on it...", "ne": "गर्दै छु..." },
+    "formal": { "en": "One moment, please...", "ne": "एक छिन पर्खनुहोस्..." }
+  },
+  "photo-done": {
+    "casual": { "en": "Sakyo! {from} bata {to}.", "ne": "सकियो! {from} बाट {to}।" },
+    "friendly": { "en": "Done. {from} is now {to}.", "ne": "भयो। {from} बाट {to} भयो।" },
+    "formal": { "en": "Your photo is ready: {from} reduced to {to}.", "ne": "हजुरको फोटो तयार छ: {from} बाट {to}।" }
+  },
+  "photo-small": {
+    "casual": { "en": "Yo ta paila nai sano chha, {from} matra.", "ne": "यो त पहिले नै सानो छ, {from} मात्र।" },
+    "friendly": { "en": "It's already only {from}, so I left it alone.", "ne": "यो पहिले नै {from} मात्र छ, त्यसैले छोइनँ।" },
+    "formal": { "en": "This photo is already {from}, so it was left unchanged.", "ne": "यो फोटो पहिले नै {from} छ, त्यसैले परिवर्तन गरिएन।" }
+  },
+  "photo-unreadable": {
+    "casual": { "en": "Yo file khulena. JPG ki PNG de na.", "ne": "यो फाइल खुलेन। JPG कि PNG दे न।" },
+    "friendly": { "en": "I can't open that file. Try a JPG, PNG or WebP photo.", "ne": "यो फाइल खुलेन। JPG, PNG वा WebP फोटो छान।" },
+    "formal": { "en": "This file can't be opened. Please choose a JPG, PNG or WebP photo.", "ne": "यो फाइल खुलेन। कृपया JPG, PNG वा WebP फोटो छान्नुहोस्।" }
+  },
+  "photo-failed": {
+    "casual": { "en": "Tyati sano ta bhayena. Ali thulo size rakha.", "ne": "त्यति सानो त भएन। अलि ठूलो साइज राख।" },
+    "friendly": { "en": "I couldn't get it that small. Try a larger size limit.", "ne": "त्यति सानो भएन। अलि ठूलो साइज राख।" },
+    "formal": { "en": "The photo could not be made that small. Please allow a larger size.", "ne": "त्यति सानो हुन सकेन। कृपया अलि ठूलो साइज राख्नुहोस्।" }
+  }
+}

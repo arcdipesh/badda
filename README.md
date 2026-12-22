@@ -1,0 +1,48 @@
+# Badda
+
+Handy tools for Nepal that run on your own phone or computer. Ask in English, Nepali or slang:
+
+> oi badda 8 aana lai ropani ma badla ta
+
+- **Private.** Files are handled on the device and never uploaded.
+- **Offline.** After one visit, everything works without internet.
+- **Same input, same answer.** No LLM. Every result names the engine that made it.
+- **One app everywhere.** Android, iPhone, desktop and any modern browser.
+
+Badda is in Foundations. [docs/STATUS.md](docs/STATUS.md) says what works today and [docs/PLAN.md](docs/PLAN.md) says what comes next.
+
+## Run it
+
+You need Node 22 or later and pnpm 10.
+
+```sh
+pnpm install
+pnpm dev        # http://localhost:5173
+pnpm check      # types, lint, tests, build, size limits
+```
+
+Browser tests need a one-time download:
+
+```sh
+pnpm exec playwright install chromium
+pnpm e2e
+```
+
+## Find your way around
+
+| Folder | What is in it |
+| --- | --- |
+| `tools/` | One folder per tool |
+| `packages/engines/` | The libraries behind the tools, one folder per slot |
+| `packages/core/` | Contracts, slang cleaner, router, engine host, land units |
+| `packages/platform/` | The only code that knows which device it is on |
+| `apps/web/` | The app shell |
+| `data/` | Slang, Badda's lines, test phrases |
+
+## Contribute
+
+Slang and reply lines need no coding: see [CONTRIBUTING.md](CONTRIBUTING.md). AI agents start at [AGENTS.md](AGENTS.md).
+
+## Licence
+
+[Apache-2.0](LICENSE). Third-party parts are listed in [docs/CREDITS.md](docs/CREDITS.md).

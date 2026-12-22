@@ -25,6 +25,18 @@ export type Capability = 'camera' | 'share' | 'online' | 'server';
 /** What a tool can start from when another app hands Badda a file. */
 export type FileKind = 'photo' | 'pdf' | 'table' | 'text' | 'office';
 
+/** A request that is already written. Pressing it does what typing it would do. */
+export interface QuickAction {
+  label: Localized;
+  say: string;
+  /** Only for these kinds of file. Everything the tool opens when left out. */
+  kinds?: FileKind[];
+  /** True needs several files, false exactly one. */
+  many?: boolean;
+  /** Also shown on the home page before there is a file. */
+  home?: boolean;
+}
+
 export interface ToolManifest {
   /** Must match the folder name. */
   id: string;
@@ -43,6 +55,8 @@ export interface ToolManifest {
   opens?: FileKind[];
   /** It can take several of them at once. */
   opensMany?: boolean;
+  /** Things to do with a file, one press each. Badda offers them as soon as a file is in the box. */
+  quick?: QuickAction[];
   /** Phrases people type. They train the router AND test it. The first is shown as a hint. */
   examples: string[];
   engines: EngineSlot[];
@@ -72,10 +86,12 @@ export interface ToolContext {
 
 export interface ToolViewProps {
   slots: Slots;
-  /** Files from another app. Start with them as if the person had just chosen them. */
+  /** Files from the box or from another app. Start with them as if the person had just chosen them. */
   opened?: File[];
   ctx: ToolContext;
   lang: Lang;
+  /** Hands back what the tool made, so that the next request ("now make it a PDF") is about that. */
+  made?: (files: File[]) => void;
   /** Ask Badda to say a line from data/replies.json. */
   say: (key: string, values?: Record<string, string>) => void;
 }

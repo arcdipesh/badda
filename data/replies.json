@@ -448,5 +448,11 @@
     "casual": { "en": "AI le yo bhanyo. Milyo?", "ne": "AI ले यो भन्यो। मिल्यो?" },
     "friendly": { "en": "An AI picked this one. Is it right?", "ne": "यो AI ले छानेको हो। मिल्यो?" },
     "formal": { "en": "An AI chose this one. Is it right?", "ne": "यो AI ले छानेको हो। मिल्यो?" }
+  },
+  "files-unknown": {
+    "mood": "sorry",
+    "casual": { "en": "Yo khalko file ta malai aaudaina. Photo, PDF, CSV ki text deu na.", "ne": "यो खालको फाइल त मलाई आउँदैन। फोटो, PDF, CSV कि टेक्स्ट देऊ न।" },
+    "friendly": { "en": "I can't open that kind. Give me photos, PDF, CSV or text.", "ne": "यो खालको फाइल खोल्न आउँदैन। फोटो, PDF, CSV वा टेक्स्ट देऊ।" },
+    "formal": { "en": "I cannot open that kind of file. Please use photos, PDF, CSV or text.", "ne": "यो खालको फाइल खोल्न सकिनँ। फोटो, PDF, CSV वा टेक्स्ट दिनुहोस्।" }
   }
 }

@@ -20,7 +20,7 @@ const letter = { name: 'notice.txt', mimeType: 'text/plain', buffer: Buffer.from
 
 test('the newest version is on, with its safety headers', async ({ page }) => {
   const answer = await page.goto('/');
-  await expect(page.locator('.tools a').first()).toBeVisible();
+  await expect(page.getByRole('textbox', { name: 'Ask Badda' })).toBeVisible();
   await expect(page.locator('.strip')).toContainText(/\d{4}/);
   await page.goto('/#/settings');
   const shown = /[\d.]+\d/.exec(await page.getByText(/^Version /).innerText())![0];

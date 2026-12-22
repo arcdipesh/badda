@@ -1,6 +1,6 @@
 {
   "name": "badda",
-  "version": "2026.12.30",
+  "version": "2026.12.31",
   "private": true,
   "license": "Apache-2.0",
   "type": "module",
@@ -11,7 +11,7 @@
   "scripts": {
     "dev": "pnpm --filter @badda/web dev",
     "build": "pnpm --filter @badda/web build",
-    "build:live": "BADDA_API=1 pnpm build",
+    "build:live": "BADDA_API=1 BADDA_AI=1 pnpm build",
     "preview": "pnpm --filter @badda/web preview",
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",

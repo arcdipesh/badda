@@ -12,7 +12,10 @@ export const manifest: ToolManifest = {
   summary: { en: 'Photograph papers, straighten them and save one PDF', ne: 'कागजको फोटो खिचेर सिधा पार्ने र एउटै PDF बनाउने' },
   opens: ['photo'],
   opensMany: true,
-  examples: ['document scan gara', 'kagaj scan garnu paryo', 'nagarikta scan garde', 'camscanner jasto scan', 'scan paper to pdf', 'form scan garera pdf banau', 'कागजात स्क्यान गर'],
+  quick: [
+    { label: { en: 'Clean up as a scan', ne: 'स्क्यान बनाऊ' }, say: 'document scan gara', home: true },
+  ],
+  examples: ['photo scan gara', 'document scan gara', 'kagaj scan garnu paryo', 'nagarikta scan garde', 'camscanner jasto scan', 'scan paper to pdf', 'form scan garera pdf banau', 'कागजात स्क्यान गर'],
   engines: ['scan-edges', 'image-codec', 'pdf-edit', 'heic'],
   readSlots: ({ tokens }) => ({ look: tokens.includes('print') ? 'print' : undefined }),
   load: async () => import('./view'),

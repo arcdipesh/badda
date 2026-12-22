@@ -35,8 +35,13 @@ const startWith = (opened?: File[]): Task => (opened?.some((f) => fileKind(f) ==
 
 const show = (bytes: number) => (bytes < 1024 * 1024 ? `${Math.max(1, Math.round(bytes / 1024))}\u00a0KB` : `${(bytes / 1024 / 1024).toFixed(1)}\u00a0MB`);
 
-export function View({ slots, opened, ctx, lang, say }: ToolViewProps) {
-  const task = useSignal((slots.task ?? startWith(opened)) as Task);
+/** "Compress this" about photos, or "photos to PDF" about a PDF: the files decide. */
+const suits = (task: unknown, files: File[]) => (task === 'photos') === !files.some((f) => fileKind(f) === 'pdf');
+
+export function View({ slots, opened, made: handOver, ctx, lang, say }: ToolViewProps) {
+  const task = useSignal((slots.task && (!opened || suits(slots.task, opened)) ? slots.task : startWith(opened)) as Task);
+  /** Asked for by name with the files already there: no button needs pressing. Picking pages waits, unless the pages were named too. */
+  const auto = useRef(!!opened && !!slots.task && (task.value !== 'pick' || !!slots.pages));
   const files = useSignal<File[]>([]);
   const count = useSignal(0);
   const pages = useSignal('');
@@ -78,7 +83,7 @@ export function View({ slots, opened, ctx, lang, say }: ToolViewProps) {
       const n = await countPages(picked[0]!, ctx);
       if (signal.aborted) return;
       count.value = n;
-      pages.value = n === 1 ? '1' : `1-${Math.min(n, 30)}`;
+      pages.value = slots.pages && picked === opened ? String(slots.pages) : n === 1 ? '1' : `1-${Math.min(n, 30)}`;
     } catch (error) {
       files.value = [];
       explain(error);
@@ -104,6 +109,7 @@ export function View({ slots, opened, ctx, lang, say }: ToolViewProps) {
       if (signal.aborted) return;
       if (task.value === 'shrink' && made[0]!.size >= first!.size) return say('pdf-no-smaller', { from: show(first!.size) });
       results.value = made;
+      handOver?.(made);
       if (task.value === 'shrink') say('photo-done', { from: show(first!.size), to: show(made[0]!.size) });
       else say('pdf-done');
     } catch (error) {
@@ -115,6 +121,11 @@ export function View({ slots, opened, ctx, lang, say }: ToolViewProps) {
 
   const label = task.value === 'photos' ? TEXT.photos : task.value === 'join' ? TEXT.pdfs : TEXT.pdf;
   const ready = files.value.length >= (task.value === 'join' ? 2 : 1) && pagesOk;
+  useEffect(() => {
+    if (!auto.current || !ready || busy) return;
+    auto.current = false;
+    void start();
+  });
   const fill = (text: Localized) => text[lang].replace('{n}', String(count.value));
   return (
     <>

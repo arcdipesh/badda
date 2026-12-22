@@ -1,7 +1,7 @@
 {
   "words": {
     "file": ["files", "phail", "फाइल"],
-    "share": ["sharing", "pathau", "pathaune", "pathaunu", "pathaideu", "send", "सेयर", "पठाउ"],
+    "share": ["sharing", "pathau", "pathauna", "pathaune", "pathaunu", "pathaideu", "send", "सेयर", "पठाउ"],
     "link": ["links", "लिङ्क", "लिंक"],
     "photo": ["foto", "fotto", "photos", "pic", "pics", "picture", "image", "img", "tasbir", "फोटो", "फोटोबाट", "तस्बिर", "तस्वीर"],
     "compress": ["compres", "kompress", "kam", "sano", "saano", "ghatau", "ghataide", "ghataideu", "ghataunu", "ghataidinus", "ghataidinuhos", "ghataunuhos", "reduce", "shrink", "smaller", "कम्प्रेस", "सानो", "घटाउ", "घटाइदेउ", "घटाउनु", "घटाउनुहोस्", "घटाइदिनुहोस्", "कम"],
@@ -78,7 +78,7 @@
     "sqm": ["sq m", "sq meter", "sq metre", "square meter", "square meters", "square metre", "square metres", "m²", "वर्गमिटर", "वर्ग मिटर"],
     "sqft": ["sq ft", "sq feet", "square foot", "square feet", "वर्गफिट", "वर्ग फिट"]
   },
-  "fillers": ["lagyo", "लाग्यो",
+  "fillers": ["aba", "अब", "matra", "मात्र", "yesma", "yesbata", "यसमा", "यसबाट", "lagyo", "लाग्यो",
     "oi", "oii", "badda", "yo", "k", "ke", "के", "yesko", "yeslai", "tyo", "mero", "euta", "duita", "ota", "wata", "वटा", "sanga", "code", "auta", "ta", "la", "na", "hai", "ni", "yaar", "yar", "bro", "dai", "bhai",
     "lai", "ko", "banau", "banaideu", "बनाउ", "ma", "bata", "samma", "kati", "ho", "hunchha", "huncha", "cha", "chha", "gara", "gar", "garde", "gardeu", "paryo", "paro", "पर्‍यो", "garnu", "garnus", "garnuhos",
     "gardinus", "gardinuhos", "garidinuhos", "dinus", "dinuhos", "hajur", "kripaya", "please", "plz", "pls", "malai", "chahiyo",

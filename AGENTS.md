@@ -2,6 +2,9 @@
 
 Read in this order: this file, `docs/STATUS.md`, the newest note in `docs/handoff/`, then the section of `CONTRIBUTING.md` for your task.
 
+
+**The core idea:** people talk to Badda in one box, with words, voice and files, and he does it. They should not have to look for a tool. Whatever you build must work from the box first: see [decision 0022](docs/decisions/0022-the-box-leads.md).
+
 ## Commands
 
 ```sh

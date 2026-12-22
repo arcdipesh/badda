@@ -69,9 +69,9 @@ final class BaddaTests: XCTestCase {
         let file = FileManager.default.temporaryDirectory.appendingPathComponent("मेरो photo.jpg")
         try picture.write(to: file)
         page.open([file])
-        try await until("document.querySelector('.names')?.textContent.includes('मेरो photo.jpg')", "the file did not arrive")
-        _ = try await run("[...document.querySelectorAll('.picks button')].find((b) => b.textContent.includes('Photo')).click()")
-        // The first pass has no limit. "Apply again" stays off until it is done.
+        try await until("document.querySelector('.desk')?.textContent.includes('मेरो photo.jpg')", "the file did not arrive")
+        _ = try await run("[...document.querySelectorAll('.chips button')].find((b) => b.textContent.includes('200 KB')).click()")
+        // The first pass is for 200 KB. "Apply again" stays off until it is done.
         try await until("document.querySelector('main figure img')", "the photo tool did not finish")
         _ = try await run("""
             const limit = [...document.querySelectorAll('.field')].find((f) => f.textContent.includes('Size limit in KB')).querySelector('input');

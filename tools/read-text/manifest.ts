@@ -11,7 +11,10 @@ export const manifest: ToolManifest = {
   order: 30,
   summary: { en: 'Printed Nepali and English, and QR codes', ne: 'छापिएको नेपाली र अंग्रेजी, र QR कोड' },
   opens: ['photo'],
-  examples: ['photo bata text nikala', 'photo ko akshar copy gara', 'qr code scan', 'ocr nepali', 'read text from image', 'yo qr ma k chha', 'फोटोबाट अक्षर निकाल'],
+  quick: [
+    { label: { en: 'Read the text', ne: 'अक्षर निकाल' }, say: 'photo bata text nikala' },
+  ],
+  examples: ['photo ma k lekheko chha', 'photo bata text nikala', 'photo ko akshar copy gara', 'qr code scan', 'ocr nepali', 'read text from image', 'yo qr ma k chha', 'फोटोबाट अक्षर निकाल'],
   engines: ['ocr', 'qr', 'heic'],
   readSlots: ({ tokens }) => ({ languages: tokens.includes('english') ? 'eng' : undefined }),
   load: async () => import('./view'),

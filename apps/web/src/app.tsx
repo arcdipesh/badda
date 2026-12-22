@@ -1,15 +1,15 @@
 import { signal, useSignal } from '@preact/signals';
 import { useEffect } from 'preact/hooks';
 import type { ComponentChildren, ComponentType } from 'preact';
-import { fileKind, type Localized, type Tool, type ToolManifest } from '@badda/core';
-import { BackIcon, DeleteIcon, FeedbackIcon, HistoryIcon, HomeIcon, InstallIcon, SendIcon, SettingsIcon, SyncIcon } from '@badda/ui';
+import { type Localized, type Tool, type ToolManifest } from '@badda/core';
+import { BackIcon, DeleteIcon, FeedbackIcon, HistoryIcon, HomeIcon, InstallIcon, SettingsIcon, SyncIcon } from '@badda/ui';
 import { registerSW } from 'virtual:pwa-register';
 import { Badda, Line, Wordmark } from './badda';
+import { Box, DropZone } from './box';
 import { Feedback } from './feedback';
 import { InstallHelp } from './install';
 import * as keep from './keep';
 import { SyncPage } from './sync';
-import { SpeakButton, SpeakPanel, stopListening } from './speak';
 import * as app from './state';
 import { T } from './strings';
 
@@ -34,15 +34,16 @@ export function App() {
           <p class="update" role="status">{t(T.update)} <button onClick={() => applyUpdate(true)}><SyncIcon />{t(T.reload)}</button></p>
         )}
         {path === '/which' && app.choices.value ? <Which choices={app.choices.value} />
-          : path === '/' || path === '/which' ? <Home />
+          : path === '/' || path === '/which' || path === '/open' ? <Home />
           : path === '/history' ? <History />
           : path === '/settings' ? <Settings />
-          : path === '/open' ? <Opened />
           : path === '/sync' || path.startsWith('/sync/') ? <><Title back>{t(T.sync)}</Title><SyncPage key={path} code={path.slice(6)} /></>
           : path === '/feedback' ? <><Title back>{t(T.feedback)}</Title><Feedback /></>
           : tool ? <ToolPage key={tool.id + link} tool={tool} link={link} />
           : <><h1>{t(T.missing)}</h1><p><a href="#/">{t(T.home)}</a></p></>}
+        {(path === '/which' && app.choices.value) || (tool && tool.kind !== 'games') ? <Box docked /> : null}
       </main>
+      <DropZone />
       <nav class="tabs" aria-label={t(T.main)}>
         <a class="brand" href="#/" tabIndex={-1} aria-hidden="true"><Wordmark /></a>
         {TABS.map(([to, label, Icon]) => (
@@ -64,36 +65,23 @@ function StripOf({ tool }: { tool: ToolManifest }) {
 }
 
 function Home() {
-  const text = useSignal('');
-  useEffect(() => stopListening, []);
   return (
     <>
       <header class="hello">
         <h1><Line /></h1>
         <Badda />
-        <form
-          onSubmit={(e) => {
-            e.preventDefault();
-            stopListening();
-            void app.submit(text.value);
-          }}
-        >
-          <input
-            type="text" enterKeyHint="go" autocomplete="off" aria-label={t(T.ask)} placeholder={t(T.hint)}
-            value={text.value} onInput={(e) => (text.value = e.currentTarget.value)}
-          />
-          <SpeakButton text={text} />
-          <button aria-label={t(T.send)}><SendIcon /></button>
-        </form>
-        <SpeakPanel text={text} />
+        <Box />
       </header>
       {app.tools.filter((tool) => tool.strip).map((tool) => <StripOf key={tool.id} tool={tool} />)}
-      <h2 class="hidden">{t(T.tools)}</h2>
-      <ul class="tools">
-        {app.tools.map(({ id, kind, label, title, icon: Icon }) => (
-          <li key={id}><a href={`#/t/${id}`} title={t(title)}><span class={`badge ${kind}-kind`}><Icon size={30} /></span>{t(label)}</a></li>
-        ))}
-      </ul>
+      {/* The box is the way in. This is for looking around. */}
+      <details class="all">
+        <summary>{t(T.allTools)}</summary>
+        <ul class="tools">
+          {app.tools.map(({ id, kind, label, title, icon: Icon }) => (
+            <li key={id}><a href={`#/t/${id}`} title={t(title)}><span class={`badge ${kind}-kind`}><Icon size={30} /></span>{t(label)}</a></li>
+          ))}
+        </ul>
+      </details>
     </>
   );
 }
@@ -135,28 +123,10 @@ function ToolPage({ tool, link }: { tool: ToolManifest; link: string }) {
       {View && (
         <View
           key={app.request.value} slots={link ? { link } : app.slots.value} lang={app.lang.value} say={app.say}
-          opened={app.opened.value} ctx={{ engines: app.engines, platform: app.platform }}
+          opened={app.opened.value} made={app.made} ctx={{ engines: app.engines, platform: app.platform }}
         />
       )}
       {View && app.asked.value && <p class="quiet missed"><button type="button" onClick={() => app.openFeedback(tool.id)}><FeedbackIcon size={20} />{t(T.notThis)}</button></p>}
-    </>
-  );
-}
-
-/** Another app handed over files: which tool should have them? */
-function Opened() {
-  const files = app.waiting.value;
-  const kinds = files.map(fileKind);
-  const able = app.tools.filter((tool) => kinds.length && (kinds.length === 1 || tool.opensMany) && kinds.every((kind) => kind && tool.opens?.includes(kind)));
-  return (
-    <>
-      <section class="which"><Badda /><h1><Line /></h1></section>
-      {files.length > 0 && <p class="quiet names">{files.slice(0, 3).map((f) => f.name).join(', ')}{files.length > 3 && ` +${files.length - 3}`}</p>}
-      {files.length > 0 && !able.length && <p class="problem">{t(T.cannotOpen)}</p>}
-      <ul class="picks">
-        {able.map((c) => <li key={c.id}><button onClick={() => app.openTool(c, {}, files)}><span class={`badge ${c.kind}-kind`}><c.icon size={28} /></span>{t(c.title)}</button></li>)}
-      </ul>
-      {!able.length && <p><a href="#/">{t(T.home)}</a></p>}
     </>
   );
 }

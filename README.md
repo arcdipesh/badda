@@ -2,7 +2,7 @@
 
 # Badda
 
-Handy tools for Nepal that run on your own phone or computer. Ask in English, Nepali or slang:
+Handy tools for Nepal that run on your own phone or computer. Give Badda a file or a question, and say what you want in English, Nepali or slang:
 
 > badda, 8 aana lai ropani ma badaldeu ta
 

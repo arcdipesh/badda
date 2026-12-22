@@ -12,6 +12,9 @@ export const manifest: ToolManifest = {
   order: 10,
   summary: { en: 'Get under a size limit, resize, or change JPG, PNG and WebP', ne: 'साइज घटाउने, नाप मिलाउने, JPG, PNG र WebP मा बदल्ने' },
   opens: ['photo'],
+  quick: [
+    { label: { en: 'Under 200 KB', ne: '२०० KB भित्र' }, say: 'photo compress 200 kb', home: true },
+  ],
   examples: [
     'photo compress garde 200 kb',
     'oi badda yo photo compress gardeu ta',

@@ -6,7 +6,7 @@ test('Preeti becomes Unicode, and Unicode becomes Preeti', async ({ page }) => {
   await page.keyboard.press('Enter');
   // Until the tool is open, the only text box is the one on the home page.
   await expect(page.getByRole('textbox', { name: 'Ask Badda' })).toHaveCount(0);
-  const box = page.getByRole('textbox');
+  const box = page.locator('textarea');
   await box.fill('g]kfn ;/sf/');
   await expect(page.getByRole('heading', { name: 'In Unicode' })).toBeVisible();
   await expect(page.locator('.typed')).toHaveText('नेपाल सरकार');

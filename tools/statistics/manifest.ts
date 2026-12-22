@@ -12,6 +12,9 @@ export const manifest: ToolManifest = {
   order: 66,
   summary: { en: 'Averages, tests, regression and survey results from your own data', ne: 'आफ्नै डाटाबाट औसत, परीक्षण, रिग्रेसन र सर्वेको नतिजा' },
   opens: ['table'],
+  quick: [
+    { label: { en: 'Averages and tests', ne: 'औसत र परीक्षण' }, say: 'statistics khola' },
+  ],
   examples: [
     '12 15 18 20 ko average', 'sample size 1200 jana', 'statistics khola', 'regression gara', 'anova test', 'two way anova', 'repeated measures anova', 'logistic regression gara', 'chi square test', 't test garnu cha', 'cronbach alpha nikala', 'rii ranking', 'correlation nikala',
     'standard deviation nikala', 'survey data analyse gara', 'normal distribution probability', 'औसत निकाल', 'तथ्याङ्क',

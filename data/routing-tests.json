@@ -152,6 +152,37 @@
     {"say": "5 x 4", "tool": "calculator"},
     {"say": "12 x 5 + 3", "tool": "calculator"}
   ],
+  "withFile": [
+    {"say": "yeslai 60 kb ma jhara", "file": "photo", "tool": "photo"},
+    {"say": "aba pdf banau", "file": "photo", "tool": "pdf"},
+    {"say": "make it a pdf", "file": "photo", "tool": "pdf"},
+    {"say": "yesko bg hataideu", "file": "photo", "tool": "cutout"},
+    {"say": "background seto banaideu", "file": "photo", "tool": "cutout"},
+    {"say": "k lekheko chha yesma", "file": "photo", "tool": "read-text"},
+    {"say": "read this", "file": "photo", "tool": "read-text"},
+    {"say": "scan garideu", "file": "photo", "tool": "scan"},
+    {"say": "png ma badla", "file": "photo", "tool": "photo"},
+    {"say": "sano banaideu", "file": "photo", "tool": "photo"},
+    {"say": "yo 300x400 ko banau", "file": "photo", "tool": "photo"},
+    {"say": "यसलाई १०० केबीमा झार", "file": "photo", "tool": "photo"},
+    {"say": "यसको ब्याकग्राउन्ड हटाऊ", "file": "photo", "tool": "cutout"},
+    {"say": "PDF बनाऊ", "file": "photo", "tool": "pdf"},
+    {"say": "link banaideu", "file": "photo", "tool": "share"},
+    {"say": "sano banau", "file": "pdf", "tool": "pdf"},
+    {"say": "compress garideu", "file": "pdf", "tool": "pdf"},
+    {"say": "page 2-4 matra nikala", "file": "pdf", "tool": "pdf"},
+    {"say": "jpg banaideu", "file": "pdf", "tool": "pdf"},
+    {"say": "sathi lai pathauna link", "file": "pdf", "tool": "share"},
+    {"say": "average nikala", "file": "table", "tool": "statistics"},
+    {"say": "regression gara", "file": "table", "tool": "statistics"},
+    {"say": "unicode ma badla", "file": "text", "tool": "preeti"}
+  ],
+  "notAboutFile": [
+    {"say": "8 aana lai ropani ma", "file": "photo", "tool": "land-units"},
+    {"say": "5000 ko 13%", "file": "photo", "tool": "calculator"},
+    {"say": "callbreak khelum", "file": "pdf", "tool": "callbreak"},
+    {"say": "aaja kun tithi ho", "file": "photo", "tool": "dates"}
+  ],
   "offers": [
     {"say": "एक गेम खेलौँ", "tools": ["bagh-chal", "callbreak", "tin-guti"]},
     {"say": "badda game khelum na", "tools": ["bagh-chal", "callbreak", "tin-guti"]},

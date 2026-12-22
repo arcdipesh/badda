@@ -32,8 +32,8 @@ test.describe('files from other apps', () => {
     await shareTo(page, [photo]);
     await expect(page.locator('.line')).toHaveText('Got it. What shall we do with it?');
     await expect(page.getByText('चिठी letter.jpg')).toBeVisible();
-    await expect(page.locator('.picks button')).toHaveText([/photo/i, /background/i, /text/i, /scan/i, /pdf/i, /link/i]);
-    await page.locator('.picks button').first().click();
+    await expect(page.locator('.chips button')).toHaveText([/200 KB/, /background/i, /text/i, /scan/i, /pdf/i, /link/i]);
+    await page.locator('.chips button').first().click();
     await expect(page.locator('.line')).toContainText('already only 151');
     expect(posted).toBe(0);
     // It is opened once, not again after a reload.
@@ -44,15 +44,15 @@ test.describe('files from other apps', () => {
 
   test('a table goes straight into statistics', async ({ page }) => {
     await shareTo(page, [{ name: 'marks.csv', type: 'text/csv', body: Buffer.from('math,science\n12,14\n15,18\n18,17\n20,22\n') }]);
-    await page.getByRole('button', { name: 'Statistics' }).click();
+    await page.getByRole('button', { name: 'Averages and tests' }).click();
     await expect(page.locator('textarea')).toHaveValue(/math,science/);
   });
 
   test('several photos become pages, and a mix that no tool takes is explained', async ({ page }) => {
     await shareTo(page, [photo, { ...photo, name: 'b.jpg' }]);
-    await expect(page.locator('.picks button')).toHaveCount(2);
-    await page.locator('.picks button').last().click();
-    await expect(page.locator('.files li')).toHaveCount(2);
+    await expect(page.locator('.chips button')).toHaveText([/scan/i, /pdf/i]);
+    await page.locator('.chips button').last().click();
+    await expect(page.locator('.files:not(.done) li')).toHaveCount(2);
     await shareTo(page, [photo, { name: 'x.csv', type: 'text/csv', body: Buffer.from('a\n1') }]);
     await expect(page.locator('.problem')).toContainText('no tool that opens these files together');
   });

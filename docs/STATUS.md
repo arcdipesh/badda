@@ -1,10 +1,10 @@
 # Status
 
-Last updated 22 Dec 2026, version 2026.12.30. Current step: every Phase 1 and 2 tool is built. Share links and feedback switch on once the site has storage ([DEPLOY.md](DEPLOY.md), step 5).
+Last updated 22 Dec 2026, version 2026.12.31. Current step: the site is live at https://badda.dipesh-air.workers.dev. Next: try the box with real people, and connect badda.org.
 
 | Plan | State | Left to do |
 | --- | --- | --- |
-| F1 Repository and shell | Nearly done | Connect Cloudflare Pages ([DEPLOY.md](DEPLOY.md)); install once on a real Android phone, iPhone and desktop |
+| F1 Repository and shell | Done, live on Cloudflare Workers | Connect badda.org; install once on a real Android phone, iPhone and desktop |
 | F2 Contracts and engine host | Done | |
 | F3 Command box and intent | Working with word rules | Decide whether Kitta's trained model may be published here, then add it as a second `intent` engine |
 | F4 Pilots | Built | Try on a 3 GB Android phone and an iPhone. **Gate 1** is not passed until then |
@@ -35,6 +35,7 @@ Last updated 22 Dec 2026, version 2026.12.30. Current step: every Phase 1 and 2 
 - **PDF:** photos to PDF, join, pick pages, make smaller, pages to photos
 - **Ask an AI:** a second look at requests Badda missed. Off by default, it can only name a tool (once the site has the binding)
 - **Your other devices:** history, saved papers, spellings and language kept the same, locked, with a code instead of an account (once the site has storage)
+- **The box:** type, speak, attach, drop or paste; the request runs on the file, and the result is ready for the next request
 - **Home page:** today's Nepali date, tithi or holiday, and a clock
 - **Games:** Bagh-Chal as goats or tigers, Callbreak with three players from Badda, and Tin Guti, each at three levels
 - **Photo:** size limit, exact pixels, JPG, PNG and WebP

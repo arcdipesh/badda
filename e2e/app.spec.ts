@@ -83,6 +83,7 @@ test('the whole app switches to Nepali and remembers it', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'सेटिङ' })).toBeVisible();
   await page.reload();
   await page.getByRole('link', { name: 'होम' }).click();
+  await page.getByText('सबै साधन').click();
   await expect(page.getByRole('link', { name: 'जग्गा' })).toBeVisible();
   await expect(page.locator('html')).toHaveAttribute('lang', 'ne');
 });

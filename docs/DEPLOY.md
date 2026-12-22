@@ -18,7 +18,7 @@ After that, every push to `main` updates the site.
 
 On the free plan each stops at its limit and Badda says it is busy; nothing is charged. On a paid plan Cloudflare charges for more AI, so set a spending limit there.
 
-The switch "Ask an AI" stays hidden until `build:live` in `package.json` also sets `BADDA_AI=1`. Try it first: GitHub, Actions, "Live site", with the box for the AI ticked.
+The switch "Ask an AI" is in Settings and off for everyone until they turn it on. After changing the model in `worker/cloudflare.ts`, try it: GitHub, Actions, "Live site", with the box for the AI ticked.
 
 ## Checking the live site
 

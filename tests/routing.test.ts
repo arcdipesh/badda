@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { EngineHost, ToolRegistry, createCleaner, createRouter, joinNumbers, numbersFromWords, type EngineConfig } from '@badda/core';
+import { EngineHost, ToolRegistry, WITH_FILE, aboutFile, createCleaner, createRouter, joinNumbers, numbersFromWords, type EngineConfig, type FileKind } from '@badda/core';
 import { adapters, engineConfig } from '@badda/engines';
 import lexicon from '../data/lexicon.json';
 import heldOut from '../data/routing-tests.json';
@@ -30,6 +30,15 @@ for (const engine of adapters.filter((a) => a.slot === 'intent')) {
     it.each(heldOut.spoken)('spoken: $say', async ({ say, tool }) => {
       const result = await route(say);
       expect(result.kind === 'open' && result.tool.id).toBe(tool);
+    });
+    // With a file in the box, "this" is that file, and the tools that open it are asked first.
+    const withFile = async (say: string, kind: FileKind) => {
+      const fit = tools.filter((t) => t.opens?.includes(kind)), first = await createRouter(new EngineHost(adapters, config, phone), clean, fit, WITH_FILE)(aboutFile(say, kind));
+      return first.kind === 'open' ? first : route(say);
+    };
+    it.each([...heldOut.withFile, ...heldOut.notAboutFile])('with a $file: $say', async ({ say, file, tool }) => {
+      const result = await withFile(say, file as FileKind);
+      expect(result.kind === 'open' ? result.tool.id : result.kind).toBe(tool);
     });
     // When several tools fit equally well, all of them are offered.
     it.each(heldOut.offers)('offers: $say', async ({ say, tools: wanted }) => {

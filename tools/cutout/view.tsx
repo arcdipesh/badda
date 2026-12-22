@@ -39,7 +39,7 @@ async function open(file: Blob, engines: EngineRunner): Promise<ImageData> {
   return paper.getImageData(0, 0, canvas.width, canvas.height);
 }
 
-export function View({ slots, opened, ctx, lang, say }: ToolViewProps) {
+export function View({ slots, opened, made, ctx, lang, say }: ToolViewProps) {
   const choice = useSignal<Choice>((slots.background as Choice | undefined) ?? 'clear');
   const own = useSignal('#8fb8ff');
   const cut = useSignal<{ name: string; photo: ImageData; solid: Uint8ClampedArray } | null>(null);
@@ -70,6 +70,7 @@ export function View({ slots, opened, ctx, lang, say }: ToolViewProps) {
       clear();
       const file = new File([value], `${name}-cutout.${colour ? 'jpg' : 'png'}`, { type: format });
       result.value = { file, url: URL.createObjectURL(file) };
+      made?.([file]);
     }).catch((error) => {
       if (paint.signal.aborted) return;
       console.error(error);
@@ -113,6 +114,8 @@ export function View({ slots, opened, ctx, lang, say }: ToolViewProps) {
   const shown = result.value;
   return (
     <>
+      {busy.value && <progress />}
+      {shown && <figure class="photo clear"><img src={shown.url} alt={TEXT.alt[lang]} /></figure>}
       <div class="fields">
         <label class="field">
           <span>{TEXT.background[lang]}</span>
@@ -128,8 +131,6 @@ export function View({ slots, opened, ctx, lang, say }: ToolViewProps) {
         )}
       </div>
       {!used.value && <p class="note">{TEXT.tip[lang]}</p>}
-      {busy.value && <progress />}
-      {shown && <figure class="photo clear"><img src={shown.url} alt={TEXT.alt[lang]} /></figure>}
       <div class="actions">
         {shown && <button class="main" onClick={() => ctx.platform.files.save(shown.file)}><DownloadIcon />{TEXT.save[lang]}</button>}
         {shown && ctx.platform.share && <button onClick={() => ctx.platform.share!([shown.file])}><ShareIcon />{TEXT.share[lang]}</button>}

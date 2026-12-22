@@ -11,6 +11,9 @@ export const manifest: ToolManifest = {
   order: 29,
   summary: { en: 'Turns old Preeti text into Unicode, and back', ne: 'पुरानो प्रीति अक्षरलाई युनिकोड बनाउँछ, उल्टो पनि' },
   opens: ['text'],
+  quick: [
+    { label: { en: 'Preeti to Unicode', ne: 'प्रीतिबाट युनिकोड' }, say: 'preeti lai unicode banau' },
+  ],
   examples: ['preeti to unicode', 'preeti lai unicode ma badla', 'unicode to preeti', 'preeti font convert', 'preeti ko text khulena', 'प्रीति युनिकोड', 'प्रीतिलाई युनिकोडमा बदल'],
   engines: ['legacy-font'],
   // Before the typing tool, which also listens for "unicode".

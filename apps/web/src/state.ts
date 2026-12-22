@@ -1,7 +1,7 @@
 import { computed, effect, signal } from '@preact/signals';
 import {
-  EngineHost, ToolRegistry, createCleaner, createRouter, reply,
-  type EngineSlot, type Lang, type Mood, type Register, type ReplyBank, type Slots, type ToolManifest,
+  EngineHost, ToolRegistry, WITH_FILE, aboutFile, createCleaner, createRouter, fileKind, reply,
+  type EngineSlot, type QuickAction, type Lang, type Mood, type Register, type ReplyBank, type Slots, type ToolManifest,
 } from '@badda/core';
 import { adapters, engineConfig } from '@badda/engines';
 import { createWebPlatform } from '@badda/platform';
@@ -17,7 +17,8 @@ export const registry = new ToolRegistry(
   Object.fromEntries(Object.entries(found).map(([path, module]) => [path.split('/').at(-2)!, module.manifest])),
 );
 export const tools = registry.available(platform.capabilities());
-const ask = createRouter(engines, createCleaner(lexicon), tools);
+const clean = createCleaner(lexicon);
+const ask = createRouter(engines, clean, tools);
 
 /* ---- the one state store ---- */
 
@@ -37,12 +38,37 @@ export const choices = signal<ToolManifest[] | null>(null);
 export const slots = signal<Slots>({});
 /** Changes with every request, so asking again reopens the tool with new values. */
 export const request = signal(0);
-/** Files from another app, waiting for the person to say what to do with them. */
-export const waiting = signal<File[]>([]);
+/** The files that the next request is about: attached, dropped, pasted, from another app, or just made by a tool. */
+export const desk = signal<File[]>([]);
+const MOST = 20;
+/** Tools that can open all of these together. */
+export function able(files: File[]): ToolManifest[] {
+  const kinds = files.map(fileKind);
+  return tools.filter((tool) => kinds.length && (kinds.length === 1 || tool.opensMany) && kinds.every((kind) => kind && tool.opens?.includes(kind)));
+}
+export interface Quick { tool: ToolManifest; action: QuickAction }
+/** What can be done with these files, one press each. */
+export function quicks(files: File[]): Quick[] {
+  const kinds = files.map(fileKind);
+  return able(files).flatMap((tool) => (tool.quick ?? [])
+    .filter((q) => kinds.every((k) => !q.kinds || q.kinds.includes(k!)) && (q.many === undefined || q.many === files.length > 1))
+    .map((action) => ({ tool, action })));
+}
+/** Puts files in the box. On a tool that can open them they start right away. */
+export function attach(files: File[]) {
+  const known = files.filter(fileKind).slice(0, MOST);
+  if (!known.length) return files.length ? say('files-unknown') : undefined;
+  const here = toolOf(path.value);
+  // More of the same kind joins what is there: three photos, dropped one by one, become one PDF.
+  desk.value = path.value.startsWith('/t/') ? known : [...desk.value, ...known].slice(-MOST);
+  if (here && able(known).includes(here)) return openTool(here, slots.value, known);
+  say('files-opened');
+}
+const toolOf = (at: string) => (at.startsWith('/t/') ? registry.get(at.slice(3).split('/')[0]!) : undefined);
 /** The files the tool on show was opened with. */
 export const opened = signal<File[] | undefined>(undefined);
 platform.onOpened((files) => {
-  waiting.value = files;
+  desk.value = files;
   go('#/open');
   path.value = '/open';
   say('files-opened');
@@ -77,7 +103,10 @@ addEventListener('hashchange', () => {
   // Compare addresses, not event order: two quick changes can arrive as events late, both showing the last page.
   if (location.hash === requested) return;
   requested = null;
-  opened.value = undefined;
+  // A tool opened by its button gets the files in the box. Going home puts them away.
+  const tool = toolOf(path.value);
+  if (path.value === '/') desk.value = [];
+  opened.value = tool && able(desk.value).includes(tool) ? desk.value : undefined;
   slots.value = {};
   choices.value = null;
   asked.value = null;
@@ -94,7 +123,6 @@ export function say(key: string, values?: Record<string, string>) {
 
 export function openTool(tool: ToolManifest, withSlots: Slots = {}, files?: File[]) {
   opened.value = files;
-  waiting.value = [];
   slots.value = withSlots;
   choices.value = null;
   request.value++;
@@ -130,12 +158,17 @@ async function secondLook(raw: string): Promise<ToolManifest | null> {
 let turn = 0;
 export async function submit(raw: string) {
   if (!raw.trim()) return;
-  const mine = ++turn, route = await ask(raw);
+  const mine = ++turn, files = desk.value, fit = able(files);
+  // With files in the box, the tools that can open them get the first chance.
+  // "Make this smaller" says nothing about what "this" is. The file in the box does.
+  const first = fit.length ? await createRouter(engines, clean, fit, WITH_FILE)(aboutFile(raw, fileKind(files[0]!)!)) : null;
+  const route = first?.kind === 'open' ? first : await ask(raw);
+  if (mine !== turn) return;
   register.value = route.query.register;
   asked.value = raw.trim();
   if (route.kind === 'open') {
     remember(raw.trim());
-    return openTool(route.tool, route.tool.readSlots?.(route.query));
+    return openTool(route.tool, route.tool.readSlots?.(route.query), fit.includes(route.tool) ? files : undefined);
   }
   if (helperOn.value) {
     say('helper-asking');
@@ -144,13 +177,13 @@ export async function submit(raw: string) {
     if (mine !== turn) return;
     if (tool) {
       remember(raw.trim());
-      openTool(tool, tool.readSlots?.(route.query));
+      openTool(tool, tool.readSlots?.(route.query), fit.includes(tool) ? files : undefined);
       return say('helper-picked');
     }
   }
-  choices.value = route.kind === 'choose' ? route.tools : tools;
+  choices.value = fit.length ? fit : route.kind === 'choose' ? route.tools : tools;
   slots.value = {};
-  say(route.kind);
+  say(fit.length ? 'choose' : route.kind);
   go('#/which');
   pending = route.query;
 }
@@ -166,8 +199,21 @@ let pending: Parameters<NonNullable<ToolManifest['readSlots']>>[0] | null = null
 
 /** The person picked one of the buttons Badda offered. */
 export function pickChoice(tool: ToolManifest) {
-  openTool(tool, pending ? tool.readSlots?.(pending) : {});
+  openTool(tool, pending ? tool.readSlots?.(pending) : {}, able(desk.value).includes(tool) ? desk.value : undefined);
   pending = null;
+}
+/** A ready-made request: straight to its tool, with the files in the box. */
+export function runQuick({ tool, action }: Quick) {
+  const query = clean(action.say);
+  turn++;
+  register.value = 'friendly';
+  asked.value = action.label[lang.value];
+  openTool(tool, tool.readSlots?.(query), desk.value.length ? desk.value : undefined);
+}
+/** A tool made something. The next request is about that, unless other files are put in the box. */
+export const results = signal<File[]>([]);
+export function made(files: File[]) {
+  desk.value = results.value = files.filter(fileKind);
 }
 
 export async function setEngine(slot: EngineSlot, id: string) {

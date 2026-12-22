@@ -34,9 +34,12 @@ const read = (text: string, min: number, max: number) => {
   return n >= min && n <= max ? Math.round(n) : NaN;
 };
 
-export function View({ slots, opened, ctx, lang, say }: ToolViewProps) {
+/** 200 KB is what most forms ask for. "Make this smaller" about a photo that is already under it means a step further down. */
+const smaller = (file?: File) => [200, 100, 50, 20, 10].find((kb) => !file || file.size > kb * 1024 * 1.2) ?? 5;
+
+export function View({ slots, opened, made, ctx, lang, say }: ToolViewProps) {
   const only = slots.width || slots.format;
-  const limit = useSignal(String(slots.kb ?? (only ? '' : 200)));
+  const limit = useSignal(String(slots.kb ?? (only ? '' : smaller(opened?.[0]))));
   const width = useSignal(String(slots.width ?? ''));
   const height = useSignal(String(slots.height ?? ''));
   const format = useSignal((slots.format ?? 'image/jpeg') as ImageFormat);
@@ -76,6 +79,7 @@ export function View({ slots, opened, ctx, lang, say }: ToolViewProps) {
       const name = `${file.name.replace(/\.[^.]+$/, '')}-badda.${FORMATS[options.format][1]}`;
       const result = new File([info.value], name, { type: options.format });
       done.value = { file: result, url: URL.createObjectURL(result), info };
+      made?.([result]);
       say('photo-done', { from: show(file.size), to: show(result.size) });
     } catch (error) {
       if (mine.signal.aborted) return;
@@ -107,6 +111,22 @@ export function View({ slots, opened, ctx, lang, say }: ToolViewProps) {
   const result = done.value;
   return (
     <>
+      {/* What was asked for comes first. The settings are there to change it. */}
+      {result && (
+        <figure class="photo">
+          <img src={result.url} alt={TEXT.alt[lang]} />
+          <dl class="facts">
+            <div><dt>{TEXT.size[lang]}</dt><dd>{result.info.width} × {result.info.height}</dd></div>
+            <div><dt>{TEXT.made[lang]}</dt><dd>{result.info.engine.name}</dd></div>
+          </dl>
+        </figure>
+      )}
+      {result && (
+        <div class="actions">
+        <button class="main" onClick={() => ctx.platform.files.save(result.file)}><DownloadIcon />{TEXT.save[lang]}</button>
+        {ctx.platform.share && <button onClick={() => ctx.platform.share!([result.file])}><ShareIcon />{TEXT.share[lang]}</button>}
+        </div>
+      )}
       <div class="fields">
         {number(TEXT.limit, limit, kb)}
         <label class="field">
@@ -120,18 +140,7 @@ export function View({ slots, opened, ctx, lang, say }: ToolViewProps) {
       </div>
       <p class="note">{TEXT.blank[lang]}</p>
       {!ok && <p class="problem" role="alert">{TEXT.bad[lang]}</p>}
-      {result && (
-        <figure class="photo">
-          <img src={result.url} alt={TEXT.alt[lang]} />
-          <dl class="facts">
-            <div><dt>{TEXT.size[lang]}</dt><dd>{result.info.width} × {result.info.height}</dd></div>
-            <div><dt>{TEXT.made[lang]}</dt><dd>{result.info.engine.name}</dd></div>
-          </dl>
-        </figure>
-      )}
       <div class="actions">
-        {result && <button class="main" onClick={() => ctx.platform.files.save(result.file)}><DownloadIcon />{TEXT.save[lang]}</button>}
-        {result && ctx.platform.share && <button onClick={() => ctx.platform.share!([result.file])}><ShareIcon />{TEXT.share[lang]}</button>}
         {photo.value && <button disabled={busy.value || !ok} onClick={() => work(photo.value!)}><SyncIcon />{TEXT.again[lang]}</button>}
         <button class={result ? '' : 'main'} disabled={busy.value || !ok} onClick={choose}><PhotoIcon />{(photo.value ? TEXT.another : TEXT.choose)[lang]}</button>
       </div>

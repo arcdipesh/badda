@@ -12,4 +12,4 @@ Badda works without a language model, and that stays so. This adds one narrow us
 
 It runs on Cloudflare Workers AI, so there is no key to keep. The model is one line in `worker/cloudflare.ts`: `@cf/google/gemma-4-26b-a4b-it`, chosen from the list on 22 December 2026 for its price and its languages. By that list, a request of about 900 words in and one word out costs roughly 10 of the 10,000 free neurons a day, so around 1,000 requests. On the free Workers plan it then stops; on the paid plan it would be charged.
 
-**Not known yet:** how well the model reads romanized Nepali. It has not been tried, because that needs the live site. Ask it the phrases in `data/routing-tests.json` before switching it on for everyone.
+**How well it reads romanized Nepali:** on the live site on 22 December 2026 it named the right tool for 52 of 54 phrases from `data/routing-tests.json`, among them the ones that should get no tool. The two misses were "sqrt 144" (algebra, where we wanted the calculator) and "photo of my jagga" (land, where we wanted nothing). `node scripts/try-ai.mjs <address>` repeats the trial.

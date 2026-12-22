@@ -13,6 +13,13 @@ export const manifest: ToolManifest = {
   summary: { en: 'Photos to PDF, join, pick pages, make smaller, pages to photos', ne: 'फोटोबाट PDF, जोड्ने, पेज छान्ने, सानो बनाउने, पेजको फोटो' },
   opens: ['photo', 'pdf'],
   opensMany: true,
+  quick: [
+    { label: { en: 'Make a PDF', ne: 'PDF बनाऊ' }, say: 'photo lai pdf banau', kinds: ['photo'], home: true },
+    { label: { en: 'Join them', ne: 'जोड' }, say: 'pdf merge gara', kinds: ['pdf'], many: true },
+    { label: { en: 'Make it smaller', ne: 'सानो बनाऊ' }, say: 'pdf compress garde', kinds: ['pdf'], many: false },
+    { label: { en: 'Pick pages', ne: 'पेज छान' }, say: 'pdf ko page split', kinds: ['pdf'], many: false },
+    { label: { en: 'Pages to photos', ne: 'पेजलाई फोटो बनाऊ' }, say: 'pdf lai jpg', kinds: ['pdf'], many: false },
+  ],
   examples: ['photo lai pdf banau', 'pdf merge gara', 'duita pdf jod', 'pdf compress garde', 'pdf ko page split', 'pdf lai jpg', 'पिडिएफ जोड्ने'],
   engines: ['pdf-edit', 'pdf-render', 'image-codec', 'heic'],
   readSlots: readPdf,

@@ -31,7 +31,7 @@ const TEXT = {
 
 interface Edit { file: File; url: string; width: number; height: number; /** The page being changed, or null for a new one. */ page: Page | null }
 
-export function View({ slots, opened, ctx, lang, say }: ToolViewProps) {
+export function View({ slots, opened, made, ctx, lang, say }: ToolViewProps) {
   const look = useSignal<Look>(slots.look === 'print' ? 'print' : 'clean');
   const pages = useSignal<Page[]>([]);
   const edit = useSignal<Edit | null>(null);
@@ -53,7 +53,7 @@ export function View({ slots, opened, ctx, lang, say }: ToolViewProps) {
     pdf.value = null;
     if (!pages.value.length) return;
     const mine = new AbortController();
-    makePdf(pages.value, ctx, mine.signal).then((file) => mine.signal.aborted || (pdf.value = file), (error) => mine.signal.aborted || broken(error));
+    makePdf(pages.value, ctx, mine.signal).then((file) => { if (!mine.signal.aborted) { pdf.value = file; made?.([file]); } }, (error) => mine.signal.aborted || broken(error));
     return () => mine.abort();
   }, [pages.value]);
 
@@ -120,10 +120,10 @@ export function View({ slots, opened, ctx, lang, say }: ToolViewProps) {
   async function use() {
     const worked = await during(async (signal) => {
       const { file, page } = edit.value!;
-      const made = await makePage({ id: page?.id ?? ++id.current, file, corners: corners.value, turns: page?.turns ?? 0 }, look.value, ctx, signal);
+      const page_ = await makePage({ id: page?.id ?? ++id.current, file, corners: corners.value, turns: page?.turns ?? 0 }, look.value, ctx, signal);
       if (signal.aborted) return;
       if (page) URL.revokeObjectURL(page.url);
-      pages.value = page ? pages.value.map((p) => (p.id === page.id ? made : p)) : [...pages.value, made];
+      pages.value = page ? pages.value.map((p) => (p.id === page.id ? page_ : p)) : [...pages.value, page_];
       say('scan-added');
     });
     if (worked) close();

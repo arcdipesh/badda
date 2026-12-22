@@ -35,6 +35,10 @@ Notes delete themselves after 180 days.
 
 The files are locked, so nobody can look inside without the link. To take one down, delete the key `share/<id>`, where `<id>` is the part of the link between `share/` and the dot.
 
+## The Android app
+
+See [PLAY.md](PLAY.md).
+
 ## Checking it on your computer
 
 `BADDA_API=1 pnpm build && BADDA_API=1 pnpm preview` runs the site with the same server code, in memory. For Cloudflare's own runtime:

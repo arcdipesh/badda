@@ -69,7 +69,8 @@ export const HOLIDAYS: Record<number, Holiday[]> = {
 export function askedHoliday(raw: string, today: string): { year: number; month: number; day: number } | null {
   const text = raw.normalize('NFC').toLowerCase();
   if (!/kahile|kaile|kun (din|gate|bar)|when|date|kati gate|कहिले|कुन (दिन|गते)|कति गते/.test(text)) return null;
-  const all = Object.entries(HOLIDAYS).flatMap(([year, list]) => list.filter((h) => h.ask?.test(text)).map((h) => ({ year: Number(year), month: h.bs[0], day: h.bs[1], ad: h.ad })));
-  const found = all.find((h) => h.ad >= today) ?? all.at(-1);
+  const all = Object.entries(HOLIDAYS).flatMap(([year, list]) => list.filter((h) => h.ask?.test(text)).map((h) => ({ year: Number(year), month: h.bs[0], day: h.bs[1], ad: h.ad, name: h.name.en })));
+  // When it is over for this year, show the day it began, not its last day.
+  const found = all.find((h) => h.ad >= today) ?? all.find((h) => h.name === all.at(-1)!.name);
   return found ? { year: found.year, month: found.month, day: found.day } : null;
 }

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Badda</string>
+    <!-- The same colours as apps/web/src/style.css. -->
+    <color name="sky">#dfe8f6</color>
+    <color name="sky_dark">#2c3a54</color>
+    <color name="card">#ffffff</color>
+    <color name="card_dark">#282c34</color>
+    <color name="icon">#ffffff</color>
+    <style name="Theme.Badda" parent="@android:style/Theme.Translucent.NoTitleBar" />
+</resources>

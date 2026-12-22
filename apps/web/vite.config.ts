@@ -30,6 +30,20 @@ const NAMED: Record<string, URL> = {
   'ocr/eng.traineddata.gz': from('@tesseract.js-data/eng/4.0.0_best_int/eng.traineddata.gz'),
   'ocr/nep.traineddata.gz': from('@tesseract.js-data/nep/4.0.0_best_int/nep.traineddata.gz'),
 };
+/** Tells Android that the app and the site belong together. Written once the signing keys are known. */
+const fingerprints = JSON.parse(readFileSync(new URL('../android/fingerprints.json', import.meta.url), 'utf8')) as string[];
+const androidLink: Plugin = {
+  name: 'android-link',
+  generateBundle() {
+    if (!fingerprints.length) return;
+    for (const print of fingerprints) if (!/^([0-9A-F]{2}:){31}[0-9A-F]{2}$/.test(print)) this.error(`apps/android/fingerprints.json: "${print}" is not a SHA-256 fingerprint`);
+    this.emitFile({
+      type: 'asset', fileName: '.well-known/assetlinks.json',
+      source: JSON.stringify([{ relation: ['delegate_permission/common.handle_all_urls'], target: { namespace: 'android_app', package_name: 'org.badda.app', sha256_cert_fingerprints: fingerprints } }]),
+    });
+  },
+};
+
 const namedFiles: Plugin = {
   name: 'named-files',
   configureServer(server) {
@@ -68,6 +82,7 @@ export default defineConfig({
   plugins: [
     preact(),
     namedFiles,
+    androidLink,
     api,
     VitePWA({
       registerType: 'prompt',

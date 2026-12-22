@@ -42,7 +42,7 @@ describe('holidays', () => {
     }
   });
   it.each([
-    ['dashain kahile ho', '2026-06-01', [2083, 6, 31]], ['दशैं कहिले हो', '2026-10-20', [2083, 7, 3]], ['tihar kun din ho', '2027-02-01', [2083, 7, 26]],
+    ['dashain kahile ho', '2026-06-01', [2083, 6, 31]], ['दशैं कहिले हो', '2026-10-20', [2083, 7, 3]], ['tihar kun din ho', '2027-02-01', [2083, 7, 22]],
     ['when is holi', '2026-12-22', [2083, 12, 7]], ['lhosar kahile', '2026-12-22', [2083, 9, 15]], ['lhosar kahile', '2027-01-20', [2083, 10, 24]],
     ['dashain ko photo', '2026-06-01', null], ['kahile hola', '2026-06-01', null],
   ] as const)('%s on %s', (raw, today, date) => expect(askedHoliday(raw, today)).toEqual(date && { year: date[0], month: date[1], day: date[2] }));

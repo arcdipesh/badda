@@ -14,6 +14,7 @@ Third-party parts that ship inside the app.
 | [U²-Netp](https://github.com/xuebinqin/U-2-Net) | Removing backgrounds | Apache-2.0 |
 | [ONNX Runtime Web](https://github.com/microsoft/onnxruntime) | Running the model | MIT |
 | [NepType](https://github.com/anuphunt/nep-type) by Anup Dhakal and contributors | Reading costs and everyday spellings for Nepali typing | MIT |
+| [Android Browser Helper](https://github.com/GoogleChrome/android-browser-helper) | The Android app | Apache-2.0 |
 | [Lucide](https://lucide.dev) | Icons | ISC |
 | [Workbox](https://developer.chrome.com/docs/workbox) | Offline use | MIT |
 | [Baloo 2](https://github.com/EkType/Baloo2) by Ek Type | Headings | OFL-1.1 |

@@ -1,6 +1,6 @@
 # Status
 
-Last updated 22 Dec 2026, version 2026.12.12. Current step: Phase 1 tools are built except feedback, which needs the live site, so Phase 2 has started.
+Last updated 22 Dec 2026, version 2026.12.13. Current step: Phase 1 tools are built except feedback, which needs the live site, so Phase 2 has started.
 
 | Plan | State | Left to do |
 | --- | --- | --- |

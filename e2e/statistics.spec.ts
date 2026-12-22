@@ -7,6 +7,8 @@ async function ask(page: Page, text: string) {
 }
 const task = (page: Page) => page.getByLabel('What to find out');
 const fact = (page: Page, name: string) => page.locator('.facts div', { has: page.getByText(name, { exact: true }) }).locator('dd');
+/** A box by the exact words above it. */
+const box = (page: Page, name: string) => page.locator('.field', { has: page.locator(`span:text-is("${name}")`) }).locator('select, input');
 const problems: string[] = [];
 test.beforeEach(async ({ page }) => {
   problems.length = 0;
@@ -62,11 +64,13 @@ test('a CSV file opens, and an Excel file is explained', async ({ page }) => {
 test('probability and sample size need no data, and charts answer to the keyboard', async ({ page }) => {
   await ask(page, 'normal distribution probability');
   await expect(page.locator('.answer')).toHaveText('0.975002');
-  await page.getByLabel('Find', { exact: true }).selectOption('inverse');
+  // Quick changes must never pair a new question with an old answer.
+  for (const find of ['between', 'above', 'inverse', 'below', 'inverse', 'between']) await box(page, 'Find').selectOption(find);
+  await box(page, 'Find').selectOption('inverse');
   await expect(page.locator('.answer')).toHaveText('1.645');
-  await page.getByLabel('Shape').selectOption('binomial');
-  await page.getByLabel('Find', { exact: true }).selectOption('above');
-  await page.getByLabel('Value', { exact: true }).fill('8');
+  await box(page, 'Shape').selectOption('binomial');
+  await box(page, 'Find').selectOption('above');
+  await box(page, 'Value').fill('8');
   await expect(page.locator('.answer')).toHaveText('0.054688');
   await page.locator('.chart svg').focus();
   await page.keyboard.press('ArrowRight');

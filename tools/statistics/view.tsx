@@ -10,14 +10,18 @@ import { inOrder, only, readTable, toNumber, together, type Column } from './tab
 import { ALPHA, CHECKS, DISTS, FINDINGS, HEADS, LABELS, PROBLEMS, TASKS, TEXT, WAY, say } from './words';
 
 type Good = Extract<StatsAnswer, { ok: true }>;
+interface Find { dist: Distribution; find: string; at: string; to: string }
 /** The question that was asked, kept with its answer so that the two never drift apart. */
-interface Asked { task: Task; title?: string; run: StatsTask[]; names: string[]; lists: number[][]; table?: { rows: string[]; columns: string[]; counts: number[][] } }
+interface Asked { task: Task; title?: string; find?: Find; run: StatsTask[]; names: string[]; lists: number[][]; table?: { rows: string[]; columns: string[]; counts: number[][] } }
 
 const minus = (text: string) => text.replace('-', '−');
+/** 0.054687499999999 is 0.0546875 with dust on it. Off it comes, so that halves round up. */
+const exact = (v: number) => Number(v.toPrecision(13));
 /** Enough digits to use, not so many that they hide the point. */
-export function num(v: number | undefined): string {
-  if (v === undefined || Number.isNaN(v)) return '–';
-  if (!Number.isFinite(v)) return v > 0 ? '∞' : '−∞';
+export function num(raw: number | undefined): string {
+  if (raw === undefined || Number.isNaN(raw)) return '–';
+  if (!Number.isFinite(raw)) return raw > 0 ? '∞' : '−∞';
+  const v = exact(raw);
   const size = Math.abs(v);
   if (Number.isInteger(v) && size < 1e15) return minus(v.toLocaleString('en-IN'));
   if (size >= 1e15 || size < 1e-4) return minus(v.toExponential(2));
@@ -65,7 +69,7 @@ export function View({ slots, ctx, lang }: ToolViewProps) {
     if (task.value === 'chance') {
       const { dist, find, params, at: a, to, p } = chance.value, set = DISTS[dist].params.map((_, i) => toNumber(params[i] ?? '') ?? NaN);
       const below = (v: string): StatsTask => ({ op: 'below', dist, params: set, at: toNumber(v) ?? NaN });
-      return { task: 'chance', names: [], lists: [set], run: find === 'inverse' ? [{ op: 'value', dist, params: set, p: toNumber(p) ?? NaN }] : find === 'between' ? [below(a), below(to)] : [below(a)] };
+      return { task: 'chance', find: chance.value, names: [], lists: [set], run: find === 'inverse' ? [{ op: 'value', dist, params: set, p: toNumber(p) ?? NaN }] : find === 'between' ? [below(a), below(to)] : [below(a)] };
     }
     if (task.value === 'sample') {
       const many = toNumber(plan.value.population);
@@ -105,7 +109,7 @@ export function View({ slots, ctx, lang }: ToolViewProps) {
       }
     }
   })();
-  const ready = asked && 'run' in asked ? asked : null, key = ready && JSON.stringify([ready.run, ready.names, level.value]);
+  const ready = asked && 'run' in asked ? asked : null, key = ready && JSON.stringify([ready.run, ready.names, ready.find, level.value]);
 
   useEffect(() => {
     copied.value = false;
@@ -189,7 +193,7 @@ export function View({ slots, ctx, lang }: ToolViewProps) {
       )}
       <div class="fields">
         {table && task.value === 'summary' && numeric.length > 1 && choose(TEXT.column[lang], 'value', numeric, value)}
-        {table && task.value === 'compare' && numeric.length > 0 && (
+        {table && task.value === 'compare' && ready && (
           <>
             {groupBy && choose(TEXT.value[lang], 'value', numeric, value)}
             {choose(TEXT.groups[lang], 'groups', [...words, ...grouping.filter((k) => k.numeric && k !== value)], groupBy, numeric.length > 1 ? TEXT.each[lang] : undefined)}
@@ -213,7 +217,7 @@ export function View({ slots, ctx, lang }: ToolViewProps) {
         {ready && !['chance', 'counts', 'survey'].includes(task.value) && list(TEXT.level[lang], String(level.value), LEVELS.map((l) => [String(l), `${Math.round(l * 100)}%`]), (v) => (level.value = Number(v)))}
       </div>
       {asked && 'need' in asked && <p class="note" role="status">{asked.need}</p>}
-      {shown.value && <Outcome {...shown.value} find={c} lang={lang} copied={copied.value} copy={async (s) => { await ctx.platform.copy(s); copied.value = true; }} />}
+      {shown.value && <Outcome {...shown.value} lang={lang} copied={copied.value} copy={async (s) => { await ctx.platform.copy(s); copied.value = true; }} />}
     </>
   );
 }
@@ -228,7 +232,7 @@ const Grid = ({ head, rows }: { head: string[]; rows: ComponentChildren[][] }) =
   </div>
 );
 
-function Outcome({ asked, answers, engine, level, find, lang, copied, copy }: { asked: Asked; answers: StatsAnswer[]; engine: string; level: number; find: { dist: Distribution; find: string; at: string; to: string }; lang: 'en' | 'ne'; copied: boolean; copy: (text: string) => void }) {
+function Outcome({ asked, answers, engine, level, lang, copied, copy }: { asked: Asked; answers: StatsAnswer[]; engine: string; level: number; lang: 'en' | 'ne'; copied: boolean; copy: (text: string) => void }) {
   const bad = answers.find((a) => !a.ok && !(asked.task === 'survey' && a !== answers[0]));
   if (bad && !bad.ok) return <p class="problem" role="status">{PROBLEMS[bad.reason][lang]}</p>;
   const [main, ...rest] = answers as Good[], v = main!.values, { names } = asked, percent = String(Math.round(level * 100));
@@ -303,9 +307,9 @@ function Outcome({ asked, answers, engine, level, find, lang, copied, copy }: { 
       break;
     }
     case 'chance': {
-      const { dist } = find, step = dist === 'binomial' || dist === 'poisson', [a, b] = [toNumber(find.at) ?? 0, toNumber(find.to) ?? 0], params = asked.lists[0]!;
+      const find = asked.find!, { dist } = find, step = dist === 'binomial' || dist === 'poisson', [a, b] = [toNumber(find.at) ?? 0, toNumber(find.to) ?? 0], params = asked.lists[0]!;
       const p = find.find === 'inverse' ? v.value! : find.find === 'above' ? v.atLeast ?? v.above! : find.find === 'between' ? Math.max(0, rest[0]!.values.below! - v.below! + (v.exactly ?? 0)) : v.below!;
-      finding = p < 1e-4 && p > 0 ? minus(p.toExponential(3)) : find.find === 'inverse' ? num(p) : String(Number(p.toFixed(6)));
+      finding = p < 1e-4 && p > 0 ? minus(p.toExponential(3)) : find.find === 'inverse' ? num(p) : String(Number((Math.round(exact(p) * 1e6) / 1e6).toFixed(6)));
       report = `${DISTS[dist].name.en} (${params.join(', ')}): ${find.find === 'inverse' ? 'value' : `P(${find.find === 'between' ? `${a} ≤ X ≤ ${b}` : `X ${find.find === 'above' ? '≥' : '≤'} ${a}`})`} = ${finding}`;
       if (step && find.find !== 'inverse' && find.find !== 'between') numbers = [[lang === 'ne' ? `ठ्याक्कै ${num(a)}` : `Exactly ${num(a)}`, num(v.exactly)]];
       picture = <Shape dist={dist} params={params} from={find.find === 'above' || find.find === 'between' ? a : -Infinity} to={find.find === 'inverse' ? v.value! : find.find === 'above' ? Infinity : find.find === 'between' ? b : a} title={DISTS[dist].name[lang]} />;

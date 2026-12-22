@@ -29,6 +29,7 @@ export default ts.config(
       { group: ['lucide-preact'], message: 'Import icons from @badda/ui.' },
       { group: ['@jsquash/*'], message: 'Libraries live behind an engine slot in packages/engines.' }),
   },
+  { files: ['packages/server/src/**'], rules: deny({ group: ['*'], message: 'The server imports nothing, so it runs anywhere.' }) },
   { files: ['packages/ui/src/**'], rules: deny({ group: ['@badda/*', '**/apps/**', '**/tools/**'], message: 'UI imports no other part of Badda.' }) },
   { files: ['apps/**'], rules: deny({ group: ['lucide-preact'], message: 'Import icons from @badda/ui.' }) },
   { files: ['packages/engines/src/heic/worker.js'], languageOptions: { globals: { importScripts: 'readonly', self: 'readonly' } } },

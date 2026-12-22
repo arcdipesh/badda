@@ -1,13 +1,49 @@
 # Deploy
 
-Badda is a folder of static files on Cloudflare Pages. No keys are stored in this repository.
+Badda is a folder of static files on Cloudflare Pages, with one small function for share links and feedback. No keys are stored in this repository.
 
 1. In the Cloudflare dashboard, create a Pages project and connect `arcdipesh/badda`.
-2. Set the build command to `pnpm build` and the output folder to `apps/web/dist`.
+2. Set the build command to `pnpm build` and the output folder to `apps/web/dist`. Leave the root folder empty, so that `functions/` is found.
 3. Add the environment variable `NODE_VERSION` with the value `22`.
 4. Under Custom domains, add `badda.org`.
 
 After that, every push to `main` updates the site and every pull request gets its own preview link.
+
+## 5. Switch on share links and feedback
+
+Both stay hidden (feedback goes to GitHub) until this is done.
+
+1. Under Storage & databases, open KV and create a namespace called `badda`.
+2. In the Pages project, under Settings, Bindings, add a KV namespace binding. The variable name must be `BADDA`.
+3. Add the environment variable `BADDA_API` with the value `1`.
+4. Deploy again. A Share button appears on the home screen.
+5. Under the domain's Security rules, add a rate limiting rule: path starts with `/api/`, 20 requests in 10 seconds from one address, then block. It keeps one person from using up the day's limit.
+
+The free plan stores 1 GB and takes 1,000 writes a day. At the limit Badda says it is busy; nothing is charged.
+
+## Reading the feedback
+
+In the dashboard, open the KV namespace and search for keys that start with `feedback/`. Or, for a list of everything with the words in it:
+
+```sh
+npx wrangler kv key list --namespace-id <id> --prefix feedback/ --remote
+```
+
+Notes delete themselves after 180 days.
+
+## If someone reports a share link
+
+The files are locked, so nobody can look inside without the link. To take one down, delete the key `share/<id>`, where `<id>` is the part of the link between `share/` and the dot.
+
+## Checking it on your computer
+
+`BADDA_API=1 pnpm build && BADDA_API=1 pnpm preview` runs the site with the same server code, in memory. For Cloudflare's own runtime:
+
+```sh
+BADDA_API=1 pnpm build
+npx wrangler pages dev apps/web/dist --kv BADDA --port 4173
+pnpm e2e e2e/server.spec.ts
+```
 
 `apps/web/public/_headers` holds the security policy and cache rules. The browser tests run with the same policy.
 

@@ -1,6 +1,6 @@
 # Status
 
-Last updated 22 Dec 2026, version 2026.12.17. Current step: Phase 1 tools are built except feedback, which needs the live site, so Phase 2 has started.
+Last updated 22 Dec 2026, version 2026.12.18. Current step: every Phase 1 and 2 tool is built. Share links and feedback switch on once the site has storage ([DEPLOY.md](DEPLOY.md), step 5).
 
 | Plan | State | Left to do |
 | --- | --- | --- |
@@ -10,10 +10,11 @@ Last updated 22 Dec 2026, version 2026.12.17. Current step: Phase 1 tools are bu
 | F4 Pilots | Built | Try on a 3 GB Android phone and an iPhone. **Gate 1** is not passed until then |
 | P1 Photo, history | Built, with iPhone HEIC photos | Try photos from a real iPhone |
 | P2 Read text, Scan | Built | Try real papers: creased, shiny, on a white table, in poor light |
-| P3 PDF, Share links | PDF tool built | Share links need the Cloudflare site and a storage bucket first; a 50-page PDF on a real phone |
+| P3 PDF, Share links | Built. Share links were tested on Cloudflare's own runtime, on a computer | Switch on share links on the live site; a 50-page PDF on a real phone |
 | P4 Background removal | Built | Time it on a real phone: the goal is under 5 s. On a 2-core test machine it takes about 3 s, plus 3 s to start the first time |
 | P5 Sums, units, dates | Built | Review by a second person |
 | P6 Bagh-Chal | Built, three levels | Players needed: is hard hard enough, and quick enough on a cheap phone? |
+| P7 Feedback | Built. Without storage it opens a public note on GitHub instead | Switch it on; read the notes every week |
 | R1 Algebra and calculus | Built | A maths teacher to read the Nepali step lines; try it on a phone |
 | R2 Statistics | Built | Someone who teaches statistics to read the wording, in Nepali above all; try real survey data |
 | R3 Research papers | Built | Try it on the live site; before launch, a free OpenAlex key behind a small Cloudflare function, or our own index (see [decision 0008](decisions/0008-papers.md)) |
@@ -27,6 +28,7 @@ Last updated 22 Dec 2026, version 2026.12.17. Current step: Phase 1 tools are bu
 - **Type Nepali:** romanized words to Nepali letters, offline, with other spellings one tap away
 - **Read text:** printed Nepali and English, and QR codes
 - **Remove a background:** clear, white, blue, red or any colour
+- **Share:** a locked link to a photo or document that runs out after 1, 3 or 7 days (once the site has storage)
 - **PDF:** photos to PDF, join, pick pages, make smaller, pages to photos
 - **Bagh-Chal:** as goats or tigers, with undo
 - **Photo:** size limit, exact pixels, JPG, PNG and WebP
@@ -47,6 +49,8 @@ Last updated 22 Dec 2026, version 2026.12.17. Current step: Phase 1 tools are bu
 - "Make smaller" turns PDF pages into pictures, so their text can no longer be selected.
 - Firefox opens a saved WebP photo in a new tab. Not yet checked by hand whether it also lands in Downloads.
 - Nepali typing is weaker on foreign names and rare words: on 4,092 mixed test words, about half come out right first time. Everyday sentences do much better (see [decision 0010](decisions/0010-nepali-typing.md)).
+- Share links hold one file of up to 10 MB. The free Cloudflare plan stores 1 GB in all and takes 1,000 new links and notes a day; after that Badda says it is busy, and nothing is charged.
+- A stopped link can still open for up to about a minute in places that opened it before.
 - PDFs with a password must be unlocked first.
 - Opening HEIC photos downloads about 0.6 MB the first time, on devices that cannot open them alone.
 - The page finder was measured on 60 made-up photos: all within 3% of the true corners, 58 within 1.5%. Real photos will be harder.

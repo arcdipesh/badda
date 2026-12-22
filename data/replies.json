@@ -268,5 +268,95 @@
     "casual": { "en": "Copy bhayena. Aafai chhanera copy gara.", "ne": "कपी भएन। आफैं छानेर कपी गर।" },
     "friendly": { "en": "I couldn't copy it. Select the text and copy it yourself.", "ne": "कपी भएन। अक्षर छानेर आफैं कपी गर।" },
     "formal": { "en": "The text could not be copied. Please select it and copy it.", "ne": "कपी हुन सकेन। कृपया अक्षर छानेर कपी गर्नुहोस्।" }
+  },
+  "feedback-ask": {
+    "mood": "ready",
+    "casual": { "en": "Ke bigryo? Sikau na malai.", "ne": "के बिग्र्यो? सिकाऊ न मलाई।" },
+    "friendly": { "en": "What did I miss? Teach me.", "ne": "मैले के बुझिनँ? सिकाऊ।" },
+    "formal": { "en": "What did I miss? Please tell me.", "ne": "के बुझिएन? कृपया भन्नुहोस्।" }
+  },
+  "feedback-thanks": {
+    "mood": "done",
+    "casual": { "en": "La, thanks yaar! Sikchhu.", "ne": "ल, थ्याङ्क्स यार! सिक्छु।" },
+    "friendly": { "en": "Thank you! That helps me learn.", "ne": "धन्यवाद! यसले सिक्न सजिलो हुन्छ।" },
+    "formal": { "en": "Thank you. Your note has been received.", "ne": "धन्यवाद। हजुरको कुरा पाइयो।" }
+  },
+  "feedback-failed": {
+    "mood": "sorry",
+    "casual": { "en": "Gayena. Ek chin pachhi feri pathau.", "ne": "गएन। एक छिनपछि फेरि पठाऊ।" },
+    "friendly": { "en": "It didn't go through. Your words are still here, so try again later.", "ne": "पठाउन सकिएन। लेखेको कुरा यहीँ छ, पछि फेरि कोसिस गर।" },
+    "formal": { "en": "It could not be sent. Your words are still here; please try again later.", "ne": "पठाउन सकिएन। लेखेको कुरा यहीँ छ, कृपया पछि फेरि प्रयास गर्नुहोस्।" }
+  },
+  "share-working": {
+    "mood": "working",
+    "casual": { "en": "Lock gardai chhu, parkha.", "ne": "लक गर्दै छु, पर्ख।" },
+    "friendly": { "en": "Locking and storing your file...", "ne": "फाइल लक गरेर राख्दै छु..." },
+    "formal": { "en": "Your file is being locked and stored...", "ne": "हजुरको फाइल लक गरेर राखिँदै छ..." }
+  },
+  "share-done": {
+    "mood": "done",
+    "casual": { "en": "La, link tayar! Pathau.", "ne": "ल, लिङ्क तयार! पठाऊ।" },
+    "friendly": { "en": "Your link is ready.", "ne": "लिङ्क तयार भयो।" },
+    "formal": { "en": "Your link is ready.", "ne": "हजुरको लिङ्क तयार छ।" }
+  },
+  "share-stopped": {
+    "mood": "done",
+    "casual": { "en": "Banda bhayo.", "ne": "बन्द भयो।" },
+    "friendly": { "en": "Stopped. The link can take a minute to go dead everywhere.", "ne": "बन्द भयो। सबैतिर बन्द हुन एक मिनेटजति लाग्न सक्छ।" },
+    "formal": { "en": "Sharing has stopped. It can take a minute to take effect everywhere.", "ne": "सेयर बन्द भयो। सबैतिर लागू हुन एक मिनेटजति लाग्न सक्छ।" }
+  },
+  "share-opening": {
+    "mood": "working",
+    "casual": { "en": "Kholdai chhu...", "ne": "खोल्दै छु..." },
+    "friendly": { "en": "Opening the file...", "ne": "फाइल खोल्दै छु..." },
+    "formal": { "en": "Opening the file, one moment...", "ne": "फाइल खोलिँदै छ, एक छिन..." }
+  },
+  "share-received": {
+    "mood": "explaining",
+    "casual": { "en": "Timilai euta file aayo.", "ne": "तिमीलाई एउटा फाइल आयो।" },
+    "friendly": { "en": "Someone sent you a file.", "ne": "कसैले फाइल पठाएको छ।" },
+    "formal": { "en": "A file has been shared with you.", "ne": "हजुरलाई एउटा फाइल पठाइएको छ।" }
+  },
+  "share-gone": {
+    "mood": "sorry",
+    "casual": { "en": "Yo link sakiyo yaar.", "ne": "यो लिङ्क सकियो यार।" },
+    "friendly": { "en": "This link has run out or was stopped. Ask for a new one.", "ne": "यो लिङ्कको समय सकियो वा बन्द गरियो। नयाँ माग।" },
+    "formal": { "en": "This link has expired or was stopped. Please ask for a new one.", "ne": "यो लिङ्कको समय सकियो वा बन्द गरियो। कृपया नयाँ माग्नुहोस्।" }
+  },
+  "share-wrong": {
+    "mood": "sorry",
+    "casual": { "en": "Link pura chhaina ki. Feri copy garna bhana.", "ne": "लिङ्क पूरा छैन कि। फेरि कपी गर्न भन।" },
+    "friendly": { "en": "This file doesn't open. Part of the link may be missing.", "ne": "फाइल खुलेन। लिङ्कको केही भाग छुटेको हुन सक्छ।" },
+    "formal": { "en": "The file can't be opened. Part of the link may be missing.", "ne": "फाइल खुल्न सकेन। लिङ्कको केही भाग छुटेको हुन सक्छ।" }
+  },
+  "share-big": {
+    "mood": "sorry",
+    "casual": { "en": "Ali thulo bhayo. 10 MB samma matra.", "ne": "अलि ठूलो भयो। १० MB सम्म मात्र।" },
+    "friendly": { "en": "That's over 10 MB. Make it smaller first; I can help with photos and PDFs.", "ne": "यो १० MB भन्दा ठूलो छ। पहिले सानो बनाऊ, फोटो र PDF म गर्दिन्छु।" },
+    "formal": { "en": "The file is larger than 10 MB. Please make it smaller first.", "ne": "फाइल १० MB भन्दा ठूलो छ। कृपया पहिले सानो बनाउनुहोस्।" }
+  },
+  "share-kind": {
+    "mood": "sorry",
+    "casual": { "en": "Yo khalko file mildaina.", "ne": "यो खालको फाइल मिल्दैन।" },
+    "friendly": { "en": "I can't share that kind of file.", "ne": "यो खालको फाइल पठाउन मिल्दैन।" },
+    "formal": { "en": "This kind of file can't be shared.", "ne": "यो प्रकारको फाइल पठाउन मिल्दैन।" }
+  },
+  "share-busy": {
+    "mood": "sorry",
+    "casual": { "en": "Ahile bhayena. Ek chin pachhi hera.", "ne": "अहिले भएन। एक छिनपछि हेर।" },
+    "friendly": { "en": "Sharing isn't working right now. Try again later.", "ne": "सेयर अहिले चलेन। पछि फेरि कोसिस गर।" },
+    "formal": { "en": "Sharing is not available right now. Please try again later.", "ne": "सेयर अहिले उपलब्ध छैन। कृपया पछि फेरि प्रयास गर्नुहोस्।" }
+  },
+  "share-offline": {
+    "mood": "offline",
+    "casual": { "en": "Net chhaina yaar.", "ne": "नेट छैन यार।" },
+    "friendly": { "en": "Sharing needs internet.", "ne": "सेयर गर्न इन्टरनेट चाहिन्छ।" },
+    "formal": { "en": "Sharing needs an internet connection.", "ne": "सेयर गर्न इन्टरनेट चाहिन्छ।" }
+  },
+  "share-off": {
+    "mood": "sorry",
+    "casual": { "en": "Share garna yaha mildaina.", "ne": "सेयर गर्न यहाँ मिल्दैन।" },
+    "friendly": { "en": "Share links aren't switched on here yet.", "ne": "सेयर लिङ्क यहाँ अहिले चालु छैन।" },
+    "formal": { "en": "Share links are not available here yet.", "ne": "सेयर लिङ्क यहाँ अहिले उपलब्ध छैन।" }
   }
 }

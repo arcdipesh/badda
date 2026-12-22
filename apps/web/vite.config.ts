@@ -1,7 +1,9 @@
 import { readFileSync } from 'node:fs';
+import { Readable } from 'node:stream';
 import preact from '@preact/preset-vite';
-import { defineConfig, type Plugin } from 'vite';
+import { defineConfig, type Connect, type Plugin } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
+import { handle, memoryStore } from '../../packages/server/src/api';
 import root from '../../package.json' with { type: 'json' };
 
 // Preview with the live site's headers, so the browser tests catch anything they block.
@@ -42,12 +44,31 @@ const namedFiles: Plugin = {
   },
 };
 
+/** Badda's server, for `pnpm dev` and `pnpm preview`. It is the same code as on the live site, but forgets everything when it stops. */
+const SERVER = process.env.BADDA_API === '1';
+const api: Plugin = (() => {
+  const store = memoryStore();
+  const mount = ({ middlewares }: { middlewares: Connect.Server }) => {
+    if (!SERVER) return;
+    middlewares.use('/api', (incoming, outgoing) => {
+      const url = `http://${incoming.headers.host}${incoming.originalUrl}`;
+      const body = /^(GET|HEAD)$/.test(incoming.method!) ? undefined : Readable.toWeb(incoming) as ReadableStream;
+      void handle(new Request(url, { method: incoming.method, headers: incoming.headers as Record<string, string>, body, duplex: 'half' } as RequestInit), store).then(async (answer) => {
+        outgoing.writeHead(answer.status, Object.fromEntries(answer.headers));
+        outgoing.end(Buffer.from(await answer.arrayBuffer()));
+      });
+    });
+  };
+  return { name: 'badda-server', configureServer: mount, configurePreviewServer: mount };
+})();
+
 export default defineConfig({
   preview: { headers },
-  define: { __VERSION__: JSON.stringify(root.version) },
+  define: { __VERSION__: JSON.stringify(root.version), __SERVER__: JSON.stringify(SERVER) },
   plugins: [
     preact(),
     namedFiles,
+    api,
     VitePWA({
       registerType: 'prompt',
       manifest: {

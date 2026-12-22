@@ -23,7 +23,7 @@ function readDevice(): DeviceInfo {
 }
 
 /** Browser, installed web app and the Android launcher all use this one. */
-export function createWebPlatform(): Platform {
+export function createWebPlatform({ server = false }: { server?: boolean } = {}): Platform {
   const device = readDevice();
   const memory = new Map<string, string>();
   const listeners = new Set<() => void>();
@@ -41,6 +41,15 @@ export function createWebPlatform(): Platform {
   const probe = new File([''], 'a.jpg', { type: 'image/jpeg' });
   const canShare = typeof navigator.canShare === 'function' && navigator.canShare({ files: [probe] });
 
+  /** Closing the share sheet is not a failure. */
+  const sharing = async (what: ShareData) => {
+    try {
+      await navigator.share(what);
+    } catch (error) {
+      if ((error as Error).name !== 'AbortError') throw error;
+    }
+  };
+
   return {
     device,
     capabilities() {
@@ -48,6 +57,7 @@ export function createWebPlatform(): Platform {
       if (navigator.mediaDevices) set.add('camera');
       if (canShare) set.add('share');
       if (navigator.onLine) set.add('online');
+      if (server) set.add('server');
       return set;
     },
     files: {
@@ -71,17 +81,10 @@ export function createWebPlatform(): Platform {
         setTimeout(() => URL.revokeObjectURL(url), 60_000);
       },
     },
+    server: server ? { origin: location.origin, send: (path, init) => fetch(`/api${path}`, init) } : undefined,
     copy: (text) => navigator.clipboard.writeText(text),
-    share: canShare
-      ? async (files) => {
-          try {
-            await navigator.share({ files });
-          } catch (error) {
-            // Closing the share sheet is not a failure.
-            if ((error as Error).name !== 'AbortError') throw error;
-          }
-        }
-      : undefined,
+    share: canShare ? (files) => sharing({ files }) : undefined,
+    shareText: typeof navigator.share === 'function' ? (text) => sharing(/^https?:\S+$/.test(text) ? { url: text } : { text }) : undefined,
     listen: createListen(),
     settings: {
       get(key) {

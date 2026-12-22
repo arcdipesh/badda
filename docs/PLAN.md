@@ -50,3 +50,5 @@ Slots are added when their first tool is built. `intent`, `image-codec`, `arithm
 | papers | OpenAlex and Crossref (NepJOL) | Own index |
 
 Not planned: a DWG viewer.
+
+Badda's own server is one small file, `packages/server/src/api.ts`. It stores locked files and feedback, and nothing else.

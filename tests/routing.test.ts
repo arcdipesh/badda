@@ -6,7 +6,7 @@ import heldOut from '../data/routing-tests.json';
 import { loadManifests, phone } from './helpers';
 
 const manifests = await loadManifests();
-const tools = new ToolRegistry(manifests).available(new Set(['camera', 'share', 'online']));
+const tools = new ToolRegistry(manifests).available(new Set(['camera', 'share', 'online', 'server']));
 const clean = createCleaner(lexicon);
 
 // The slot test kit: every intent engine has to pass the same phrases.

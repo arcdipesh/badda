@@ -6,6 +6,7 @@ export * from './numbers';
 export * from './photo';
 export * from './registry';
 export * from './router';
+export * from './sealed';
 export * from './text/clean';
 export * from './units/land';
 export * from './units/measure';

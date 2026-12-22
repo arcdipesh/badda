@@ -20,7 +20,7 @@ export interface CleanQuery {
 
 export type Slots = Record<string, string | number | undefined>;
 
-export type Capability = 'camera' | 'share' | 'online';
+export type Capability = 'camera' | 'share' | 'online' | 'server';
 
 export interface ToolManifest {
   /** Must match the folder name. */
@@ -392,6 +392,15 @@ export interface Platform {
   /** Only works right after a tap or click. */
   copy(text: string): Promise<void>;
   share?: (files: File[]) => Promise<void>;
+  /** Share a line of text or a link through the phone's own share sheet. */
+  shareText?: (text: string) => Promise<void>;
+  /** Badda's own small server. Missing when the site was built without one. Nothing goes to it unless the person presses a button that says so. */
+  server?: {
+    /** Such as "https://badda.org". */
+    origin: string;
+    /** `path` starts after /api. Fails like fetch when there is no internet. */
+    send(path: string, init?: RequestInit): Promise<Response>;
+  };
   /** Speech to text. Missing where the browser has none. Only works right after a tap or click. */
   listen?: (options: ListenOptions) => Listening;
   settings: {

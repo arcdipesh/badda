@@ -2,9 +2,10 @@ import { signal, useSignal } from '@preact/signals';
 import { useEffect } from 'preact/hooks';
 import type { ComponentChildren, ComponentType } from 'preact';
 import type { Localized, Tool, ToolManifest } from '@badda/core';
-import { BackIcon, DeleteIcon, HistoryIcon, HomeIcon, InstallIcon, SendIcon, SettingsIcon, SyncIcon } from '@badda/ui';
+import { BackIcon, DeleteIcon, FeedbackIcon, HistoryIcon, HomeIcon, InstallIcon, SendIcon, SettingsIcon, SyncIcon } from '@badda/ui';
 import { registerSW } from 'virtual:pwa-register';
 import { Badda, Line, Wordmark } from './badda';
+import { Feedback } from './feedback';
 import { SpeakButton, SpeakPanel, stopListening } from './speak';
 import * as app from './state';
 import { T } from './strings';
@@ -20,7 +21,9 @@ const TABS: [path: string, label: Localized, icon: ComponentType<{ size?: number
 
 export function App() {
   const path = app.path.value;
-  const tool = path.startsWith('/t/') ? app.registry.get(path.slice(3)) : undefined;
+  const tool = path.startsWith('/t/') ? app.registry.get(path.slice(3).split('/')[0]!) : undefined;
+  /** "#/t/share/abc" gives the tool "abc", for links that people send each other. */
+  const link = path.startsWith('/t/') ? path.split('/').slice(3).join('/') : '';
   return (
     <div class="shell">
       <main>
@@ -31,7 +34,8 @@ export function App() {
           : path === '/' || path === '/which' ? <Home />
           : path === '/history' ? <History />
           : path === '/settings' ? <Settings />
-          : tool ? <ToolPage key={tool.id} tool={tool} />
+          : path === '/feedback' ? <><Title back>{t(T.feedback)}</Title><Feedback /></>
+          : tool ? <ToolPage key={tool.id + link} tool={tool} link={link} />
           : <><h1>{t(T.missing)}</h1><p><a href="#/">{t(T.home)}</a></p></>}
       </main>
       <nav class="tabs" aria-label={t(T.main)}>
@@ -91,11 +95,12 @@ function Which({ choices }: { choices: ToolManifest[] }) {
       <ul class="picks">
         {choices.map((c) => <li key={c.id}><button onClick={() => app.pickChoice(c)}><span class={`badge ${c.kind}-kind`}><c.icon size={28} /></span>{t(c.title)}</button></li>)}
       </ul>
+      <p class="quiet missed"><button type="button" onClick={() => app.openFeedback()}><FeedbackIcon size={20} />{t(T.notUnderstood)}</button></p>
     </>
   );
 }
 
-function ToolPage({ tool }: { tool: ToolManifest }) {
+function ToolPage({ tool, link }: { tool: ToolManifest; link: string }) {
   const loaded = useSignal<Tool | null>(null);
   const failed = useSignal(false);
   const load = () => {
@@ -115,10 +120,11 @@ function ToolPage({ tool }: { tool: ToolManifest }) {
       {failed.value && <p class="problem" role="alert">{t(T.failed)} <button onClick={load}><SyncIcon />{t(T.retry)}</button></p>}
       {View && (
         <View
-          key={app.request.value} slots={app.slots.value} lang={app.lang.value} say={app.say}
+          key={app.request.value} slots={link ? { link } : app.slots.value} lang={app.lang.value} say={app.say}
           ctx={{ engines: app.engines, platform: app.platform }}
         />
       )}
+      {View && app.asked.value && <p class="quiet missed"><button type="button" onClick={() => app.openFeedback(tool.id)}><FeedbackIcon size={20} />{t(T.notThis)}</button></p>}
     </>
   );
 }
@@ -178,7 +184,8 @@ function Settings() {
       </div>
       <h2>{t(T.about)}</h2>
       <Wordmark />
-      <p>{t(T.privacy)}</p>
+      <p>{t(T.privacy)}{app.platform.server && ` ${t(T.privacyShare)}`} <a href="./privacy.html">{t(T.privacyMore)}</a></p>
+      <div class="actions"><button onClick={() => app.openFeedback()}><FeedbackIcon />{t(T.feedback)}</button></div>
       <p>{t(T.version)} {__VERSION__}. <a href="https://github.com/arcdipesh/badda">{t(T.source)}</a></p>
     </>
   );

@@ -19,6 +19,7 @@ Set `CHROMIUM_PATH` to use a browser that is already installed.
 | `packages/core` | Nothing else from Badda |
 | `packages/engines`, `packages/platform` | `@badda/core` |
 | `packages/ui` | `lucide-preact` |
+| `packages/server` | Nothing. `functions/api` connects it to Cloudflare |
 | `tools/<id>` | `@badda/core`, `@badda/ui`, Preact, its own files |
 | `apps/web` | Everything |
 
@@ -34,7 +35,7 @@ Read `brand/README.md` before you change anything people see. In short: grey pag
 
 ## Never
 
-- Send a person's file or text off the device.
+- Send a person's file or text off the device, unless they pressed a button that says so, right there on the screen. Today that is paper search, speaking, share links and feedback. Keep `apps/web/public/privacy.html` true.
 - Add an LLM call, tracking or a new network request without a decision record.
 - Commit secrets, or code copied from a private project. This repository is public.
 - Claim something works on a device it was not tested on.

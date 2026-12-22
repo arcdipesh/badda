@@ -17,5 +17,5 @@ export default defineConfig({
   use: { baseURL: 'http://localhost:4173', screenshot: 'only-on-failure' },
   // ALL_BROWSERS=1 adds the Safari and Firefox engines; CI always does.
   projects: process.env.CI || process.env.ALL_BROWSERS ? [...local, ...everywhere] : local,
-  webServer: { command: 'pnpm build && pnpm preview', url: 'http://localhost:4173', reuseExistingServer: !process.env.CI },
+  webServer: { command: 'pnpm build && pnpm preview', env: { BADDA_API: '1' }, url: 'http://localhost:4173', reuseExistingServer: !process.env.CI },
 });

@@ -71,6 +71,8 @@
     {"say": "twenty five times four", "tool": "calculator"}
   ],
   "open": [
+    {"say": "yo file share gardeu", "tool": "share"},
+    {"say": "link banayera file pathaune", "tool": "share"},
     {"say": "dashain kahile ho", "tool": "dates"},
     {"say": "calendar khola", "tool": "dates"},
     {"say": "yo mahina ko patro", "tool": "dates"},

@@ -8,7 +8,7 @@ import { createWebPlatform } from '@badda/platform';
 import lexicon from '../../../data/lexicon.json';
 import replies from '../../../data/replies.json';
 
-export const platform = createWebPlatform();
+export const platform = createWebPlatform({ server: __SERVER__ });
 export const engines = new EngineHost(adapters, engineConfig, platform.device);
 
 // Adding a folder under tools/ is all it takes: the shell is never edited.
@@ -67,7 +67,7 @@ addEventListener('hashchange', () => {
   choices.value = null;
   asked.value = null;
   register.value = 'friendly';
-  say(path.value.startsWith('/t/') ? 'open' : 'greeting');
+  say(path.value.startsWith('/t/') ? 'open' : path.value === '/feedback' ? 'feedback-ask' : 'greeting');
   scrollTo(0, 0);
 });
 
@@ -107,6 +107,13 @@ export async function submit(raw: string) {
   say(route.kind);
   go('#/which');
   pending = route.query;
+}
+
+/** What went wrong, for the feedback page: the words, and the tool they opened. */
+export const report = signal<{ said: string; opened: string }>({ said: '', opened: '' });
+export function openFeedback(opened = '') {
+  report.value = { said: asked.value ?? '', opened };
+  location.hash = '#/feedback';
 }
 
 let pending: Parameters<NonNullable<ToolManifest['readSlots']>>[0] | null = null;

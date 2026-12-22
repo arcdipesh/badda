@@ -1,6 +1,6 @@
 # Status
 
-Last updated 23 Dec 2026, version 2026.12.35. Current step: the site is live at https://badda.dipesh-air.workers.dev. Next: letters in Nepali (N1 in [PLAN.md](PLAN.md)), and connect badda.org.
+Last updated 23 Dec 2026, version 2026.12.36. Current step: the site is live at https://badda.dipesh-air.workers.dev. Next: letters in Nepali (N1 in [PLAN.md](PLAN.md)), and connect badda.org.
 
 | Plan | State | Left to do |
 | --- | --- | --- |

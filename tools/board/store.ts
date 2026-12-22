@@ -12,6 +12,8 @@ export const future = signal<Board[]>([]);
 export const saved = signal<Entry[]>([]);
 /** False when the browser keeps nothing. */
 export const keeps = signal(true);
+/** A photo that could not be kept. Saving the rest does not make that right. */
+let lost = false;
 /** Addresses of the photos on the board, by key. */
 export const photos = signal<Record<string, string>>({});
 
@@ -37,8 +39,8 @@ function show(now: Board, platform: Platform) {
   for (const t of now.things) if (t.picture) void see(platform, t.picture);
 }
 async function see(platform: Platform, picture: string) {
-  const blob = await platform.shelf.get(picture).catch(() => undefined);
-  if (blob instanceof Blob) photos.value = { ...photos.value, [picture]: URL.createObjectURL(blob) };
+  const kept = await platform.shelf.get(picture).catch(() => undefined) as { type: string; bytes: ArrayBuffer } | undefined;
+  if (kept?.bytes) photos.value = { ...photos.value, [picture]: URL.createObjectURL(new Blob([kept.bytes], { type: kept.type })) };
 }
 
 let opening: Promise<void> | null = null;
@@ -65,12 +67,14 @@ export function commit(platform: Platform, next: Board, how: 'do' | 'undo' | 're
   board.value = now;
   const others = saved.value.filter((e) => e.id !== now.id);
   setList(platform, now.things.length ? [{ id: now.id, title: titleOf(now), at: now.at }, ...others] : others);
-  platform.shelf.put(key(now.id), now).then(() => (keeps.value = true), () => (keeps.value = false));
+  platform.shelf.put(key(now.id), now).then(() => (keeps.value = !lost), () => (keeps.value = false));
 }
 export async function keepPhoto(platform: Platform, photo: Blob): Promise<string> {
   const name = `board-photo:${board.value!.id}:${newId()}`;
   photos.value = { ...photos.value, [name]: URL.createObjectURL(photo) };
-  await platform.shelf.put(name, photo).catch(() => (keeps.value = false));
+  // Plain bytes: Safari cannot keep whole files in its database in every mode.
+  const bytes = await photo.arrayBuffer();
+  await platform.shelf.put(name, { type: photo.type, bytes }).catch(() => { lost = true; keeps.value = false; });
   return name;
 }
 /** Deletes the open board with its photos, and opens the one used before it. */

@@ -65,12 +65,29 @@ final class BaddaTests: XCTestCase {
                 }
             }
         }
+        XCTAssertGreaterThan(picture.count, 60 * 1024, "the test photo is too small to prove anything")
         let file = FileManager.default.temporaryDirectory.appendingPathComponent("मेरो photo.jpg")
         try picture.write(to: file)
         page.open([file])
         try await until("document.querySelector('.names')?.textContent.includes('मेरो photo.jpg')", "the file did not arrive")
         _ = try await run("[...document.querySelectorAll('.picks button')].find((b) => b.textContent.includes('Photo')).click()")
-        try await until("document.querySelector('main img')", "the photo tool did not show it")
+        try await until("document.querySelector('main .field input')", "the photo tool did not open")
+        _ = try await run("""
+            const limit = [...document.querySelectorAll('.field')].find((f) => f.textContent.includes('Size limit in KB')).querySelector('input');
+            limit.value = '40';
+            limit.dispatchEvent(new Event('input', { bubbles: true }));
+            limit.dispatchEvent(new Event('change', { bubbles: true }));
+            await new Promise((done) => setTimeout(done, 100));
+            [...document.querySelectorAll('main button')].find((b) => b.textContent.includes('Apply again')).click();
+            await new Promise((done) => setTimeout(done, 100));
+            """)
+        try await until("document.querySelector('main figure img')", "no smaller photo came out")
+        let size = try await run("return (await (await fetch(document.querySelector('main figure img').src)).blob()).size") as? Int
+        print("facts: photo", picture.count, "->", size ?? 0)
+        let facts = try await run("return document.querySelector('main figure').innerText") as? String
+        XCTAssertTrue(facts?.contains("jSquash") == true, "made by something else: \(facts ?? "")")
+        XCTAssertLessThanOrEqual(size ?? .max, 40 * 1024)
+        XCTAssertGreaterThan(size ?? 0, 1024)
     }
 
     func test4CarriesItsBigFiles() async throws {

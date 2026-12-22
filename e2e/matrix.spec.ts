@@ -19,9 +19,10 @@ test('sizes, a pasted block and the other kinds of work', async ({ page }) => {
   await page.getByLabel('What to do').selectOption('solve');
   await expect(page.locator('.answer .result')).toHaveCount(3);
   await page.getByLabel('A, row 1, column 1', { exact: true }).evaluate((box) => {
-    const data = new DataTransfer();
-    data.setData('text', '2\t0\n0\t3');
-    box.dispatchEvent(new ClipboardEvent('paste', { clipboardData: data, bubbles: true, cancelable: true }));
+    // Firefox empties the data of a made-up ClipboardEvent, so this one carries its own.
+    const event = new Event('paste', { bubbles: true, cancelable: true });
+    Object.defineProperty(event, 'clipboardData', { value: { getData: () => '2\t0\n0\t3' } });
+    box.dispatchEvent(event);
   });
   await expect(page.getByLabel('Rows of A')).toHaveValue('2');
   await page.getByLabel('What to do').selectOption('eigen');

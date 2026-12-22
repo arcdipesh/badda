@@ -7,7 +7,8 @@ async function share(page: Page, name = 'notice.txt', text = 'Namaste from Badda
   await page.getByRole('button', { name: 'Choose a file and make a link' }).click();
   await (await chooser).setFiles({ name, mimeType: 'text/plain', buffer: Buffer.from(text) });
 }
-const said = (page: Page) => page.getByRole('status');
+/** Badda's own line. The note about a new version is a status too. */
+const said = (page: Page) => page.locator('.line');
 
 test('a file goes from one person to another, and can be stopped', async ({ page, browser }) => {
   const sent: { url: string; body: string }[] = [];

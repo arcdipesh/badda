@@ -30,7 +30,7 @@ test('says where the sound goes, then opens the tool that was asked for', async 
   await expect(page.getByText('Most browsers send the sound to their maker')).toBeVisible();
   expect(await log(page)).toEqual([]);
   await page.getByRole('button', { name: 'OK, listen' }).click();
-  await expect(page.getByRole('status')).toHaveText("I'm listening.");
+  await expect(page.locator('.line')).toHaveText("I'm listening.");
   await expect(box(page)).toHaveValue('पाँच रोपनी कति आना');
   await page.getByRole('button', { name: 'Done speaking' }).click();
   await expect(page).toHaveURL(/land-units/);
@@ -60,7 +60,7 @@ for (const [error, line] of [['not-allowed', /can't use the microphone/], ['no-s
     await fakeSpeech(page, { error, local: false });
     await speak(page).click();
     await page.getByRole('button', { name: 'OK, listen' }).click();
-    await expect(page.getByRole('status')).toHaveText(line);
+    await expect(page.locator('.line')).toHaveText(line);
     await expect(speak(page)).toBeVisible();
   });
 }

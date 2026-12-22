@@ -30,16 +30,16 @@ test.describe('files from other apps', () => {
     let posted = 0;
     page.on('response', (r) => r.request().method() === 'POST' && !r.fromServiceWorker() && posted++);
     await shareTo(page, [photo]);
-    await expect(page.getByRole('status')).toHaveText('Got it. What shall we do with it?');
+    await expect(page.locator('.line')).toHaveText('Got it. What shall we do with it?');
     await expect(page.getByText('चिठी letter.jpg')).toBeVisible();
     await expect(page.locator('.picks button')).toHaveText([/photo/i, /background/i, /text/i, /scan/i, /pdf/i, /link/i]);
     await page.locator('.picks button').first().click();
-    await expect(page.getByRole('status')).toContainText('already only 151');
+    await expect(page.locator('.line')).toContainText('already only 151');
     expect(posted).toBe(0);
     // It is opened once, not again after a reload.
     await page.goto('/#/open');
     await page.reload();
-    await expect(page.getByRole('status')).toContainText('No file came through');
+    await expect(page.locator('.line')).toContainText('No file came through');
   });
 
   test('a table goes straight into statistics', async ({ page }) => {

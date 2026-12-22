@@ -60,7 +60,9 @@ export function createWebPlatform(): Platform {
           input.click();
         }),
       async save(file) {
-        const url = URL.createObjectURL(file);
+        // Firefox shows a WebP in a new tab instead of saving it, unless its type is plain data.
+        const data = file.type === 'image/webp' ? new Blob([file], { type: 'application/octet-stream' }) : file;
+        const url = URL.createObjectURL(data);
         const link = document.createElement('a');
         link.href = url;
         link.download = file.name;

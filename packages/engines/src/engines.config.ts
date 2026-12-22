@@ -21,5 +21,6 @@ export const engineConfig: EngineConfig = {
   qr: { default: 'jsqr', fallback: [] },
   'pdf-edit': { default: 'pdf-lib', fallback: [] },
   'pdf-render': { default: 'pdfjs', fallback: [] },
+  'card-ai': { default: 'sampling', fallback: [] },
   'game-ai': { default: 'alpha-beta', fallback: [] },
 };

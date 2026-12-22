@@ -145,8 +145,32 @@ progress:indeterminate::-webkit-progress-bar { background: transparent; }
 .tiger .piece { fill: var(--badda-crimson); }
 .goat .piece { fill: var(--badda-white); stroke: var(--badda-blue); stroke-width: 5; }
 .stripes { fill: none; stroke: var(--badda-white); stroke-width: 4; stroke-linecap: round; }
+.board .winning { stroke: var(--badda-crimson); stroke-width: 8; stroke-linecap: round; }
 .recent .hit { stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 2 6; }
 .held .hit { stroke: var(--ink); stroke-width: 3; stroke-dasharray: 6 5; }
+
+/* Cards. They stay white in the dark, as paper does. */
+.card-table { display: grid; grid-template: '. top .' auto 'left . right' auto '. me .' auto / 1fr 1fr 1fr; gap: .25rem; max-width: 30rem; margin: 0 auto; padding: .75rem .25rem; border: 1px solid var(--rule); border-radius: 22px; background: var(--card); }
+.seat { display: flex; flex-direction: column; align-items: center; gap: .35rem; text-align: center; }
+.seat p { margin: 0; padding: .1rem .6rem; border-radius: 12px; line-height: 1.3; }
+.seat span:not(.card) { display: block; color: var(--quiet); font-size: .875rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.seat.now p { background: var(--ink); color: var(--page); }
+.seat.now p span { color: inherit; }
+.seat0 { grid-area: me; } .seat1 { grid-area: right; } .seat2 { grid-area: top; } .seat3 { grid-area: left; }
+.card { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; width: 2.75rem; height: 3.75rem; padding: 0; border: 1px solid #8a919e; border-radius: 8px; background: #fff; color: #1d2026; font: 700 1.2rem/1.1 'Mukta', sans-serif; }
+.card i { font-style: normal; font-size: 1.35rem; line-height: 1; }
+.card.red { color: #c01033; }
+.card.none { border-style: dashed; border-color: var(--rule); background: none; }
+.card.best { outline: 3px solid var(--ink); outline-offset: 2px; }
+.trick { margin: .5rem 0; text-align: center; }
+.hand { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; max-width: 30rem; min-height: 8rem; margin: 0 auto 1rem; align-content: flex-start; }
+.hand .card { min-height: 0; cursor: pointer; }
+.hand .card:disabled { opacity: 1; cursor: default; }
+.hand.choosing .card:disabled { background: #d5d9e0; color: #4c5360; }
+.hand.choosing .card.red:disabled { color: #8f2a3f; }
+.call { display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; max-width: 30rem; margin: 0 auto 1rem; padding: 0; border: 0; }
+.call legend { margin-bottom: .5rem; font-weight: 600; }
+.call button { min-height: 48px; border: 1px solid var(--edge); border-radius: 14px; background: var(--card); color: var(--ink); font: 600 1.15rem 'Mukta', sans-serif; cursor: pointer; }
 
 @media (min-width: 60rem) {
   .shell { flex-direction: row-reverse; }

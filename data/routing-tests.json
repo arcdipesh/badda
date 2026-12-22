@@ -14,7 +14,6 @@
     {"say": "फोटोहरूलाई पीडीएफ बनाइदेऊ", "tool": "pdf"},
     {"say": "यो फोटोको पछाडिको भाग हटाइदेऊ", "tool": "cutout"},
     {"say": "ब्याकग्राउन्ड सेतो बनाइदेऊ", "tool": "cutout"},
-    {"say": "एक गेम खेलौँ", "tool": "bagh-chal"},
     {"say": "म बाघ खेल्छु", "tool": "bagh-chal"},
     {"say": "आज नेपाली मिति कति हो", "tool": "dates"},
     {"say": "दुई हजार पचपन्न साल असार दस", "tool": "dates"},
@@ -71,6 +70,11 @@
     {"say": "twenty five times four", "tool": "calculator"}
   ],
   "open": [
+    {"say": "साथी नआएको बेला कलब्रेक खेल्छु", "tool": "callbreak"},
+    {"say": "tash khelna man lagyo", "tool": "callbreak"},
+    {"say": "call brake game", "tool": "callbreak"},
+    {"say": "तीन गोटी मिलाउने खेल", "tool": "tin-guti"},
+    {"say": "tin goti khelam na", "tool": "tin-guti"},
     {"say": "two-way anova kasari garne", "tool": "statistics"},
     {"say": "friedman test gardeu", "tool": "statistics"},
     {"say": "logistic regression sikaideu", "tool": "statistics"},
@@ -115,7 +119,6 @@
     {"say": "pdf sano banau", "tool": "pdf"},
     {"say": "2 ota pdf merge", "tool": "pdf"},
     {"say": "bagh chal khelne ho", "tool": "bagh-chal"},
-    {"say": "badda game khelum na", "tool": "bagh-chal"},
     {"say": "badda yesko bg hataideu ta", "tool": "cutout"},
     {"say": "hajur yo photo ko background hataidinuhos", "tool": "cutout"},
     {"say": "make background white", "tool": "cutout"},
@@ -146,6 +149,12 @@
     {"say": "तथ्याङ्क हेर", "tool": "statistics"},
     {"say": "5 x 4", "tool": "calculator"},
     {"say": "12 x 5 + 3", "tool": "calculator"}
+  ],
+  "offers": [
+    {"say": "एक गेम खेलौँ", "tools": ["bagh-chal", "callbreak", "tin-guti"]},
+    {"say": "badda game khelum na", "tools": ["bagh-chal", "callbreak", "tin-guti"]},
+    {"say": "game khelne", "tools": ["bagh-chal", "callbreak", "tin-guti"]},
+    {"say": "badda sanga khelau", "tools": ["bagh-chal", "callbreak", "tin-guti"]}
   ],
   "notOpen": [
     "",

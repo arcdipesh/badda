@@ -370,5 +370,23 @@
     "casual": { "en": "Kunai file aayena.", "ne": "कुनै फाइल आएन।" },
     "friendly": { "en": "No file came through. Share it again, or open a tool here.", "ne": "कुनै फाइल आएन। फेरि सेयर गर, वा यहीँ साधन खोल।" },
     "formal": { "en": "No file has arrived. Please share it again, or open a tool here.", "ne": "कुनै फाइल आएन। कृपया फेरि सेयर गर्नुहोस्, वा यहीँ साधन खोल्नुहोस्।" }
+  },
+  "cards-call": {
+    "mood": "thinking",
+    "casual": { "en": "Kati haat uthaauchhas? Bhan.", "ne": "कति हात उठाउँछस्? भन।" },
+    "friendly": { "en": "How many tricks will you take?", "ne": "कति हात उठाउँछौ?" },
+    "formal": { "en": "How many tricks will you take?", "ne": "हजुर कति हात उठाउनुहुन्छ?" }
+  },
+  "cards-made": {
+    "mood": "won",
+    "casual": { "en": "Lau, bhaneko puryais!", "ne": "लौ, भनेको पुर्‍याइस्!" },
+    "friendly": { "en": "You made your call.", "ne": "भनेको पुर्‍यायौ।" },
+    "formal": { "en": "You made your call. Well played.", "ne": "भनेको पुर्‍याउनुभयो। राम्रो।" }
+  },
+  "cards-missed": {
+    "mood": "sorry",
+    "casual": { "en": "Aiya, pugena ni!", "ne": "ऐया, पुगेन नि!" },
+    "friendly": { "en": "You missed your call this time.", "ne": "यो चोटि पुगेन।" },
+    "formal": { "en": "You missed your call this time.", "ne": "यसपालि पुगेन।" }
   }
 }

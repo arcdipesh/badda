@@ -31,6 +31,11 @@ for (const engine of adapters.filter((a) => a.slot === 'intent')) {
       const result = await route(say);
       expect(result.kind === 'open' && result.tool.id).toBe(tool);
     });
+    // When several tools fit equally well, all of them are offered.
+    it.each(heldOut.offers)('offers: $say', async ({ say, tools: wanted }) => {
+      const result = await route(say);
+      expect(result.kind === 'choose' && result.tools.map((t) => t.id).sort()).toEqual(wanted);
+    });
     it.each(heldOut.notOpen)('does not guess: %s', async (phrase) => {
       expect((await route(phrase)).kind).not.toBe('open');
     });

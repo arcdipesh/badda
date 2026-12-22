@@ -58,9 +58,12 @@
     "qr": ["qrcode", "q r", "क्यूआर", "क्युआर"],
     "english": ["angreji", "अंग्रेजी"],
     "nepali": ["नेपाली"],
-    "game": ["khel", "khelum", "khelau", "khelne", "khelaum", "khelam", "play", "खेल", "खेलौं", "खेलौँ", "खेल्छु", "गेम"],
+    "game": ["khel", "khelna", "खेल्न", "khelum", "khelau", "khelne", "khelaum", "khelam", "play", "खेल", "खेलौं", "खेलौँ", "खेल्छु", "गेम"],
     "tiger": ["bagh", "tigers", "बाघ"],
     "goat": ["bakhra", "goats", "बाख्रा"],
+    "callbreak": ["call break", "call brake", "callbrake", "कलब्रेक", "कल ब्रेक", "कलब्रेक्"],
+    "cards": ["card", "taas", "tas", "tash", "taash", "तास", "पत्ती"],
+    "tinguti": ["tin guti", "tin goti", "teen guti", "teen goti", "tinguti", "तीन गुटी", "तीन गोटी", "three men's morris"],
     "baghchal": ["bagh chal", "bagchal", "bag chal", "baagh chaal", "baghchaal", "बाघचाल", "बाघ चाल"],
     "land": ["jagga", "jaggaa", "jamin", "जग्गा", "जमिन"],
     "area": ["chhetrafal", "क्षेत्रफल"],
@@ -75,7 +78,7 @@
     "sqm": ["sq m", "sq meter", "sq metre", "square meter", "square meters", "square metre", "square metres", "m²", "वर्गमिटर", "वर्ग मिटर"],
     "sqft": ["sq ft", "sq feet", "square foot", "square feet", "वर्गफिट", "वर्ग फिट"]
   },
-  "fillers": [
+  "fillers": ["lagyo", "लाग्यो",
     "oi", "oii", "badda", "yo", "k", "ke", "के", "yesko", "yeslai", "tyo", "mero", "euta", "duita", "ota", "wata", "वटा", "sanga", "code", "auta", "ta", "la", "na", "hai", "ni", "yaar", "yar", "bro", "dai", "bhai",
     "lai", "ko", "banau", "banaideu", "बनाउ", "ma", "bata", "samma", "kati", "ho", "hunchha", "huncha", "cha", "chha", "gara", "gar", "garde", "gardeu", "paryo", "paro", "पर्‍यो", "garnu", "garnus", "garnuhos",
     "gardinus", "gardinuhos", "garidinuhos", "dinus", "dinuhos", "hajur", "kripaya", "please", "plz", "pls", "malai", "chahiyo",

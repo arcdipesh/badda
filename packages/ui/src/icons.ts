@@ -10,6 +10,8 @@ export {
   Map as LandIcon,
   Calculator as EverydayMathIcon,
   PawPrint as BaghChalIcon,
+  Spade as CardsIcon,
+  Grid3x3 as TinGutiIcon,
   MessageCircle as VoiceIcon,
   MessageCircleQuestionMark as FeedbackIcon,
   Share2 as ShareIcon,

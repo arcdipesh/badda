@@ -99,6 +99,7 @@ export interface EngineIO {
   'pdf-edit': { in: PdfEdit; out: Uint8Array };
   'pdf-render': { in: PdfRenderInput; out: PdfPage };
   'game-ai': { in: GameInput; out: unknown };
+  'card-ai': { in: CardInput; out: unknown };
 }
 export type EngineSlot = keyof EngineIO;
 
@@ -357,6 +358,30 @@ export interface GameInput {
   depth: number;
   /** Accept moves this much worse than the best, so easy levels make mistakes. */
   margin: number;
+  /** The same seed always picks the same move. */
+  seed: number;
+}
+
+/** A game for any number of players where some cards are hidden. */
+export interface HiddenRules<State, Move> {
+  moves(state: State): Move[];
+  play(state: State, move: Move): State;
+  over(state: State): boolean;
+  /** Whose move it is, from 0. */
+  turn(state: State): number;
+  /** How well each player did. Higher is better. */
+  scores(state: State): number[];
+  /** Fills in what the player to move cannot see, in a way that fits what they know. `roll` gives 0 to 1. */
+  guess(state: State, roll: () => number): State;
+  /** A sensible move without looking ahead. */
+  quick(state: State, roll: () => number): Move;
+}
+export interface CardInput {
+  rules: HiddenRules<unknown, unknown>;
+  /** Only what the player to move may know. */
+  state: unknown;
+  /** How many guesses to try. 0 takes the quick move. */
+  tries: number;
   /** The same seed always picks the same move. */
   seed: number;
 }

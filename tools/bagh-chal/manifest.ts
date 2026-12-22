@@ -10,8 +10,10 @@ export const manifest: ToolManifest = {
   kind: 'games',
   order: 90,
   summary: { en: 'Tigers and goats, against Badda', ne: 'बाघ र बाख्रा, Badda सँग' },
-  examples: ['bagh chal khelum', 'game khelne', 'baghchal', 'badda sanga khelau', 'tiger and goat game', 'बाघचाल खेलौं', 'bagh bakhra'],
+  examples: ['bagh chal khelum', 'baghchal', 'tiger and goat game', 'बाघचाल खेलौं', 'bagh bakhra'],
   engines: ['game-ai'],
   readSlots: ({ tokens }) => ({ side: tokens.includes('tiger') && !tokens.includes('goat') ? 'tiger' : undefined }),
+  // Its own name is enough, whatever else is said.
+  claims: ({ tokens }) => (tokens.includes('baghchal') ? 0.85 : 0),
   load: async () => import('./view'),
 };

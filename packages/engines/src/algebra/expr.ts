@@ -415,7 +415,23 @@ export function fraction(e: Expr): [Expr, Expr] {
   return [mul(...top), mul(...low)];
 }
 
+/** Expressions never change, so each power is multiplied out once. Null is one that grew too big. */
+const opened = new WeakMap<Expr, Expr | null>();
 export function expand(e: Expr): Expr {
+  if (e.k !== 'pow') return open(e);
+  const known = opened.get(e);
+  if (known === null) throw new TooBig();
+  if (known) return known;
+  try {
+    const out = open(e);
+    opened.set(e, out);
+    return out;
+  } catch (error) {
+    if (error instanceof TooBig) opened.set(e, null);
+    throw error;
+  }
+}
+function open(e: Expr): Expr {
   if (e.k === 'sum') return add(...e.of.map(expand));
   if (e.k === 'fn') return fn(e.name, expand(e.arg));
   if (e.k === 'pow') {

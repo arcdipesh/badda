@@ -70,6 +70,9 @@
     {"say": "twenty five times four", "tool": "calculator"}
   ],
   "open": [
+    {"say": "connect these three concepts", "tool": "board"},
+    {"say": "organize these notes by category", "tool": "board"},
+    {"say": "visualize my data", "tool": "statistics"},
     {"say": "mind map of my thesis: method, data, results", "tool": "board"},
     {"say": "jagga kinne ko mind map banaideu", "tool": "board"},
     {"say": "naksa pass ko flowchart banau na", "tool": "board"},
@@ -201,6 +204,8 @@
     {"say": "badda sanga khelau", "tools": ["bagh-chal", "callbreak", "tin-guti"]}
   ],
   "notOpen": [
+    "bida ko nibedan",
+    "connect four",
     "",
     "42",
     "namaste",

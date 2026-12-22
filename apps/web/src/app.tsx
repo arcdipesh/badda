@@ -111,7 +111,7 @@ function Which({ choices }: { choices: ToolManifest[] }) {
       <ul class="picks">
         {choices.map((c) => <li key={c.id}><button onClick={() => app.pickChoice(c)}><span class={`badge ${c.kind}-kind`}><c.icon size={28} /></span>{t(c.title)}</button></li>)}
       </ul>
-      <p class="quiet missed"><button type="button" onClick={() => app.openFeedback()}><FeedbackIcon size={20} />{t(T.notUnderstood)}</button></p>
+      {choices.length > 0 && <p class="quiet missed"><button type="button" onClick={() => app.openFeedback()}><FeedbackIcon size={20} />{t(T.notUnderstood)}</button></p>}
     </>
   );
 }

@@ -18,7 +18,7 @@ export const manifest: ToolManifest = {
     { label: { en: 'Put on a board', ne: 'बोर्डमा राख' }, say: 'badda board ma rakha', many: true },
   ],
   examples: [
-    'mind map banau', 'create a mind map about construction', 'flowchart banau', 'timeline banau', 'badda board khola', 'open my board', 'whiteboard khola', 'board ma rakha', 'connect these concepts', 'brainstorm garnu cha', 'माइन्ड म्याप बनाऊ', 'फ्लोचार्ट बनाऊ', 'बोर्ड खोल',
+    'mind map banau', 'create a mind map about construction', 'flowchart banau', 'timeline banau', 'badda board khola', 'open my board', 'whiteboard khola', 'board ma rakha', 'brainstorm garnu cha', 'माइन्ड म्याप बनाऊ', 'फ्लोचार्ट बनाऊ', 'बोर्ड खोल',
   ],
   engines: ['heic'],
   claims: ({ raw }) => mine(raw),

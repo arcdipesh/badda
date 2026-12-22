@@ -1,6 +1,6 @@
 # Status
 
-Last updated 23 Dec 2026, version 2026.12.34. Current step: the site is live at https://badda.dipesh-air.workers.dev. Next: try the box with real people, and connect badda.org.
+Last updated 23 Dec 2026, version 2026.12.35. Current step: the site is live at https://badda.dipesh-air.workers.dev. Next: letters in Nepali (N1 in [PLAN.md](PLAN.md)), and connect badda.org.
 
 | Plan | State | Left to do |
 | --- | --- | --- |
@@ -37,6 +37,7 @@ Last updated 23 Dec 2026, version 2026.12.34. Current step: the site is live at 
 - **PDF:** photos to PDF, join, pick pages, make smaller, pages to photos
 - **Ask an AI:** a second look at requests Badda missed. Off by default, it can only name a tool (once the site has the binding)
 - **Your other devices:** history, saved papers, spellings and language kept the same, locked, with a code instead of an account (once the site has storage)
+- **Talk:** he answers to namaste, "timi ko hau" and "what can you do"
 - **The box:** type, speak, attach, drop or paste; the request runs on the file, and the result is ready for the next request
 - **Home page:** today's Nepali date, tithi or holiday, and a clock
 - **Games:** Bagh-Chal as goats or tigers, Callbreak with three players from Badda, and Tin Guti, each at three levels

@@ -216,6 +216,8 @@ export function mine(raw: string): number {
   if (re(word('scan|photo|pdf|bagh|chal|baghchal')).test(raw) && !/[:：]|->/.test(raw)) return 0;
   if (LOOKS.some(([, words]) => re(word(words)).test(raw))) return 0.9;
   if (re(word('whiteboard|white board|canvas|sticky notes?|brainstorm|idea board|badda board|ह्वाइटबोर्ड|क्यानभास')).test(raw)) return 0.8;
+  // "Organize these notes", "connect these three concepts".
+  if (re(`${word('connect|join|link|group|organi[sz]e|sort|arrange')}.*${word('ideas?|notes?|concepts?|bubbles?|cards?|topics?|bichar|विचार|नोट')}`).test(raw)) return 0.75;
   // "Survey -> design -> build", but not x -> 0.
   const chain = raw.split(/->|→/);
   return chain.length > 2 && chain.every((part) => /\p{L}{3}/u.test(part)) ? 0.75 : 0;

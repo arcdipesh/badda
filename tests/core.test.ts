@@ -1,7 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { MOODS, ToolRegistry, convertLand, reply, toBighaParts, toRopaniParts, type ReplyBank } from '@badda/core';
+import { MOODS, ToolRegistry, convertLand, createTalk, reply, toBighaParts, toRopaniParts, type ReplyBank } from '@badda/core';
 import replies from '../data/replies.json';
+import says from '../data/talk.json';
 import { loadManifests } from './helpers';
 
 describe('land units', () => {
@@ -78,4 +79,10 @@ describe('dark mode', () => {
     expect(clean(device)).toContain('color-scheme: dark');
     expect(clean(person)).toBe(clean(device));
   });
+});
+
+describe('talking to Badda himself', () => {
+  const talk = createTalk(says);
+  it.each([['kasto cha ta badda', 'talk-how'], ['What can you do?', 'talk-can'], ['timi ko hau', 'talk-who'], ['धन्यवाद है', 'talk-thanks'], ['Namaste!', 'talk-hello'], ['help me scan this', null], ['photo kasto cha', null], ['', null]])('%s', (said, key) => expect(talk(said)).toBe(key));
+  it('has a line for each', () => expect(Object.keys(says).filter((k) => !(k in replies))).toEqual([]));
 });

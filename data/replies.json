@@ -616,5 +616,35 @@
     "casual": { "en": "Box ma rakhidiye. Save gara, ki aru ke garne bhana.", "ne": "बक्समा राखिदिएँ। सेभ गर, कि अरू के गर्ने भन।" },
     "friendly": { "en": "It's in the box below. Save it, or say what to do with it.", "ne": "तलको बक्समा छ। सेभ गर, वा के गर्ने भन।" },
     "formal": { "en": "It is in the box below. You can save it, or tell me what to do with it.", "ne": "तलको बक्समा छ। सेभ गर्नुहोस्, वा के गर्ने भन्नुहोस्।" }
+  },
+  "talk-hello": {
+    "mood": "ready",
+    "casual": { "en": "Namaste! Bhana, ke garidiu?", "ne": "नमस्ते! भन, के गरिदिऊँ?" },
+    "friendly": { "en": "Namaste! What do you need?", "ne": "नमस्ते! के चाहियो?" },
+    "formal": { "en": "Namaste! How can I help you?", "ne": "नमस्ते! के सहयोग गरौँ?" }
+  },
+  "talk-how": {
+    "mood": "ready",
+    "casual": { "en": "Ma ta babal! Timro kaam bhana.", "ne": "म त बबाल! तिम्रो काम भन।" },
+    "friendly": { "en": "All good here. What shall we do?", "ne": "म सन्चै छु। के गरौँ आज?" },
+    "formal": { "en": "I am well, thank you. What may I do for you?", "ne": "म सन्चै छु, धन्यवाद। के गरिदिऊँ?" }
+  },
+  "talk-who": {
+    "mood": "explaining",
+    "casual": { "en": "Ma Badda, timro digital dai. AI haina, tara kaam garchhu.", "ne": "म Badda, तिम्रो डिजिटल दाइ। AI होइन, तर काम गर्छु।" },
+    "friendly": { "en": "I'm Badda, like an older brother for everyday digital work. I'm a set of free tools, not an AI, and your files stay with you.", "ne": "म Badda, दैनिक डिजिटल कामको दाइ। म AI होइन, सित्तैका साधन हुँ, र तिम्रा फाइल तिमीसँगै रहन्छन्।" },
+    "formal": { "en": "I am Badda, a set of free tools for everyday digital work. I am not an AI, and your files stay on your device.", "ne": "म Badda, दैनिक डिजिटल कामका लागि सित्तैका साधन हुँ। म AI होइन, र तपाईंका फाइल तपाईंकै डिभाइसमा रहन्छन्।" }
+  },
+  "talk-can": {
+    "mood": "explaining",
+    "casual": { "en": "Yi sabai aauchha. Bhane hunchha, thiche ni hunchha.", "ne": "यी सबै आउँछ। भने हुन्छ, थिचे नि हुन्छ।" },
+    "friendly": { "en": "All of these. Just say what you want, or add a file and tell me what to do with it.", "ne": "यति कुरा आउँछ। के चाहियो भन, वा फाइल राखेर के गर्ने भन।" },
+    "formal": { "en": "All of these. Please say what you need, or add a file and tell me what to do with it.", "ne": "यति कुरा गर्न सक्छु। के चाहियो भन्नुहोस्, वा फाइल राखेर के गर्ने भन्नुहोस्।" }
+  },
+  "talk-thanks": {
+    "mood": "done",
+    "casual": { "en": "Hunchha ni! Aru kehi chha?", "ne": "हुन्छ नि! अरू केही छ?" },
+    "friendly": { "en": "Any time. Anything else?", "ne": "स्वागत छ। अरू केही छ?" },
+    "formal": { "en": "You are welcome. Is there anything else?", "ne": "स्वागत छ। अरू केही चाहिन्छ?" }
   }
 }

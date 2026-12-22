@@ -1,0 +1,7 @@
+{
+  "talk-hello": ["hi", "hello", "hey", "namaste", "namaskar", "oi", "oi badda", "badda", "hi badda", "hello badda", "namaste badda", "नमस्ते", "नमस्कार", "बड्डा"],
+  "talk-how": ["kasto cha", "kasto chha", "k cha", "ke cha", "k chha", "ke chha", "khabar ke cha", "k cha khabar", "sanchai", "sanchai chau", "how are you", "whats up", "what s up", "कस्तो छ", "के छ", "के छ खबर", "सन्चै"],
+  "talk-who": ["timi ko hau", "timi ko ho", "ko ho timi", "ko hau timi", "tapai ko ho", "who are you", "what are you", "what is badda", "badda ko ho", "badda k ho", "badda ke ho", "are you an ai", "are you ai", "timi ai ho", "तिमी को हौ", "तपाईं को हो", "बड्डा को हो"],
+  "talk-can": ["what can you do", "what can you do for me", "how can you help", "help", "help me", "k garna sakchau", "ke garna sakchau", "k k garna sakchau", "ke ke garna sakchau", "k k garna sakinchha", "timi k garna sakchau", "k garchau", "madat", "maddat", "maddat gara", "के गर्न सक्छौ", "के के गर्न सक्छौ", "मद्दत", "मद्दत गर"],
+  "talk-thanks": ["thanks", "thank you", "thank u", "thanks badda", "thank you badda", "dhanyabad", "dhanyabaad", "dhanyawad", "dami", "babal", "धन्यवाद", "दामी"]
+}

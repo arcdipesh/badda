@@ -23,6 +23,23 @@ Dates assume one main developer. Progress is in [STATUS.md](STATUS.md).
 | R3 | 10 May | Nepal research papers | Duplicate-free results, open links first |
 | R4 | 24 May | Play Store app, launch | **Gate 3:** public release at badda.org |
 
+## Direction, checked 23 Dec 2026
+
+Badda is a free place to get everyday things done in Nepal. The first builds covered files, sums and study well, and left out most of what is about Nepal's offices and papers. That comes next.
+
+| Pillar | State | Next |
+| --- | --- | --- |
+| Digital tools | Strong | Crop and rotate a photo; open Excel files |
+| Badda Board | 2D built | Boards on other devices, dates on steps, then 3D |
+| Letters (nibedan) | Not built | **N1** Fill-in letters in proper Nepali, from one sentence, to PDF. Never shown as sent or official |
+| Government services (sarkari sewa) | Not built | **N2** Find the right office and its official site. Every link has a source and the date it was last checked |
+| Old and new addresses | Not built | **N3** Old VDC and ward to today's municipality and ward, from the government's own lists, with dates |
+| Study and jobs (Lok Sewa) | Only research papers | **N4** Official syllabuses and notices, practice questions |
+| Games | Three local ones | Chess, four in a row and checkers, two people on one phone first |
+| Donations | Not built | A page that shows what running Badda costs and what came in |
+
+Until a pillar is built, Badda must say he cannot do it, and never open something else instead.
+
 Later: more local games, optional sync, an iPhone App Store app, and an opt-in LLM fallback that is off by default.
 
 F1 to F4 run in order. After Gate 1, P1 to P6 can run side by side. After Gate 2, so can R1 to R3.

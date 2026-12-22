@@ -17,7 +17,7 @@ export const manifest: ToolManifest = {
   ],
   examples: [
     '12 15 18 20 ko average', 'sample size 1200 jana', 'statistics khola', 'regression gara', 'anova test', 'two way anova', 'repeated measures anova', 'logistic regression gara', 'chi square test', 't test garnu cha', 'cronbach alpha nikala', 'rii ranking', 'correlation nikala',
-    'standard deviation nikala', 'survey data analyse gara', 'normal distribution probability', 'औसत निकाल', 'तथ्याङ्क',
+    'standard deviation nikala', 'survey data analyse gara', 'visualize this dataset', 'data ko chart banau', 'normal distribution probability', 'औसत निकाल', 'तथ्याङ्क',
   ],
   engines: ['stats'],
   claims: ({ raw }) => (readNumbers(raw) ? 0.95 : isStatistics(raw) ? 0.7 : 0),

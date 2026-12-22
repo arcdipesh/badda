@@ -1,11 +1,12 @@
 import { computed, effect, signal } from '@preact/signals';
 import {
-  EngineHost, ToolRegistry, WITH_FILE, aboutFile, createCleaner, createRouter, fileKind, plainlyOther, reply,
+  EngineHost, ToolRegistry, WITH_FILE, aboutFile, createCleaner, createRouter, createTalk, fileKind, plainlyOther, reply,
   type EngineSlot, type Hearing, type QuickAction, type Lang, type Mood, type Register, type ReplyBank, type Slots, type ToolManifest,
 } from '@badda/core';
 import { adapters, engineConfig } from '@badda/engines';
 import { createWebPlatform } from '@badda/platform';
 import lexicon from '../../../data/lexicon.json';
+import talk from '../../../data/talk.json';
 import replies from '../../../data/replies.json';
 
 export const platform = createWebPlatform({ server: __SERVER__, helper: __HELPER__ });
@@ -17,7 +18,7 @@ export const registry = new ToolRegistry(
   Object.fromEntries(Object.entries(found).map(([path, module]) => [path.split('/').at(-2)!, module.manifest])),
 );
 export const tools = registry.available(platform.capabilities());
-const clean = createCleaner(lexicon);
+const clean = createCleaner(lexicon), chat = createTalk(talk);
 const ask = createRouter(engines, clean, tools);
 
 /* ---- the one state store ---- */
@@ -185,6 +186,16 @@ export async function submit(raw: string) {
     return;
   }
   if (mine !== turn) return;
+  const words = chat(raw);
+  if (words) {
+    // He is being talked to, not asked for something.
+    register.value = clean(raw).register;
+    asked.value = raw.trim();
+    choices.value = words === 'talk-can' ? tools : [];
+    slots.value = {};
+    say(words);
+    return go('#/which');
+  }
   const files = desk.value, fit = able(files);
   // With files in the box, the tools that can open them get the first chance.
   // "Make this smaller" says nothing about what "this" is. The file in the box does.

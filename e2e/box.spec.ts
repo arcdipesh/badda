@@ -7,7 +7,7 @@ type Given = [name: string, type: string, body: Buffer];
 const photo = (name = 'letter.jpg'): Given => [name, 'image/jpeg', LETTER];
 /** Hands files to the page the way a mouse or a clipboard does. */
 async function give(page: Page, how: 'drop' | 'paste', ...files: Given[]) {
-  await page.evaluate(({ way, list }) => {
+  await page.evaluate(async ({ way, list }) => {
     const data = { types: ['Files'], files: list.map(([name, type, body]) => new File([Uint8Array.from(atob(body), (c) => c.charCodeAt(0))], name, { type })) };
     const send = (name: string, key: string) => {
       // Firefox empties made-up events, so this one carries its own data.
@@ -16,6 +16,9 @@ async function give(page: Page, how: 'drop' | 'paste', ...files: Given[]) {
       dispatchEvent(event);
       return event.defaultPrevented;
     };
+    // The page is ready once it catches files. On a slow computer that is a moment after it shows.
+    for (let i = 0; i < 40 && !send('dragenter', 'dataTransfer'); i++) await new Promise((r) => setTimeout(r, 50));
+    send('dragleave', 'dataTransfer');
     if (way === 'paste') return send('paste', 'clipboardData');
     for (const step of ['dragenter', 'dragover', 'drop']) if (!send(step, 'dataTransfer')) throw new Error(`${step} was not taken, so the browser would open the file`);
     return true;
@@ -107,4 +110,14 @@ test('all tools are one press away', async ({ page }) => {
   await page.getByText('All tools').click();
   await page.getByRole('link', { name: 'Land' }).click();
   await expect(page).toHaveURL(/land-units$/);
+});
+
+test('he answers when he is talked to', async ({ page }) => {
+  await say(box(page), 'timi ko hau?');
+  await expect(line(page)).toContainText('Badda');
+  await expect(page.locator('.picks button')).toHaveCount(0);
+  await say(next(page), 'what can you do?');
+  await expect(page.locator('.picks button').first()).toBeVisible();
+  await say(next(page), '1200 ma 13% jod');
+  await expect(page.locator('.answer')).toContainText('1,356');
 });

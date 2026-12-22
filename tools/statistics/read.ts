@@ -18,7 +18,7 @@ const WORDS: [Task, RegExp][] = [
 const FILLER = /(?<![\p{L}\p{M}])(oi+|badda|of|the|ko|lai|ma|find|what|is|calculate|nikala|nikal|gara|gar|garde|kati|ho|hunchha|huncha|ta|na|yaar|please|hajur|and|ra|jana|for|people|population|how|many|much|from|को|का|कति|हो|निकाल|गर|हजुर|र)(?![\p{L}\p{M}])/gu;
 
 /** Words that belong to statistics and nothing else Badda does. */
-const SURE = /anova|regression|correlation|cronbach|\brii\b|likert|chi[- ]?squared?|t[- ]?test|mann[- ]whitney|kruskal|wilcoxon|friedman|repeated[- ]measures?|odds ratio|\blogit\b|median|standard deviation|sample size|binomial|poisson|statistics|तथ्याङ्क|मध्यिका/;
+const SURE = /\bvisuali[sz]e\b.*\b(data|dataset|numbers?|csv|survey|results?)\b|anova|regression|correlation|cronbach|\brii\b|likert|chi[- ]?squared?|t[- ]?test|mann[- ]whitney|kruskal|wilcoxon|friedman|repeated[- ]measures?|odds ratio|\blogit\b|median|standard deviation|sample size|binomial|poisson|statistics|तथ्याङ्क|मध्यिका/;
 export const isStatistics = (raw: string) => SURE.test(raw.normalize('NFC').toLowerCase());
 
 export const taskOf = (raw: string): Task | undefined => { const text = raw.normalize('NFC').toLowerCase(); return WORDS.find(([, w]) => w.test(text))?.[0]; };

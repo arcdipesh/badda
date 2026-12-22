@@ -66,13 +66,13 @@ function StripOf({ tool }: { tool: ToolManifest }) {
 
 function Home() {
   return (
-    <>
+    <div class="home">
+      {app.tools.filter((tool) => tool.strip).map((tool) => <StripOf key={tool.id} tool={tool} />)}
       <header class="hello">
-        <h1><Line /></h1>
         <Badda />
+        <h1><Line /></h1>
         <Box />
       </header>
-      {app.tools.filter((tool) => tool.strip).map((tool) => <StripOf key={tool.id} tool={tool} />)}
       {/* The box is the way in. This is for looking around. */}
       <details class="all">
         <summary>{t(T.allTools)}</summary>
@@ -82,7 +82,7 @@ function Home() {
           ))}
         </ul>
       </details>
-    </>
+    </div>
   );
 }
 

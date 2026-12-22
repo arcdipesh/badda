@@ -16,3 +16,13 @@ test("today's Nepali date and a ticking clock open the calendar", async ({ page 
   await strip.click();
   await expect(page).toHaveURL(/#\/t\/dates$/);
 });
+
+test('the date is at the top and the box is in the middle of the screen', async ({ page }) => {
+  await page.goto('/');
+  const [strip, form] = [(await page.locator('.strip').boundingBox())!, (await page.locator('.box form').boundingBox())!], { height } = page.viewportSize()!;
+  expect(strip.y).toBeLessThan(40);
+  expect(strip.y + strip.height).toBeLessThan((await page.locator('.hello .mascot').boundingBox())!.y);
+  const middle = (form.y + form.height / 2) / height;
+  expect(middle).toBeGreaterThan(0.38);
+  expect(middle).toBeLessThan(0.62);
+});

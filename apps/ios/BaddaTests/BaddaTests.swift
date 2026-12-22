@@ -14,9 +14,9 @@ final class BaddaTests: XCTestCase {
         try await page.web.callAsyncJavaScript(script, contentWorld: .page)
     }
 
-    /// Waits for something to be true on the page, for up to 30 seconds.
+    /// Waits for something to be true on the page, for up to a minute: the Macs that run this are slow.
     private func until(_ condition: String, _ why: String) async throws {
-        for _ in 0..<120 {
+        for _ in 0..<240 {
             if try await run("return !!(\(condition))") as? Bool == true { return }
             try await Task.sleep(for: .milliseconds(250))
         }
@@ -71,7 +71,8 @@ final class BaddaTests: XCTestCase {
         page.open([file])
         try await until("document.querySelector('.names')?.textContent.includes('मेरो photo.jpg')", "the file did not arrive")
         _ = try await run("[...document.querySelectorAll('.picks button')].find((b) => b.textContent.includes('Photo')).click()")
-        try await until("document.querySelector('main .field input')", "the photo tool did not open")
+        // The first pass has no limit. "Apply again" stays off until it is done.
+        try await until("document.querySelector('main figure img')", "the photo tool did not finish")
         _ = try await run("""
             const limit = [...document.querySelectorAll('.field')].find((f) => f.textContent.includes('Size limit in KB')).querySelector('input');
             limit.value = '40';

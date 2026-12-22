@@ -4,7 +4,7 @@
 
 | Choice | Why | Instead of |
 | --- | --- | --- |
-| About 250 lines of Swift around `WKWebView` | Nothing to keep up to date but Apple's own parts | Capacitor 9: a second toolchain, Node 24, and plugins for things iOS does already |
+| About 200 lines of Swift around `WKWebView` | Nothing to keep up to date but Apple's own parts | Capacitor 9: a second toolchain, Node 24, and plugins for things iOS does already |
 | The built site is inside the app, at `badda://app/` | Works offline at once, does not wait for badda.org, and stands a better chance in review | A frame around the live site, as on Android |
 | Made with XcodeGen from `project.yml` | A project file that people can read and merge | Committing an Xcode project |
 | Tested inside a simulator by GitHub, on an Intel Mac because the others were fully booked | We have no Mac | Hoping |

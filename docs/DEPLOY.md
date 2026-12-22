@@ -1,6 +1,6 @@
 # Deploy
 
-Badda is a folder of static files on Cloudflare Pages, with one small function for share links and feedback. No keys are stored in this repository.
+Badda is a folder of static files on Cloudflare Pages, with one small function for share links, feedback and keeping someone's devices the same. No keys are stored in this repository.
 
 1. In the Cloudflare dashboard, create a Pages project and connect `arcdipesh/badda`.
 2. Set the build command to `pnpm build` and the output folder to `apps/web/dist`. Leave the root folder empty, so that `functions/` is found.
@@ -11,7 +11,7 @@ After that, every push to `main` updates the site and every pull request gets it
 
 ## 5. Switch on share links and feedback
 
-Both stay hidden (feedback goes to GitHub) until this is done.
+Share links and "Your other devices" stay hidden, and feedback goes to GitHub, until this is done.
 
 1. Under Storage & databases, open KV and create a namespace called `badda`.
 2. In the Pages project, under Settings, Bindings, add a KV namespace binding. The variable name must be `BADDA`.

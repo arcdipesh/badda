@@ -27,7 +27,7 @@ export const register = signal<Register>('friendly');
 /** The page on show, from the part of the address after #. */
 export const path = signal(location.hash.slice(1) || '/');
 /** What Badda says when a page opens by its address and not by a request. */
-const opening = (at: string) => (at.startsWith('/t/') ? 'open' : at === '/feedback' ? 'feedback-ask' : at === '/open' ? 'files-none' : 'greeting');
+const opening = (at: string) => (at.startsWith('/t/') ? 'open' : at === '/feedback' ? 'feedback-ask' : at === '/open' ? 'files-none' : at.startsWith('/sync') ? 'sync-ask' : 'greeting');
 export const line = signal<{ key: string; values?: Record<string, string> }>({ key: opening(path.value) });
 export const spoken = computed(() => reply(replies, line.value.key, register.value, lang.value, line.value.values));
 export const mood = computed(() => (replies as ReplyBank)[line.value.key]!.mood as Mood);

@@ -7,6 +7,8 @@ import { registerSW } from 'virtual:pwa-register';
 import { Badda, Line, Wordmark } from './badda';
 import { Feedback } from './feedback';
 import { InstallHelp } from './install';
+import * as keep from './keep';
+import { SyncPage } from './sync';
 import { SpeakButton, SpeakPanel, stopListening } from './speak';
 import * as app from './state';
 import { T } from './strings';
@@ -36,6 +38,7 @@ export function App() {
           : path === '/history' ? <History />
           : path === '/settings' ? <Settings />
           : path === '/open' ? <Opened />
+          : path === '/sync' || path.startsWith('/sync/') ? <><Title back>{t(T.sync)}</Title><SyncPage key={path} code={path.slice(6)} /></>
           : path === '/feedback' ? <><Title back>{t(T.feedback)}</Title><Feedback /></>
           : tool ? <ToolPage key={tool.id + link} tool={tool} link={link} />
           : <><h1>{t(T.missing)}</h1><p><a href="#/">{t(T.home)}</a></p></>}
@@ -197,6 +200,13 @@ function Settings() {
           </select>
         </label>
       </div>
+      {platform.server && (
+        <>
+          <h2>{t(T.sync)}</h2>
+          <p>{t(T.syncWhat)}</p>
+          <div class="actions"><a class="button" href="#/sync"><SyncIcon />{t(T.sync)}: {t(keep.kept.value ? T.syncOnShort : T.syncOff)}</a></div>
+        </>
+      )}
       <h2>{t(T.install)}</h2>
       {platform.device.standalone ? <p>{t(T.installed)}</p>
         : canInstall.value ? <div class="actions"><button class="main" onClick={() => canInstall.value?.()}><InstallIcon />{t(T.install)}</button></div>

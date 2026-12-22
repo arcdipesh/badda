@@ -388,5 +388,53 @@
     "casual": { "en": "Aiya, pugena ni!", "ne": "ऐया, पुगेन नि!" },
     "friendly": { "en": "You missed your call this time.", "ne": "यो चोटि पुगेन।" },
     "formal": { "en": "You missed your call this time.", "ne": "यसपालि पुगेन।" }
+  },
+  "sync-ask": {
+    "mood": "explaining",
+    "casual": { "en": "Phone ra laptop duitai ma eutai kura rakhne?", "ne": "फोन र ल्यापटप दुवैमा एउटै कुरा राख्ने?" },
+    "friendly": { "en": "Keep your lists the same on all your devices.", "ne": "सबै डिभाइसमा उही सूची राख।" },
+    "formal": { "en": "Your lists can stay the same on all your devices.", "ne": "हजुरका सबै डिभाइसमा उही सूची रहन सक्छ।" }
+  },
+  "sync-on": {
+    "mood": "done",
+    "casual": { "en": "La, suru bhayo! Aba arko device thapa.", "ne": "ल, सुरु भयो! अब अर्को डिभाइस थप।" },
+    "friendly": { "en": "It's on. Now add your other device.", "ne": "सुरु भयो। अब अर्को डिभाइस थप।" },
+    "formal": { "en": "It is on. Please add your other device now.", "ne": "सुरु भयो। अब अर्को डिभाइस थप्नुहोस्।" }
+  },
+  "sync-done": {
+    "mood": "done",
+    "casual": { "en": "La, sabai milyo!", "ne": "ल, सबै मिल्यो!" },
+    "friendly": { "en": "Everything is the same now.", "ne": "सबै मिल्यो।" },
+    "formal": { "en": "Everything is the same now.", "ne": "सबै मिलाइदिएँ।" }
+  },
+  "sync-none": {
+    "mood": "not-sure",
+    "casual": { "en": "Yo code ko kehi bhetina. Feri hera ta.", "ne": "यो कोडको केही भेटिनँ। फेरि हेर त।" },
+    "friendly": { "en": "I found nothing for that code. Check it once more.", "ne": "यो कोडको केही भेटिनँ। फेरि एक पटक हेर।" },
+    "formal": { "en": "I found nothing for that code. Please check it once more.", "ne": "यो कोडको केही भेटिएन। कृपया फेरि एक पटक हेर्नुहोस्।" }
+  },
+  "sync-ended": {
+    "mood": "sorry",
+    "casual": { "en": "Yo ta banda bhaisakyo yaar.", "ne": "यो त बन्द भइसक्यो यार।" },
+    "friendly": { "en": "This was stopped on another device.", "ne": "यो अर्को डिभाइसबाट बन्द गरिएको छ।" },
+    "formal": { "en": "This was stopped on another device.", "ne": "यो अर्को डिभाइसबाट बन्द गरिएको छ।" }
+  },
+  "sync-failed": {
+    "mood": "sorry",
+    "casual": { "en": "Ahile milena. Ek chin pachhi hera.", "ne": "अहिले मिलेन। एक छिनपछि हेर।" },
+    "friendly": { "en": "That didn't work. Try again in a while.", "ne": "अहिले मिलेन। एक छिनपछि फेरि हेर।" },
+    "formal": { "en": "That did not work. Please try again in a while.", "ne": "अहिले मिलेन। कृपया एक छिनपछि फेरि हेर्नुहोस्।" }
+  },
+  "sync-off": {
+    "mood": "ready",
+    "casual": { "en": "La, yo device ma banda.", "ne": "ल, यो डिभाइसमा बन्द।" },
+    "friendly": { "en": "Off on this device.", "ne": "यो डिभाइसमा बन्द भयो।" },
+    "formal": { "en": "It is off on this device.", "ne": "यो डिभाइसमा बन्द भयो।" }
+  },
+  "sync-over": {
+    "mood": "done",
+    "casual": { "en": "Metaidiye. Aba pathaudaina.", "ne": "मेटाइदिएँ। अब पठाउँदैन।" },
+    "friendly": { "en": "Deleted. Nothing more is sent.", "ne": "मेटाएँ। अब केही पठाइँदैन।" },
+    "formal": { "en": "The copy is deleted. Nothing more is sent.", "ne": "मेटाइदिएँ। अब केही पठाइँदैन।" }
   }
 }

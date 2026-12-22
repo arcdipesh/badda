@@ -13,7 +13,7 @@ const accept = [...new Set(app.tools.flatMap((tool) => tool.opens ?? []))].map((
 const size = (bytes: number) => (bytes < 1024 * 1024 ? `${Math.max(1, Math.round(bytes / 1024))}\u00a0KB` : `${(bytes / 1024 / 1024).toFixed(1)}\u00a0MB`);
 
 /** Requests that need no file. Pressing one asks it. */
-const WORDS = ['8 aana lai ropani ma', '5000 ko 13% kati'];
+const WORDS = ['mind map banau', '8 aana lai ropani ma', '5000 ko 13% kati'];
 
 function Attached({ file }: { file: File }) {
   // Phones' HEIC photos have no preview in most browsers. Then only the name shows.

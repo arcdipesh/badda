@@ -70,6 +70,14 @@
     {"say": "twenty five times four", "tool": "calculator"}
   ],
   "open": [
+    {"say": "mind map of my thesis: method, data, results", "tool": "board"},
+    {"say": "jagga kinne ko mind map banaideu", "tool": "board"},
+    {"say": "naksa pass ko flowchart banau na", "tool": "board"},
+    {"say": "survey -> design -> build", "tool": "board"},
+    {"say": "timeline: 2081 start, 2082 design, 2083 handover", "tool": "board"},
+    {"say": "घर बनाउने माइन्ड म्याप", "tool": "board"},
+    {"say": "need a whiteboard for ideas", "tool": "board"},
+    {"say": "whiteboard ko photo scan gara", "tool": "scan"},
     {"say": "badda, 8 aana lai ropani ma badaldeu ta", "tool": "land-units"},
     {"say": "oi badda yo photo compress garde ta", "tool": "photo"},
     {"say": "साथी नआएको बेला कलब्रेक खेल्छु", "tool": "callbreak"},
@@ -153,6 +161,7 @@
     {"say": "12 x 5 + 3", "tool": "calculator"}
   ],
   "withFile": [
+    {"say": "badda board ma rakha", "file": "text", "tool": "board"},
     {"say": "yeslai 60 kb ma jhara", "file": "photo", "tool": "photo"},
     {"say": "aba pdf banau", "file": "photo", "tool": "pdf"},
     {"say": "make it a pdf", "file": "photo", "tool": "pdf"},
@@ -178,6 +187,8 @@
     {"say": "unicode ma badla", "file": "text", "tool": "preeti"}
   ],
   "notAboutFile": [
+    {"say": "1200 ma 13% jod", "file": "pdf", "tool": "calculator"},
+    {"say": "mind map of a wedding: food, guests", "file": "pdf", "tool": "board"},
     {"say": "8 aana lai ropani ma", "file": "photo", "tool": "land-units"},
     {"say": "5000 ko 13%", "file": "photo", "tool": "calculator"},
     {"say": "callbreak khelum", "file": "pdf", "tool": "callbreak"},

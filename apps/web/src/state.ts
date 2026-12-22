@@ -1,7 +1,7 @@
 import { computed, effect, signal } from '@preact/signals';
 import {
-  EngineHost, ToolRegistry, WITH_FILE, aboutFile, createCleaner, createRouter, fileKind, reply,
-  type EngineSlot, type QuickAction, type Lang, type Mood, type Register, type ReplyBank, type Slots, type ToolManifest,
+  EngineHost, ToolRegistry, WITH_FILE, aboutFile, createCleaner, createRouter, fileKind, plainlyOther, reply,
+  type EngineSlot, type Hearing, type QuickAction, type Lang, type Mood, type Register, type ReplyBank, type Slots, type ToolManifest,
 } from '@badda/core';
 import { adapters, engineConfig } from '@badda/engines';
 import { createWebPlatform } from '@badda/platform';
@@ -171,13 +171,24 @@ async function secondLook(raw: string): Promise<ToolManifest | null> {
   }
 }
 
+/** A tool that people work in for a while hears the next sentence first. */
+let hearing: Hearing | null = null;
+export const hear = (listener: Hearing | null) => void (hearing = listener);
+
 let turn = 0;
 export async function submit(raw: string) {
   if (!raw.trim()) return;
-  const mine = ++turn, files = desk.value, fit = able(files);
+  const mine = ++turn;
+  if (hearing && await hearing(raw)) {
+    if (mine !== turn) return;
+    asked.value = raw.trim();
+    return;
+  }
+  if (mine !== turn) return;
+  const files = desk.value, fit = able(files);
   // With files in the box, the tools that can open them get the first chance.
   // "Make this smaller" says nothing about what "this" is. The file in the box does.
-  const first = fit.length ? await createRouter(engines, clean, fit, WITH_FILE)(aboutFile(raw, fileKind(files[0]!)!)) : null;
+  const first = fit.length && !plainlyOther(clean(raw), tools, fit) ? await createRouter(engines, clean, fit, WITH_FILE)(aboutFile(raw, fileKind(files[0]!)!)) : null;
   const route = first?.kind === 'open' ? first : await ask(raw);
   if (mine !== turn) return;
   register.value = route.query.register;

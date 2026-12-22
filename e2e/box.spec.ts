@@ -98,7 +98,7 @@ test('a file dropped on a tool starts there, and a mix no tool takes is explaine
   await give(page, 'drop', photo());
   await expect(page.locator('figure img')).toBeVisible();
   await page.goto('/#/');
-  await give(page, 'drop', photo(), ['x.csv', 'text/csv', Buffer.from('a\n1')]);
+  await give(page, 'drop', ['x.pdf', 'application/pdf', Buffer.from('%PDF-1.4')], ['x.csv', 'text/csv', Buffer.from('a\n1')]);
   await expect(page.locator('.problem')).toContainText('no tool that opens these files together');
 });
 

@@ -1,6 +1,6 @@
 # Status
 
-Last updated 22 Dec 2026, version 2026.12.33. Current step: the site is live at https://badda.dipesh-air.workers.dev. Next: try the box with real people, and connect badda.org.
+Last updated 23 Dec 2026, version 2026.12.34. Current step: the site is live at https://badda.dipesh-air.workers.dev. Next: try the box with real people, and connect badda.org.
 
 | Plan | State | Left to do |
 | --- | --- | --- |
@@ -20,12 +20,14 @@ Last updated 22 Dec 2026, version 2026.12.33. Current step: the site is live at 
 | R3 Research papers | Built | Try it on the live site; before launch, a free OpenAlex key behind a small Cloudflare function, or our own index (see [decision 0008](decisions/0008-papers.md)) |
 | Speaking to Badda | Built (not in the first plan) | Try it on real phones, in Nepali and English, in a noisy room |
 | Nepali typing | Built (not in the first plan) | Real chat messages; someone who writes Nepali well to read the verb forms in `translit/forms.ts` |
+| Badda Board | Built, 2D | Try it with fingers on a real phone; 3D; boards on other devices (see [decision 0024](decisions/0024-badda-board.md)) |
 | R4 Play Store app, launch | App project built on GitHub for every change. Store text and pictures drafted | Live site, developer account, signing key, 12 testers for 14 days: see [PLAY.md](PLAY.md) |
 | iPhone app | Built and tested in a simulator by GitHub | A real iPhone, an Apple account and a licence question: see [IOS.md](IOS.md) |
 | Brand | Mascot, logo, icons and calmer grey and pastel screens in place | Nepali wordmark; check the look on real phones |
 
 ## What works today
 
+- **Badda Board:** mind maps, flowcharts, timelines and groups, made by talking or by hand. Pipes have meanings, so it can say what comes first and what waits for what. Takes photos, CSV and indented text; saves a picture or a list
 - **Scan:** finds the page, straightens it, cleans it up, and joins pages into one A4 PDF
 - **Type Nepali:** romanized words to Nepali letters, offline, with other spellings one tap away
 - **Preeti and Unicode:** old Preeti text to Unicode and back; it works out which way by itself
@@ -67,8 +69,9 @@ Last updated 22 Dec 2026, version 2026.12.33. Current step: the site is live at 
 - Matrices go up to 5 × 5, numbers only. Eigenvalues up to 3 × 3, with vectors when the value is a whole number or a fraction.
 - Algebra gives real answers for one letter at a time, plus sets of straight-line equations. No differential equations or inequalities yet.
 - On 875 problems marked by SymPy, algebra got all of them. On 63 textbook integrals it had not seen before, it could not do 5, such as √(tan x), and said so.
+- A board stays on the device it was made on. It takes at most 200 rows of a table. Badda draws what people tell him; he does not think up what goes on a mind map.
 - Statistics reads CSV and pasted cells, not Excel files. It draws at most 400 dots a group and 1,500 in a scatter, but always counts every value.
-- No repeated-measures or two-way ANOVA, logistic regression or factor analysis yet.
+- No factor analysis yet.
 - Paper search needs the internet every time. OpenAlex allows about 100 searches a day for each internet address without a key, and one Badda search uses up to two. Phones on one network often share an address. When it runs out, Badda goes on with Crossref and says so.
 - Papers with no DOI that only sit in a university library, such as many Nepali theses, are often in neither catalogue.
 - APA citations are plain text, without italics.

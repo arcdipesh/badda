@@ -1,5 +1,8 @@
 {
   "words": {
+    "board": ["whiteboard", "बोर्ड", "canvas"],
+    "mindmap": ["mindmaps", "माइन्डम्याप"],
+    "flowchart": ["flowcharts", "फ्लोचार्ट"],
     "file": ["files", "phail", "फाइल"],
     "share": ["sharing", "pathau", "pathauna", "pathaune", "pathaunu", "pathaideu", "send", "सेयर", "पठाउ"],
     "link": ["links", "लिङ्क", "लिंक"],

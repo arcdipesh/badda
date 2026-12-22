@@ -92,9 +92,16 @@ export interface ToolViewProps {
   lang: Lang;
   /** Hands back what the tool made, so that the next request ("now make it a PDF") is about that. */
   made?: (files: File[]) => void;
+  /**
+   * For tools people work in for a while, such as the board: the next sentences come here first.
+   * Answer false when a sentence is not about this tool, and Badda handles it as usual.
+   */
+  hear?: (listener: Hearing | null) => void;
   /** Ask Badda to say a line from data/replies.json. */
   say: (key: string, values?: Record<string, string>) => void;
 }
+
+export type Hearing = (raw: string) => boolean | Promise<boolean>;
 
 /* ---------- 2. Engine ---------- */
 
@@ -509,6 +516,13 @@ export interface Platform {
   settings: {
     get(key: string): string | undefined;
     set(key: string, value: string): void;
+  };
+  /** Bigger things kept on this device, such as boards and their photos. Every call can fail, as in private browsing. */
+  shelf: {
+    get(key: string): Promise<unknown>;
+    put(key: string, value: unknown): Promise<void>;
+    /** Removes everything whose key starts with this. */
+    drop(start: string): Promise<void>;
   };
   install: {
     /** Null when the browser has not offered an install prompt. */

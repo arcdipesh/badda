@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { EngineHost, ToolRegistry, WITH_FILE, aboutFile, createCleaner, createRouter, joinNumbers, numbersFromWords, type EngineConfig, type FileKind } from '@badda/core';
+import { EngineHost, ToolRegistry, WITH_FILE, aboutFile, createCleaner, createRouter, joinNumbers, numbersFromWords, plainlyOther, type EngineConfig, type FileKind } from '@badda/core';
 import { adapters, engineConfig } from '@badda/engines';
 import lexicon from '../data/lexicon.json';
 import heldOut from '../data/routing-tests.json';
@@ -33,7 +33,9 @@ for (const engine of adapters.filter((a) => a.slot === 'intent')) {
     });
     // With a file in the box, "this" is that file, and the tools that open it are asked first.
     const withFile = async (say: string, kind: FileKind) => {
-      const fit = tools.filter((t) => t.opens?.includes(kind)), first = await createRouter(new EngineHost(adapters, config, phone), clean, fit, WITH_FILE)(aboutFile(say, kind));
+      const fit = tools.filter((t) => t.opens?.includes(kind));
+      if (plainlyOther(clean(say), tools, fit)) return route(say);
+      const first = await createRouter(new EngineHost(adapters, config, phone), clean, fit, WITH_FILE)(aboutFile(say, kind));
       return first.kind === 'open' ? first : route(say);
     };
     it.each([...heldOut.withFile, ...heldOut.notAboutFile])('with a $file: $say', async ({ say, file, tool }) => {

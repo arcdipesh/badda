@@ -1,0 +1,84 @@
+/* The board gets the whole width, and everything else on the page makes room for it. */
+main:has(.canvas) { max-width: none; }
+main:has(.canvas) .says { grid-template-columns: 4.5rem 1fr; gap: .6rem; margin: 0 0 .5rem; }
+main:has(.canvas) .says .mascot { width: 4.4rem; margin: 0; }
+main:has(.canvas) .says .line { font-size: 1.125rem; line-height: 1.3; }
+main:has(.canvas) :is(.asked, .missed) { display: none; }
+main:has(.canvas) .title { padding-top: max(.35rem, env(safe-area-inset-top)); }
+main:has(.canvas) .box { max-width: 44rem; margin: .75rem auto 0; }
+
+.canvas {
+  --plain: color-mix(in srgb, var(--edge) 15%, var(--card)); --pipe: color-mix(in srgb, var(--mark) 22%, var(--card)); --pipe-wall: color-mix(in srgb, var(--mark) 58%, var(--edge)); --pipe-shine: rgb(255 255 255 / .75); --shine: rgb(255 255 255 / .95);
+  position: relative; height: max(19rem, calc(100dvh - 22.6rem - env(safe-area-inset-bottom))); overflow: hidden; border: 1px solid var(--rule); border-radius: 22px; background: var(--card); touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; cursor: grab;
+}
+.canvas:active { cursor: grabbing; }
+.world { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-origin: 0 0; }
+.world > svg { position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: visible; }
+.pipe path { fill: none; stroke-linecap: butt; }
+.pipe .wall { stroke: var(--pipe-wall); stroke-width: 14; }
+.pipe .fluid { stroke: var(--pipe); stroke-width: 10; }
+.pipe .light { stroke: var(--pipe-shine); stroke-width: 3; }
+.pipe .rings { stroke: var(--pipe-wall); stroke-width: 22; }
+.pipe .way { stroke: var(--ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.pipe .touch { stroke: transparent; stroke-width: 40; cursor: pointer; }
+.pipe.picked .wall, .pipe.picked .rings { stroke: var(--accent); }
+.pipe .runs { stroke: var(--accent); stroke-width: 6; stroke-dasharray: 3 17; stroke-linecap: round; animation: runs .9s linear infinite; }
+@keyframes runs { to { stroke-dashoffset: -20; } }
+.pipe text { fill: var(--ink); font: 600 16px 'Mukta', sans-serif; text-anchor: middle; dominant-baseline: central; }
+.pipe rect { fill: var(--card); stroke: var(--pipe-wall); stroke-width: 1.5; }
+
+.thing { --soft: var(--plain); --strong: var(--edge); position: absolute; left: 0; top: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 6px; color: var(--ink); font: 600 20px/1.32 'Mukta', sans-serif; text-align: center; overflow-wrap: anywhere; cursor: grab; }
+.thing.sky { --soft: var(--sky); --strong: var(--sky-strong); }
+.thing.sage { --soft: var(--sage); --strong: var(--sage-strong); }
+.thing.rose { --soft: var(--rose); --strong: var(--rose-strong); }
+.thing > span { max-width: 100%; white-space: pre-wrap; }
+/* Glass: light at the top left, colour gathered towards the rim, and the board showing through. */
+.thing.bubble { padding: 0 9%; border: 1.5px solid color-mix(in srgb, var(--strong) 62%, transparent); border-radius: 50%; background: radial-gradient(ellipse 46% 36% at 32% 20%, var(--shine), transparent), radial-gradient(ellipse at 50% 46%, color-mix(in srgb, var(--soft) 45%, transparent) 40%, var(--soft) 72%); box-shadow: inset 0 -7px 16px -7px color-mix(in srgb, var(--strong) 38%, transparent), 0 3px 10px -5px color-mix(in srgb, var(--strong) 55%, transparent); }
+.thing.step { border: 1.5px solid var(--strong); border-radius: 18px; background: var(--soft); }
+.thing.card { align-items: stretch; justify-content: flex-start; padding: 12px 15px; border: 1px solid var(--edge); border-top: 6px solid var(--strong); border-radius: 12px; background: var(--card); width: auto; height: auto; display: flex; text-align: left; }
+.thing.card small { font-size: 17px; font-weight: 400; line-height: 1.4; }
+.thing.card small b { color: var(--quiet); font-weight: 400; }
+.thing.choice { padding: 0 20%; }
+.thing.choice svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.thing.choice polygon { fill: var(--soft); stroke: var(--strong); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.thing.choice > span { position: relative; }
+.thing.picture { padding: 0; border: 1.5px solid var(--edge); border-radius: 16px; background: var(--page); overflow: hidden; }
+.thing.picture img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.thing.frame { align-items: flex-start; justify-content: flex-start; padding: 11px 20px; border: 1.5px solid color-mix(in srgb, var(--strong) 70%, transparent); border-radius: 26px; background: color-mix(in srgb, var(--soft) 50%, transparent); font: 600 21px/1.3 var(--heading); text-align: left; }
+.thing.picked { outline: 3px solid var(--accent); outline-offset: 3px; }
+.thing textarea { position: relative; width: 100%; height: 100%; padding: 0; border: 0; outline: 0; resize: none; background: none; color: inherit; font: inherit; text-align: inherit; user-select: text; -webkit-user-select: text; field-sizing: content; max-height: 100%; min-height: 1.4em; }
+.thing.frame textarea { height: 1.6em; }
+/* An answer: what counts stays, the rest steps back. */
+.answering :is(.thing, .pipe):not(.lit) { opacity: .22; }
+.handle { position: absolute; width: 44px; height: 44px; margin: -22px 0 0 -22px; padding: 0; border: 0; border-radius: 50%; background: radial-gradient(circle, var(--accent) 0 8px, var(--card) 8.5px 11px, transparent 11.5px); cursor: crosshair; touch-action: none; }
+.handle.size { background: linear-gradient(135deg, transparent 50%, var(--accent) 50%) center / 14px 14px no-repeat; cursor: nwse-resize; }
+.reaching { stroke: var(--accent); stroke-width: 6; stroke-dasharray: 3 14; stroke-linecap: round; }
+
+.canvas .bar { position: absolute; z-index: 1; display: flex; gap: 2px; padding: 3px; border: 1px solid var(--rule); border-radius: 18px; background: var(--card); box-shadow: 0 2px 10px -4px rgb(0 0 0 / .3); cursor: default; }
+.canvas .bar.top { top: 8px; right: 8px; }
+.canvas .bar.first { top: 8px; left: 8px; }
+.canvas .bar.under { bottom: 8px; left: 50%; max-width: calc(100% - 16px); overflow-x: auto; transform: translateX(-50%); }
+.bar button, .bar select { flex: none; display: flex; align-items: center; justify-content: center; gap: .4rem; min-width: 44px; height: 44px; padding: 0 .5rem; border: 0; border-radius: 14px; background: none; color: var(--ink); font: 600 1rem/1 'Mukta', sans-serif; cursor: pointer; }
+.bar button:hover:enabled { background: var(--sky); }
+.bar button:disabled { opacity: .35; cursor: default; }
+.bar [aria-pressed='true'] { background: var(--sky); color: var(--sky-strong); }
+.bar .away { color: var(--rose-strong); }
+.bar select { max-width: 12rem; }
+.start { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .75rem; padding: 4rem 1rem 1rem; text-align: center; pointer-events: none; }
+.start p { max-width: 24rem; margin: 0; color: var(--quiet); }
+.start .chips { justify-content: center; margin: 0; pointer-events: auto; }
+.telling { position: absolute; z-index: 1; left: 8px; right: 8px; bottom: 8px; display: flex; align-items: center; justify-content: space-between; gap: .75rem; max-height: 40%; margin: 0; max-width: none; padding: .5rem .9rem; overflow-y: auto; border: 1px solid var(--rule); border-radius: 18px; background: var(--card); box-shadow: 0 2px 10px -4px rgb(0 0 0 / .3); font-weight: 600; touch-action: pan-x; cursor: default; }
+.names { display: flex; gap: 6px; min-width: 0; overflow-x: auto; }
+.names > span { flex: none; padding: .1rem .7rem; border-radius: 1rem; background: var(--sky); color: var(--sky-strong); }
+.names.line > span:not(:last-child)::after { content: ' →'; }
+.telling button { flex: none; min-height: 40px; min-width: 2.5rem; padding: 0; border: 0; background: none; color: var(--accent); font: inherit; text-decoration: underline; cursor: pointer; }
+.board-row { display: flex; gap: 8px; margin: .6rem 0 0; overflow-x: auto; }
+.board-row :is(button, select) { flex: none; display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; padding: .3rem .95rem; border: 1px solid var(--edge); border-radius: 22px; background: var(--card); color: var(--ink); font: 600 .975rem/1.2 'Mukta', sans-serif; cursor: pointer; }
+.board-row select { max-width: 13rem; text-overflow: ellipsis; }
+.outline { margin: .5rem 0; padding: 0; list-style: none; }
+.outline li { padding: .2rem 0; }
+@media (min-width: 60rem) { .canvas { height: max(22rem, calc(100dvh - 18.5rem)); } }
+@media (prefers-reduced-motion: reduce) { .pipe .runs { animation: none; } .canvas { --still: 1; } }
+/* In the dark, glass catches less light. */
+:root[data-theme='dark'] .canvas { --shine: rgb(255 255 255 / .2); --pipe-shine: rgb(255 255 255 / .3); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme='light']) .canvas { --shine: rgb(255 255 255 / .2); --pipe-shine: rgb(255 255 255 / .3); } }

@@ -1,5 +1,6 @@
 import type { Capability, DeviceInfo, Platform } from '@badda/core';
 import { watchOpened } from './opened';
+import { createShelf } from './shelf';
 import { createListen } from './speech';
 
 interface InstallEvent extends Event {
@@ -107,6 +108,7 @@ export function createWebPlatform({ server = false, helper = false }: { server?:
         }
       },
     },
+    shelf: createShelf(),
     install: {
       prompt: () => {
         const event = installEvent;

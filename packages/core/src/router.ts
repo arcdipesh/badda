@@ -37,3 +37,10 @@ export function createRouter(engines: EngineRunner, clean: Cleaner, tools: ToolM
     return { kind: 'choose', tools: matches.map((m) => byId.get(m.toolId)!), query };
   };
 }
+
+/** With a file in the box, "1200 ma 13% jod" is still a sum. True when a tool that cannot open the file is certain from the shape of the words alone. */
+export function plainlyOther(query: CleanQuery, tools: ToolManifest[], fit: ToolManifest[]): boolean {
+  const best = (list: ToolManifest[]) => Math.max(0, ...list.map((t) => t.claims?.(query) ?? 0));
+  const other = best(tools.filter((t) => !fit.includes(t)));
+  return other >= 0.9 && other > best(fit);
+}

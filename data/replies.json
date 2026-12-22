@@ -454,5 +454,167 @@
     "casual": { "en": "Yo khalko file ta malai aaudaina. Photo, PDF, CSV ki text deu na.", "ne": "यो खालको फाइल त मलाई आउँदैन। फोटो, PDF, CSV कि टेक्स्ट देऊ न।" },
     "friendly": { "en": "I can't open that kind. Give me photos, PDF, CSV or text.", "ne": "यो खालको फाइल खोल्न आउँदैन। फोटो, PDF, CSV वा टेक्स्ट देऊ।" },
     "formal": { "en": "I cannot open that kind of file. Please use photos, PDF, CSV or text.", "ne": "यो खालको फाइल खोल्न सकिनँ। फोटो, PDF, CSV वा टेक्स्ट दिनुहोस्।" }
+  },
+  "board-empty": {
+    "mood": "explaining",
+    "casual": { "en": "La, bhana, ke barema banaune?", "ne": "ल भन, केबारे बनाउने?" },
+    "friendly": { "en": "What is this one about?", "ne": "यो केबारे हो?" },
+    "formal": { "en": "What would you like this board to be about?", "ne": "यो बोर्ड केबारे बनाऊँ?" }
+  },
+  "board-open": {
+    "mood": "ready",
+    "casual": { "en": "Yo rahyo timro board.", "ne": "यो रह्यो तिम्रो बोर्ड।" },
+    "friendly": { "en": "Here is your board. What next?", "ne": "यो रह्यो तिम्रो बोर्ड। अब के गरौँ?" },
+    "formal": { "en": "Here is your board. What shall I do next?", "ne": "यो रह्यो तपाईंको बोर्ड। अब के गरौँ?" }
+  },
+  "board-more": {
+    "mood": "explaining",
+    "casual": { "en": "Bich ma rakhiyo. Waripari ke ke? Comma le chhutyayera lekha.", "ne": "बीचमा राखेँ। वरिपरि के के? अल्पविरामले छुट्याएर लेख।" },
+    "friendly": { "en": "That's in the middle. What goes around it? Write names with commas.", "ne": "बीचमा राखेँ। वरिपरि के के राखौँ? अल्पविरामले छुट्याएर लेख।" },
+    "formal": { "en": "That is in the middle. What should go around it? Please write names with commas.", "ne": "बीचमा राखेँ। वरिपरि के के राखौँ? कृपया अल्पविरामले छुट्याएर लेख्नुहोस्।" }
+  },
+  "board-made": {
+    "mood": "done",
+    "casual": { "en": "La, {count} ota rakhidiye.", "ne": "ल, {count} वटा राखिदिएँ।" },
+    "friendly": { "en": "Done, {count} things on the board.", "ne": "बन्यो, बोर्डमा {count} वटा कुरा छन्।" },
+    "formal": { "en": "Done. There are {count} things on the board.", "ne": "तयार भयो। बोर्डमा {count} वटा कुरा छन्।" }
+  },
+  "board-added": {
+    "mood": "done",
+    "casual": { "en": "Thapidiye.", "ne": "थपिदिएँ।" },
+    "friendly": { "en": "Added.", "ne": "थपेँ।" },
+    "formal": { "en": "I have added it.", "ne": "थपिदिएँ।" }
+  },
+  "board-name": {
+    "mood": "ready",
+    "casual": { "en": "Naam lekha na.", "ne": "नाम लेख न।" },
+    "friendly": { "en": "Type its name.", "ne": "यसको नाम लेख।" },
+    "formal": { "en": "Please type its name.", "ne": "कृपया यसको नाम लेख्नुहोस्।" }
+  },
+  "board-joined": {
+    "mood": "done",
+    "casual": { "en": "Jodidiye.", "ne": "जोडिदिएँ।" },
+    "friendly": { "en": "Connected.", "ne": "जोडेँ।" },
+    "formal": { "en": "They are connected.", "ne": "जोडिदिएँ।" }
+  },
+  "board-laid": {
+    "mood": "done",
+    "casual": { "en": "Milaidiye. Kura uhi ho, rup matra pheriyo.", "ne": "मिलाइदिएँ। कुरा उही हो, रूप मात्र फेरियो।" },
+    "friendly": { "en": "Rearranged. Nothing was lost.", "ne": "मिलाएँ। केही हराएको छैन।" },
+    "formal": { "en": "I have rearranged it. Nothing was lost.", "ne": "मिलाइदिएँ। केही हराएको छैन।" }
+  },
+  "board-removed": {
+    "mood": "done",
+    "casual": { "en": "Hataidiye. Chahiye firta lina milchha.", "ne": "हटाइदिएँ। चाहिए फिर्ता लिन मिल्छ।" },
+    "friendly": { "en": "Removed.", "ne": "हटाएँ।" },
+    "formal": { "en": "It is removed.", "ne": "हटाइदिएँ।" }
+  },
+  "board-named": {
+    "mood": "done",
+    "casual": { "en": "Naam pheridiye.", "ne": "नाम फेरिदिएँ।" },
+    "friendly": { "en": "Renamed.", "ne": "नाम फेरेँ।" },
+    "formal": { "en": "I have renamed it.", "ne": "नाम फेरिदिएँ।" }
+  },
+  "board-coloured": {
+    "mood": "done",
+    "casual": { "en": "Rang lagaidiye.", "ne": "रङ लगाइदिएँ।" },
+    "friendly": { "en": "Coloured.", "ne": "रङ फेरेँ।" },
+    "formal": { "en": "I have changed the colour.", "ne": "रङ फेरिदिएँ।" }
+  },
+  "board-grouped": {
+    "mood": "done",
+    "casual": { "en": "{count} ota samuha ma milaidiye.", "ne": "{count} वटा समूहमा मिलाइदिएँ।" },
+    "friendly": { "en": "Sorted into {count} groups.", "ne": "{count} वटा समूहमा मिलाएँ।" },
+    "formal": { "en": "I have sorted them into {count} groups.", "ne": "{count} वटा समूहमा मिलाइदिएँ।" }
+  },
+  "board-tags": {
+    "mood": "explaining",
+    "casual": { "en": "Kun aadhar ma chhutyaune? Naam ma #saman jasto tag rakha, ani bhana.", "ne": "कुन आधारमा छुट्याउने? नाममा #सामान जस्तो ट्याग राख, अनि भन।" },
+    "friendly": { "en": "I can't see how to sort them. Put a tag such as #materials in the names, then ask again.", "ne": "के आधारमा छुट्याउने थाहा भएन। नाममा #सामान जस्तो ट्याग राखेर फेरि भन।" },
+    "formal": { "en": "I cannot see how to sort them. Please put a tag such as #materials in the names, then ask again.", "ne": "के आधारमा छुट्याउने थाहा भएन। नाममा #सामान जस्तो ट्याग राखेर फेरि भन्नुहोस्।" }
+  },
+  "board-missing": {
+    "mood": "not-sure",
+    "casual": { "en": "\"{name}\" ta board ma bhetina.", "ne": "“{name}” त बोर्डमा भेटिनँ।" },
+    "friendly": { "en": "I can't find “{name}” on the board.", "ne": "बोर्डमा “{name}” भेटिनँ।" },
+    "formal": { "en": "I cannot find “{name}” on the board.", "ne": "बोर्डमा “{name}” भेटिनँ।" }
+  },
+  "board-pick": {
+    "mood": "explaining",
+    "casual": { "en": "Kun kun? Euta chhou, arko lai thichirakha.", "ne": "कुन कुन? एउटा छोऊ, अर्कोलाई थिचिराख।" },
+    "friendly": { "en": "Which ones? Tap one, then press and hold the others. Or say their names.", "ne": "कुन कुन? एउटा छोऊ, अरूलाई थिचिराख। वा नाम भन।" },
+    "formal": { "en": "Which ones? Please tap one, then press and hold the others, or say their names.", "ne": "कुन कुन? एउटा छुनुहोस्, अरूलाई थिचिराख्नुहोस्। वा नाम भन्नुहोस्।" }
+  },
+  "board-loop": {
+    "mood": "not-sure",
+    "casual": { "en": "Ye, yo ta ghumeko ghumyai chha. Kasle pahila suru garne?", "ne": "ए, यो त घुमेको घुम्यै छ। कसले पहिले सुरु गर्ने?" },
+    "friendly": { "en": "These wait for each other in a circle, so none can start.", "ne": "यी एकअर्कालाई पर्खेर घुमिरहेका छन्, त्यसैले कुनै सुरु हुँदैन।" },
+    "formal": { "en": "These wait for each other in a circle, so none of them can start.", "ne": "यी एकअर्कालाई पर्खेर घुमिरहेका छन्, त्यसैले कुनै पनि सुरु हुन सक्दैन।" }
+  },
+  "board-no-loop": {
+    "mood": "done",
+    "casual": { "en": "Ghumeko chhaina, thik chha.", "ne": "घुमेको छैन, ठीक छ।" },
+    "friendly": { "en": "Nothing goes round in a circle.", "ne": "केही पनि घुमेको छैन।" },
+    "formal": { "en": "Nothing goes round in a circle.", "ne": "केही पनि घुमेको छैन।" }
+  },
+  "board-order": {
+    "mood": "explaining",
+    "casual": { "en": "Yo kram ma gara.", "ne": "यो क्रममा गर।" },
+    "friendly": { "en": "Do them in this order.", "ne": "यो क्रममा गर।" },
+    "formal": { "en": "Please do them in this order.", "ne": "यो क्रममा गर्नुहोस्।" }
+  },
+  "board-no-order": {
+    "mood": "explaining",
+    "casual": { "en": "Kram ta bhaneko chhaina. \"Plaster needs wiring\" jasari bhana.", "ne": "क्रम त भनेको छैन। “प्लास्टरको लागि वायरिङ चाहिन्छ” जसरी भन।" },
+    "friendly": { "en": "Nothing says what comes first yet. Try “plaster needs wiring”.", "ne": "पहिले के हुने भनेको छैन। “प्लास्टरको लागि वायरिङ चाहिन्छ” जसरी भन।" },
+    "formal": { "en": "Nothing says what comes first yet. Please try “plaster needs wiring”.", "ne": "पहिले के हुने भनेको छैन। “प्लास्टरको लागि वायरिङ चाहिन्छ” जसरी भन्नुहोस्।" }
+  },
+  "board-nothing": {
+    "mood": "explaining",
+    "casual": { "en": "{name} sanga ta kehi jodeko chhaina.", "ne": "{name} सँग त केही जोडेको छैन।" },
+    "friendly": { "en": "Nothing on the board says that about {name}.", "ne": "{name} बारे बोर्डमा त्यस्तो केही छैन।" },
+    "formal": { "en": "Nothing on the board says that about {name}.", "ne": "{name} बारे बोर्डमा त्यस्तो केही छैन।" }
+  },
+  "board-before": {
+    "mood": "explaining",
+    "casual": { "en": "{name} bhanda pahila yi chahinchhan.", "ne": "{name} भन्दा पहिले यी चाहिन्छन्।" },
+    "friendly": { "en": "Before {name}, these must be done:", "ne": "{name} भन्दा पहिले यी सकिनुपर्छ:" },
+    "formal": { "en": "Before {name}, these must be done:", "ne": "{name} भन्दा पहिले यी सकिनुपर्छ:" }
+  },
+  "board-after": {
+    "mood": "explaining",
+    "casual": { "en": "{name} dhilo bhaye yi sabai dhilo.", "ne": "{name} ढिलो भए यी सबै ढिलो।" },
+    "friendly": { "en": "These wait for {name}:", "ne": "यी {name} लाई पर्खन्छन्:" },
+    "formal": { "en": "These wait for {name}:", "ne": "यी {name} लाई पर्खन्छन्:" }
+  },
+  "board-owner": {
+    "mood": "explaining",
+    "casual": { "en": "{name} yini le herchhan.", "ne": "{name} यिनले हेर्छन्।" },
+    "friendly": { "en": "{name} is looked after by:", "ne": "{name} हेर्ने:" },
+    "formal": { "en": "{name} is looked after by:", "ne": "{name} हेर्ने:" }
+  },
+  "board-near": {
+    "mood": "explaining",
+    "casual": { "en": "{name} sanga yi jodiyeka chhan.", "ne": "{name} सँग यी जोडिएका छन्।" },
+    "friendly": { "en": "Connected to {name}:", "ne": "{name} सँग जोडिएका:" },
+    "formal": { "en": "Connected to {name}:", "ne": "{name} सँग जोडिएका:" }
+  },
+  "board-found": {
+    "mood": "done",
+    "casual": { "en": "Yo rahyo.", "ne": "यो रह्यो।" },
+    "friendly": { "en": "Here it is.", "ne": "यो रह्यो।" },
+    "formal": { "en": "Here it is.", "ne": "यो रह्यो।" }
+  },
+  "board-back": {
+    "mood": "done",
+    "casual": { "en": "Pahila jastai.", "ne": "पहिले जस्तै।" },
+    "friendly": { "en": "Back as it was.", "ne": "पहिले जस्तै भयो।" },
+    "formal": { "en": "It is back as it was.", "ne": "पहिले जस्तै भयो।" }
+  },
+  "board-picture": {
+    "mood": "done",
+    "casual": { "en": "Box ma rakhidiye. Save gara, ki aru ke garne bhana.", "ne": "बक्समा राखिदिएँ। सेभ गर, कि अरू के गर्ने भन।" },
+    "friendly": { "en": "It's in the box below. Save it, or say what to do with it.", "ne": "तलको बक्समा छ। सेभ गर, वा के गर्ने भन।" },
+    "formal": { "en": "It is in the box below. You can save it, or tell me what to do with it.", "ne": "तलको बक्समा छ। सेभ गर्नुहोस्, वा के गर्ने भन्नुहोस्।" }
   }
 }

@@ -21,6 +21,10 @@ const NAMED: Record<string, URL> = {
   'heic/libheif.js': from('libheif-js/libheif-wasm/libheif.js'),
   'heic/libheif.wasm': from('libheif-js/libheif-wasm/libheif.wasm'),
   'heic/LICENSE.txt': from('libheif-js/libheif-wasm/LICENSE'),
+  // The word list is CC BY-SA, so it stays a file of its own, with its licence beside it.
+  'nepali/words.txt': new URL('../../packages/engines/data/nepali/words.txt', import.meta.url),
+  'nepali/chat.txt': new URL('../../packages/engines/data/nepali/chat.txt', import.meta.url),
+  'nepali/LICENSE.txt': new URL('../../packages/engines/data/nepali/LICENSE.txt', import.meta.url),
   'ocr/eng.traineddata.gz': from('@tesseract.js-data/eng/4.0.0_best_int/eng.traineddata.gz'),
   'ocr/nep.traineddata.gz': from('@tesseract.js-data/nep/4.0.0_best_int/nep.traineddata.gz'),
 };
@@ -70,7 +74,7 @@ export default defineConfig({
         maximumFileSizeToCacheInBytes: 3_000_000,
         clientsClaim: true,
         runtimeCaching: [{
-          urlPattern: ({ sameOrigin, url }) => sameOrigin && /^\/(assets|pdfjs|ocr|cutout|heic)\//.test(url.pathname),
+          urlPattern: ({ sameOrigin, url }) => sameOrigin && /^\/(assets|pdfjs|ocr|cutout|heic|nepali)\//.test(url.pathname),
           handler: 'CacheFirst',
           options: { cacheName: 'engines', expiration: { maxEntries: 40 }, cacheableResponse: { statuses: [200] } },
         }],

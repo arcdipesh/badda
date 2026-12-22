@@ -10,6 +10,7 @@ export const engineConfig: EngineConfig = {
   arithmetic: { default: 'exact', fallback: [] },
   algebra: { default: 'steps', fallback: [] },
   stats: { default: 'classic', fallback: [] },
+  translit: { default: 'word-list', fallback: [] },
   papers: { default: 'catalogues', fallback: [] },
   ocr: { default: 'tesseract', fallback: [] },
   cutout: { default: 'u2netp', fallback: [] },

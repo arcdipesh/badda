@@ -79,6 +79,7 @@ export interface EngineIO {
   algebra: { in: AlgebraTask; out: AlgebraAnswer };
   stats: { in: StatsTask; out: StatsAnswer };
   papers: { in: PaperQuery; out: PaperResults };
+  translit: { in: { text: string }; out: TypedPart[] };
   ocr: { in: OcrInput; out: { text: string; /** 0 to 100 */ confidence: number } };
   cutout: { in: { image: ImageData }; out: CutoutMask };
   heic: { in: { file: Blob }; out: ImageData };
@@ -257,6 +258,9 @@ export interface PaperResults {
   sources: { name: string; state: 'ok' | 'busy' | 'failed'; found: number }[];
   more: boolean;
 }
+
+/** A stretch of typed text: spaces and marks as they are, or a romanized word with its Nepali spellings, likeliest first. */
+export type TypedPart = string | { typed: string; choices: string[] };
 
 export type OcrLanguage = 'nep' | 'eng';
 export interface OcrInput {

@@ -273,3 +273,14 @@ input[type='checkbox'] { flex: none; width: 1.375rem; height: 1.375rem; margin: 
 .calendar li { display: flex; gap: .75rem; padding: .35rem 0; }
 .calendar li b { flex: none; min-width: 3.5rem; color: var(--rose-strong); font-variant-numeric: tabular-nums; }
 .calendar p { margin: .5rem .4rem; font-size: .9375rem; }
+
+/* Nepali typing */
+.typing textarea { font: inherit; font-weight: 400; white-space: pre-wrap; }
+.typed { margin: .5rem 0; padding: 1rem 1.1rem; max-width: none; border: 1px solid var(--rule); border-radius: 22px; background: var(--card); font-size: 1.5rem; line-height: 1.75; white-space: pre-wrap; overflow-wrap: anywhere; }
+.typed button { display: inline; padding: 0 1px; border: 0; border-radius: 8px; background: none; color: inherit; font: inherit; cursor: pointer; }
+.typed button:hover { background: var(--sky); }
+.typed button:active:enabled { transform: none; }
+.typed [aria-expanded='true'] { background: var(--sky); color: var(--sky-strong); }
+.spellings { display: flex; flex-wrap: wrap; gap: 8px; margin: .75rem 0; }
+.spellings button { min-height: 48px; padding: .25rem 1.1rem; border: 1px solid var(--edge); border-radius: 16px; background: var(--card); color: inherit; font: 400 1.25rem/1.3 'Mukta', sans-serif; cursor: pointer; }
+.spellings [aria-pressed='true'] { border-color: transparent; background: var(--sky); color: var(--sky-strong); font-weight: 600; }

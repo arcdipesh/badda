@@ -262,5 +262,11 @@
     "casual": { "en": "Bujhina yaar. Feri bhana ki lekha.", "ne": "बुझिनँ यार। फेरि भन कि लेख।" },
     "friendly": { "en": "That didn't work. Try again, or type it.", "ne": "यो भएन। फेरि भन, वा लेख।" },
     "formal": { "en": "That did not work. Please try again, or type your request.", "ne": "यो हुन सकेन। कृपया फेरि भन्नुहोस्, वा लेख्नुहोस्।" }
+  },
+  "copy-failed": {
+    "mood": "sorry",
+    "casual": { "en": "Copy bhayena. Aafai chhanera copy gara.", "ne": "कपी भएन। आफैं छानेर कपी गर।" },
+    "friendly": { "en": "I couldn't copy it. Select the text and copy it yourself.", "ne": "कपी भएन। अक्षर छानेर आफैं कपी गर।" },
+    "formal": { "en": "The text could not be copied. Please select it and copy it.", "ne": "कपी हुन सकेन। कृपया अक्षर छानेर कपी गर्नुहोस्।" }
   }
 }

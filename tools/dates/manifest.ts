@@ -9,7 +9,7 @@ export const manifest: ToolManifest = {
   label: { en: 'Calendar', ne: 'पात्रो' },
   icon: DatesIcon,
   kind: 'numbers',
-  order: 80,
+  order: 15,
   summary: { en: 'A Nepali calendar with public holidays, and BS to AD dates', ne: 'बिदासहितको पात्रो, र वि.सं. र ईस्वी सन्' },
   examples: ['aaja kati gate ho', '2081-05-12 lai AD ma', '2055 baisakh 3', '28 Aug 2024 nepali miti', 'BS to AD', 'nepali date converter', 'nepali calendar', 'patro hera', 'yo mahina ko bida', 'नेपाली पात्रो', 'आजको मिति', 'aaja kun bar'],
   engines: [],

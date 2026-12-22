@@ -1,6 +1,6 @@
 # Status
 
-Last updated 22 Dec 2026, version 2026.12.16. Current step: Phase 1 tools are built except feedback, which needs the live site, so Phase 2 has started.
+Last updated 22 Dec 2026, version 2026.12.17. Current step: Phase 1 tools are built except feedback, which needs the live site, so Phase 2 has started.
 
 | Plan | State | Left to do |
 | --- | --- | --- |
@@ -18,11 +18,13 @@ Last updated 22 Dec 2026, version 2026.12.16. Current step: Phase 1 tools are bu
 | R2 Statistics | Built | Someone who teaches statistics to read the wording, in Nepali above all; try real survey data |
 | R3 Research papers | Built | Try it on the live site; before launch, a free OpenAlex key behind a small Cloudflare function, or our own index (see [decision 0008](decisions/0008-papers.md)) |
 | Speaking to Badda | Built (not in the first plan) | Try it on real phones, in Nepali and English, in a noisy room |
+| Nepali typing | Built (not in the first plan) | Real chat messages; someone who writes Nepali well to read the verb forms in `translit/forms.ts` |
 | Brand | Mascot, logo, icons and calmer grey and pastel screens in place | Nepali wordmark; check the look on real phones |
 
 ## What works today
 
 - **Scan:** finds the page, straightens it, cleans it up, and joins pages into one A4 PDF
+- **Type Nepali:** romanized words to Nepali letters, offline, with other spellings one tap away
 - **Read text:** printed Nepali and English, and QR codes
 - **Remove a background:** clear, white, blue, red or any colour
 - **PDF:** photos to PDF, join, pick pages, make smaller, pages to photos
@@ -44,6 +46,7 @@ Last updated 22 Dec 2026, version 2026.12.16. Current step: Phase 1 tools are bu
 - Background removal downloads about 9 MB the first time. It keeps one main subject and can leave scraps of a busy background.
 - "Make smaller" turns PDF pages into pictures, so their text can no longer be selected.
 - Firefox opens a saved WebP photo in a new tab. Not yet checked by hand whether it also lands in Downloads.
+- Nepali typing is weaker on foreign names and rare words: on 4,092 mixed test words, about half come out right first time. Everyday sentences do much better (see [decision 0010](decisions/0010-nepali-typing.md)).
 - PDFs with a password must be unlocked first.
 - Opening HEIC photos downloads about 0.6 MB the first time, on devices that cannot open them alone.
 - The page finder was measured on 60 made-up photos: all within 3% of the true corners, 58 within 1.5%. Real photos will be harder.

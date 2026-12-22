@@ -13,6 +13,7 @@ Third-party parts that ship inside the app.
 | [PDF.js](https://mozilla.github.io/pdf.js/) | Showing PDF pages | Apache-2.0; its image decoders carry their own licences in `pdfjs-dist/wasm` |
 | [U²-Netp](https://github.com/xuebinqin/U-2-Net) | Removing backgrounds | Apache-2.0 |
 | [ONNX Runtime Web](https://github.com/microsoft/onnxruntime) | Running the model | MIT |
+| [NepType](https://github.com/anuphunt/nep-type) by Anup Dhakal and contributors | Reading costs and everyday spellings for Nepali typing | MIT |
 | [Lucide](https://lucide.dev) | Icons | ISC |
 | [Workbox](https://developer.chrome.com/docs/workbox) | Offline use | MIT |
 | [Baloo 2](https://github.com/EkType/Baloo2) by Ek Type | Headings | OFL-1.1 |
@@ -30,6 +31,8 @@ Third-party parts that ship inside the app.
 ## Data
 
 **Bikram Sambat calendar, 2000 to 2089 BS.** Month lengths were compared across four npm packages: [nepali-date-converter](https://www.npmjs.com/package/nepali-date-converter) (MIT), [bikram-sambat](https://www.npmjs.com/package/bikram-sambat) (Apache-2.0), [ad-bs-converter](https://www.npmjs.com/package/ad-bs-converter) (ISC) and [@sbmdkl/nepali-date-converter](https://www.npmjs.com/package/@sbmdkl/nepali-date-converter) (MIT). All four agree on every month in that range. They disagree on some earlier years, so those are left out.
+
+**Nepali words.** `nepali/words.txt` counts words in [Nepali Wikipedia](https://ne.wikipedia.org). NepType made the list; both it and Badda's shortened copy are under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). It ships as a separate file with `nepali/LICENSE.txt` beside it.
 
 **Public holidays, 2083 BS.** From the Ministry of Home Affairs notice in the Nepal Gazette of 18 Falgun 2082, as listed by [Pradhan & Associates](https://pradhanlaw.com/publications/list-of-public-holidays-2083-202627) and [College Nepal](https://www.collegenp.com/article/list-of-public-holidays-of-nepal-2083). The two agree on every dated day.
 

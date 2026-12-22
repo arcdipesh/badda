@@ -16,6 +16,7 @@ export {
   SquareFunction as AlgebraIcon,
   ChartColumn as StatisticsIcon,
   GraduationCap as PapersIcon,
+  Keyboard as TypingIcon,
   Dices as MoreGamesIcon,
   RefreshCw as SyncIcon,
   Bot as LlmFallbackIcon,

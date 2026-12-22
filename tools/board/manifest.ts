@@ -9,7 +9,7 @@ export const manifest: ToolManifest = {
   label: { en: 'Board', ne: 'बोर्ड' },
   icon: BoardIcon,
   kind: 'files',
-  order: 5,
+  order: 33,
   summary: { en: 'Mind maps, flowcharts and notes, joined by pipes that mean something', ne: 'माइन्ड म्याप, फ्लोचार्ट र नोट, अर्थ बोकेका पाइपले जोडिएका' },
   opens: ['photo', 'table', 'text'],
   opensMany: true,

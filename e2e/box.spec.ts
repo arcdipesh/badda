@@ -56,7 +56,7 @@ test('attach, paste and remove', async ({ page }) => {
   await (await chooser).setFiles([{ name: 'a.jpg', mimeType: 'image/jpeg', buffer: LETTER }]);
   await give(page, 'paste', photo('b.jpg'));
   await expect(desk(page)).toHaveCount(2);
-  await expect(page.locator('.chips button')).toHaveText([/scan/i, /PDF/]);
+  await expect(page.locator('.chips button')).toHaveText([/scan/i, /PDF/, /board/]);
   await page.getByRole('button', { name: 'Remove a.jpg' }).click();
   await expect(desk(page)).toHaveText(/b\.jpg/);
   await expect(page.locator('.chips button').first()).toHaveText(/200 KB/);

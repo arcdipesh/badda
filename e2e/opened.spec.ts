@@ -50,10 +50,10 @@ test.describe('files from other apps', () => {
 
   test('several photos become pages, and a mix that no tool takes is explained', async ({ page }) => {
     await shareTo(page, [photo, { ...photo, name: 'b.jpg' }]);
-    await expect(page.locator('.chips button')).toHaveText([/scan/i, /pdf/i]);
-    await page.locator('.chips button').last().click();
+    await expect(page.locator('.chips button')).toHaveText([/scan/i, /pdf/i, /board/]);
+    await page.locator('.chips button').nth(1).click();
     await expect(page.locator('.files:not(.done) li')).toHaveCount(2);
-    await shareTo(page, [photo, { name: 'x.csv', type: 'text/csv', body: Buffer.from('a\n1') }]);
+    await shareTo(page, [{ name: 'x.pdf', type: 'application/pdf', body: Buffer.from('%PDF-1.4') }, { name: 'x.csv', type: 'text/csv', body: Buffer.from('a\n1') }]);
     await expect(page.locator('.problem')).toContainText('no tool that opens these files together');
   });
 });

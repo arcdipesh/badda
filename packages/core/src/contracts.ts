@@ -223,6 +223,12 @@ export type StatsTask = { /** Confidence, 0.95 when left out. */ level?: number 
   | { op: 'anova' | 'kruskal'; groups: number[][] }
   | { op: 'chi-table'; table: number[][] }
   | { op: 'chi-fit'; observed: number[]; expected?: number[] }
+  /** Two groupings of the same values. Groups are numbered. */
+  | { op: 'anova-two'; y: number[]; a: number[]; b: number[] }
+  /** One list per time, the same people in the same order. */
+  | { op: 'anova-repeated'; times: number[][] }
+  /** `y` is 1 for yes and 0 for no. */
+  | { op: 'logistic'; y: number[]; x: number[][] }
   | { op: 'correlate'; x: number[]; y: number[] }
   | { op: 'regress'; y: number[]; x: number[][] }
   /** One list of answers per question. */
@@ -253,7 +259,7 @@ export type StatsAnswer =
     /** What the test takes for granted, and whether the data fits. */
     checks?: StatsCheck[];
   }
-  | { ok: false; reason: 'too-few' | 'no-spread' | 'bad-input' | 'columns-repeat' };
+  | { ok: false; reason: 'too-few' | 'no-spread' | 'bad-input' | 'columns-repeat' | 'empty-cell' | 'separates' };
 
 export interface PaperQuery {
   /** What the papers are about. May be empty when `author` is given. */

@@ -102,6 +102,32 @@ export function Groups({ groups, title, name, words }: { groups: { name: string;
   );
 }
 
+/** One line for each group, named where it ends. Lines that are not side by side are the point of it. */
+export function Lines({ across, series, title, name }: { across: string[]; series: { name: string; values: number[] }[]; title: string; name: string }) {
+  const H = 230, left = 46, right = 92, top = 14, base = H - 40, all = series.flatMap((s) => s.values);
+  const low = Math.min(...all), high = Math.max(...all), pad = (high - low || 1) * 0.08, Y = (v: number) => base - ((v - low + pad) / (high - low + 2 * pad)) * (base - top);
+  const X = (i: number) => left + 14 + (across.length > 1 ? i / (across.length - 1) : 0.5) * (W - left - right - 28), step = (W - left - right) / across.length;
+  // Names that would sit on each other are pushed down.
+  let last = -Infinity;
+  const places = new Map(series.map((s, i) => ({ i, y: Y(s.values.at(-1)!) })).sort((a, b) => a.y - b.y).map(({ i, y }) => [i, (last = Math.max(y, last + 14))]));
+  const over = Math.max(0, last - base);
+  const marks = series.flatMap((s) => s.values.map((v, i) => ({ x: X(i), y: Y(v), label: `${across[i]}, ${s.name}: ${short(Number(v.toPrecision(4)))}` })));
+  return (
+    <Frame title={title} height={H} marks={marks}>
+      {ticks(low - pad, high + pad, 4).map((v) => <g key={v}><line class="grid" x1={left} x2={W - right} y1={Y(v)} y2={Y(v)} /><text x={left - 6} y={Y(v) + 4} text-anchor="end">{short(v)}</text></g>)}
+      {across.map((a, i) => <text key={i} x={X(i)} y={base + 16} text-anchor="middle">{cutName(a, Math.max(3, Math.floor(step / 7)))}</text>)}
+      {series.map((s, k) => (
+        <g key={k}>
+          <path class={`line dash${k}`} d={`M${s.values.map((v, i) => `${X(i)} ${Y(v)}`).join('L')}`} />
+          {s.values.map((v, i) => <circle key={i} class="mark ring" cx={X(i)} cy={Y(v)} r="4.5" />)}
+          <text class="name" x={X(across.length - 1) + 12} y={places.get(k)! - over + 4}>{cutName(s.name, 12)}</text>
+        </g>
+      ))}
+      <text class="axis" x={(left + W - right) / 2} y={H - 4} text-anchor="middle">{cutName(name, 34)}</text>
+    </Frame>
+  );
+}
+
 export function Scatter({ x, y, names, line, title }: { x: number[]; y: number[]; names: [string, string]; line: [number, number]; title: string }) {
   const H = 260, left = 46, right = 12, top = 10, base = H - 38;
   const ends = (v: number[]) => { const lo = v.reduce((a, b) => Math.min(a, b)), hi = v.reduce((a, b) => Math.max(a, b)), p = (hi - lo || 1) * 0.05; return [lo - p, hi + p] as const; };

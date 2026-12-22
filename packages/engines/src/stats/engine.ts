@@ -1,5 +1,6 @@
 import type { EngineAdapter, StatsAnswer, StatsCheck, StatsTask } from '@badda/core';
 import { cut, flat, mean, pearson, rToP, ranks, shapiro, sorted, squares, sum, tReach, variance } from './basics';
+import { logistic, repeated, twoWay } from './design';
 import { regress } from './regress';
 import { chiAbove, fAbove, height, lnGamma, normalAbove, parts, quantile, tBoth, whole } from './special';
 
@@ -211,7 +212,7 @@ function paramsOk(dist: string, [a = NaN, b = NaN]: number[]): boolean {
 export function analyse(task: StatsTask): StatsAnswer {
   const level = task.level ?? 0.95;
   if (!(level > 0 && level < 1)) return fail('bad-input');
-  const lists = [('x' in task && Array.isArray(task.x) ? task.x : []), ('y' in task ? task.y : []), ('groups' in task ? task.groups : []), ('items' in task ? task.items : [])].flat(2) as number[];
+  const lists = [('x' in task && Array.isArray(task.x) ? task.x : []), ('y' in task ? task.y : []), ('groups' in task ? task.groups : []), ('items' in task ? task.items : []), ('times' in task ? task.times : [])].flat(2) as number[];
   if (lists.some((v) => !Number.isFinite(v))) return fail('bad-input');
   switch (task.op) {
     case 'describe': return describe(task.x, level);
@@ -234,6 +235,9 @@ export function analyse(task: StatsTask): StatsAnswer {
     case 'chi-table': return task.table.length ? chiTable(task.table) : fail('too-few');
     case 'chi-fit': return chiFit(task.observed, task.expected);
     case 'correlate': return correlate(task.x, task.y, level);
+    case 'anova-two': return twoWay(task.y, task.a, task.b);
+    case 'anova-repeated': return repeated(task.times, (a, b) => { const w = wilcoxon(a, b); return w.ok ? w.values.p! : 1; });
+    case 'logistic': return logistic(task.y, task.x, level);
     case 'regress': return regress(task.y, task.x, level);
     case 'reliability': return reliability(task.items);
     case 'importance': return importance(task.items, task.top);

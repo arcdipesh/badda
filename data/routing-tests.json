@@ -71,6 +71,9 @@
     {"say": "twenty five times four", "tool": "calculator"}
   ],
   "open": [
+    {"say": "two-way anova kasari garne", "tool": "statistics"},
+    {"say": "friedman test gardeu", "tool": "statistics"},
+    {"say": "logistic regression sikaideu", "tool": "statistics"},
     {"say": "म्याट्रिक्सको डिटरमिनान्ट निकाल", "tool": "algebra"},
     {"say": "3x3 matrix multiply garnu cha", "tool": "algebra"},
     {"say": "preeti font lai nepali unicode banau", "tool": "preeti"},

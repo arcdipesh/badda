@@ -3,7 +3,7 @@ import { flat, mean, shapiro, squares, sum, tReach, variance } from './basics';
 import { chiAbove, fAbove, tBoth } from './special';
 
 /** Least squares by Householder reflections. Null when one column can be made from the others. */
-function solve(columns: number[][], y: number[]): { b: number[]; inverse: number[][]; fitted: number[] } | null {
+export function solve(columns: number[][], y: number[]): { b: number[]; inverse: number[][]; fitted: number[] } | null {
   const n = y.length, k = columns.length;
   // Same scale for every column, so that "metres" and "crore" get the same care.
   const scale = columns.map((c) => Math.sqrt(sum(c.map((v) => v * v))) || 1);

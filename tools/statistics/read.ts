@@ -1,10 +1,13 @@
 import { plainDigits } from '@badda/core';
 
-export type Task = 'summary' | 'compare' | 'paired' | 'relation' | 'counts' | 'survey' | 'chance' | 'sample';
+export type Task = 'summary' | 'compare' | 'paired' | 'twoway' | 'repeated' | 'yesno' | 'relation' | 'counts' | 'survey' | 'chance' | 'sample';
 
 const WORDS: [Task, RegExp][] = [
   ['sample', /sample size|kati jana(lai)? sodhne|नमुना/],
   ['survey', /cronbach|alpha|\brii\b|likert|survey|relative importance|सर्वे/],
+  ['yesno', /logistic reg|\blogit\b|odds ratio|लजिस्टिक/],
+  ['repeated', /repeated[- ]measures?|friedman/],
+  ['twoway', /two[- ]?way|2[- ]way|factorial (anova|design)/],
   ['paired', /paired|before (and )?after|wilcoxon/],
   ['compare', /anova|t[- ]?test|mann|kruskal|compare (groups|averages|means)|तुलना/],
   ['relation', /regression|correlation|scatter|pearson|spearman|sambandha|सम्बन्ध/],
@@ -15,7 +18,7 @@ const WORDS: [Task, RegExp][] = [
 const FILLER = /(?<![\p{L}\p{M}])(oi+|badda|of|the|ko|lai|ma|find|what|is|calculate|nikala|nikal|gara|gar|garde|kati|ho|hunchha|huncha|ta|na|yaar|please|hajur|and|ra|jana|for|people|population|how|many|much|from|को|का|कति|हो|निकाल|गर|हजुर|र)(?![\p{L}\p{M}])/gu;
 
 /** Words that belong to statistics and nothing else Badda does. */
-const SURE = /anova|regression|correlation|cronbach|\brii\b|likert|chi[- ]?squared?|t[- ]?test|mann[- ]whitney|kruskal|wilcoxon|median|standard deviation|sample size|binomial|poisson|statistics|तथ्याङ्क|मध्यिका/;
+const SURE = /anova|regression|correlation|cronbach|\brii\b|likert|chi[- ]?squared?|t[- ]?test|mann[- ]whitney|kruskal|wilcoxon|friedman|repeated[- ]measures?|odds ratio|\blogit\b|median|standard deviation|sample size|binomial|poisson|statistics|तथ्याङ्क|मध्यिका/;
 export const isStatistics = (raw: string) => SURE.test(raw.normalize('NFC').toLowerCase());
 
 export const taskOf = (raw: string): Task | undefined => { const text = raw.normalize('NFC').toLowerCase(); return WORDS.find(([, w]) => w.test(text))?.[0]; };

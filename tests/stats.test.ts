@@ -2,9 +2,10 @@ import { describe, expect, it } from 'vitest';
 import type { StatsAnswer, StatsTask } from '@badda/core';
 import { analyse } from '../packages/engines/src/stats/engine';
 import bank from './stats-bank.json';
+import more from './stats-more-bank.json';
 
 interface Case { task: StatsTask; values: Record<string, number>; rows: Record<string, number>[]; checks: [string, number | null, number][] }
-const cases = bank as unknown as Case[];
+const cases = [...bank, ...more] as unknown as Case[];
 /** Six digits agree, or both are as good as nothing. */
 const close = (a: number | undefined, b: number, digits = 1e-6) => a !== undefined && (a === b || Math.abs(a - b) <= digits * Math.max(Math.abs(a), Math.abs(b)) || Math.max(Math.abs(a), Math.abs(b)) < 1e-13);
 

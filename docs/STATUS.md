@@ -1,6 +1,6 @@
 # Status
 
-Last updated 22 Dec 2026, version 2026.12.23. Current step: every Phase 1 and 2 tool is built. Share links and feedback switch on once the site has storage ([DEPLOY.md](DEPLOY.md), step 5).
+Last updated 22 Dec 2026, version 2026.12.24. Current step: every Phase 1 and 2 tool is built. Share links and feedback switch on once the site has storage ([DEPLOY.md](DEPLOY.md), step 5).
 
 | Plan | State | Left to do |
 | --- | --- | --- |
@@ -36,7 +36,7 @@ Last updated 22 Dec 2026, version 2026.12.23. Current step: every Phase 1 and 2 
 - **Photo:** size limit, exact pixels, JPG, PNG and WebP
 - **Algebra and calculus:** equations, simultaneous equations, factors, derivatives, integrals and limits, and matrices, with the steps
 - **Research papers:** papers about Nepal or by people working there, free ones first, with a list to keep and citations as APA, for Zotero and Mendeley, and for LaTeX
-- **Statistics:** paste cells or open a CSV, then averages, group tests, regression, χ², survey questions (Cronbach's α and RII), probability and sample size, with charts and a line to copy into a report
+- **Statistics:** paste cells or open a CSV, then averages, group tests, two-way and repeated-measures ANOVA, regression, logistic regression, χ², survey questions (Cronbach's α and RII), probability and sample size, with charts and a line to copy into a report
 - **Calculator:** exact fractions, percentages, lakh and crore, Nepali word order ("1200 ma 13% jod")
 - **Units:** length, weight, volume and temperature, with tola, dharni, pau, mana, pathi and muri
 - **Nepali calendar:** a month at a time with the AD days, tithi and the 2083 public holidays, "dashain kahile ho", and BS to AD and back, 2000 to 2089 BS

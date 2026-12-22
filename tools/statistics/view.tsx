@@ -3,7 +3,7 @@ import type { ComponentChildren } from 'preact';
 import { useEffect, useMemo } from 'preact/hooks';
 import type { Distribution, StatsAnswer, StatsTask, ToolViewProps } from '@badda/core';
 import { AddFileIcon, CopyIcon, DoneIcon, PlayIcon, WarningIcon } from '@badda/ui';
-import { Bars, Curve, Groups, Histogram, Scatter } from './charts';
+import { Bars, Curve, Groups, Histogram, Lines, Scatter } from './charts';
 import type { Task } from './read';
 import { EXAMPLE } from './sample';
 import { inOrder, only, readTable, toNumber, together, type Column } from './table';
@@ -12,7 +12,7 @@ import { ALPHA, CHECKS, DISTS, FINDINGS, HEADS, LABELS, PROBLEMS, TASKS, TEXT, W
 type Good = Extract<StatsAnswer, { ok: true }>;
 interface Find { dist: Distribution; find: string; at: string; to: string }
 /** The question that was asked, kept with its answer so that the two never drift apart. */
-interface Asked { task: Task; title?: string; find?: Find; run: StatsTask[]; names: string[]; lists: number[][]; table?: { rows: string[]; columns: string[]; counts: number[][] } }
+interface Asked { task: Task; title?: string; yes?: string; ranked?: boolean; find?: Find; run: StatsTask[]; names: string[]; lists: number[][]; table?: { rows: string[]; columns: string[]; counts: number[][] } }
 
 const minus = (text: string) => text.replace('-', '−');
 /** 0.054687499999999 is 0.0546875 with dust on it. Off it comes, so that halves round up. */
@@ -29,8 +29,11 @@ export function num(raw: number | undefined): string {
 }
 const pOnly = (p: number) => (p < 0.001 ? '< 0.001' : p.toFixed(Math.abs(p - 0.05) < 0.005 ? 4 : 3));
 const pText = (p: number) => (p < 0.001 ? '<\u00a00.001' : `=\u00a0${pOnly(p)}`);
+type Row = Record<string, number>;
+/** Answers that most likely mean yes. */
+const YES = /^(yes|y|1|true|pass(ed)?|ho|cha|हो|छ|हुन्छ)$/i;
 const LEVELS = [0.9, 0.95, 0.99];
-const DATA_TASKS: Task[] = ['summary', 'compare', 'paired', 'relation', 'counts', 'survey'];
+const DATA_TASKS: Task[] = ['summary', 'compare', 'paired', 'twoway', 'repeated', 'yesno', 'relation', 'counts', 'survey'];
 
 export function View({ slots, opened, ctx, lang }: ToolViewProps) {
   const task = useSignal<Task>(typeof slots.task === 'string' && slots.task in TASKS ? slots.task as Task : 'summary');
@@ -58,9 +61,13 @@ export function View({ slots, opened, ctx, lang }: ToolViewProps) {
   const value = pick('value', numeric), groupBy = picks.value.groups === '' || (picks.value.groups === undefined && wide) ? undefined : pick('groups', [...words, ...grouping.filter((c) => c.numeric && c !== value)]);
   const first = pick('first', numeric), second = pick('second', numeric.filter((c) => c !== first));
   const y = pick('y', numeric), xs = pickMany('xs', numeric.filter((c) => c !== y), numeric.filter((c) => c !== y).slice(0, 1));
+  const byA = pick('byA', grouping.filter((c) => c !== value)), byB = pick('byB', grouping.filter((c) => c !== value && c !== byA));
+  const pairOf = columns.filter((c) => c.answers.length === 2), answer = pick('answer', pairOf), yes = answer && (answer.answers.includes(picks.value.yes as string) ? picks.value.yes as string : answer.answers.find((a) => YES.test(a.trim())) ?? inOrder(answer.answers)[1]!);
+  const drivers = pickMany('drivers', numeric.filter((c) => c !== answer), numeric.filter((c) => c !== answer).slice(0, 1));
   const across = pick('across', grouping), down = picks.value.down === '' ? undefined : pick('down', grouping.filter((c) => c !== across));
   // Ratings are small whole numbers on one shared scale.
   const ratings = numeric.filter((c) => only(c).every((v) => Number.isInteger(v) && v >= 0 && v <= 10));
+  const times = pickMany('times', numeric, ratings.length > 2 ? ratings : numeric);
   const items = pickMany('items', numeric, ratings.length > 1 ? ratings : numeric.slice(0, 1));
   const highest = items.length ? Math.max(...items.flatMap(only)) : 5, top = Number(picks.value.top ?? Math.max(highest, highest <= 5 ? 5 : highest <= 7 ? 7 : 10));
 
@@ -92,6 +99,22 @@ export function View({ slots, opened, ctx, lang }: ToolViewProps) {
         const lists = together([first, second]);
         return { task: 'paired', names: [first.name, second.name], lists, run: [{ op: ranks.value ? 'wilcoxon' : 't-paired', x: lists[0]!, y: lists[1]!, level: at }, ...lists.map((x): StatsTask => ({ op: 'describe', x, level: at }))] };
       }
+      case 'twoway': {
+        if (!value || !byA || !byB) return need('needTwoGroups');
+        const [A, B] = [inOrder(byA.answers), inOrder(byB.answers)], keep = value.numbers.flatMap((v, i) => (v !== null && byA.cells[i] && byB.cells[i] ? [i] : []));
+        const used = (names: string[], c: Column) => names.filter((n) => keep.some((i) => c.cells[i] === n)), [a, b] = [used(A, byA), used(B, byB)];
+        return { task: 'twoway', names: [value.name, byA.name, byB.name], lists: [], table: { rows: a, columns: b, counts: [] }, run: [{ op: 'anova-two', y: keep.map((i) => value.numbers[i]!), a: keep.map((i) => a.indexOf(byA.cells[i]!)), b: keep.map((i) => b.indexOf(byB.cells[i]!)), level: at }] };
+      }
+      case 'repeated': {
+        if (times.length < 3) return need('needThree');
+        const lists = together(times);
+        return { task: 'repeated', ranked: ranks.value, names: times.map((c) => c.name), lists, run: [{ op: 'anova-repeated', times: lists, level: at }, ...lists.map((x): StatsTask => ({ op: 'describe', x, level: at }))] };
+      }
+      case 'yesno': {
+        if (!answer || !yes || !drivers.length) return need('needYes');
+        const keep = answer.cells.flatMap((v, i) => (v && drivers.every((c) => c.numbers[i] !== null) ? [i] : []));
+        return { task: 'yesno', yes, names: [answer.name, ...drivers.map((c) => c.name)], lists: [], run: [{ op: 'logistic', y: keep.map((i) => Number(answer.cells[i] === yes)), x: drivers.map((c) => keep.map((i) => c.numbers[i]!)), level: at }] };
+      }
       case 'relation': {
         if (!y || !xs.length) return need('needTwo');
         const lists = together([y, ...xs]), model: StatsTask = { op: 'regress', y: lists[0]!, x: lists.slice(1), level: at };
@@ -109,7 +132,7 @@ export function View({ slots, opened, ctx, lang }: ToolViewProps) {
       }
     }
   })();
-  const ready = asked && 'run' in asked ? asked : null, key = ready && JSON.stringify([ready.run, ready.names, ready.find, level.value]);
+  const ready = asked && 'run' in asked ? asked : null, key = ready && JSON.stringify([ready.run, ready.names, ready.find, ready.ranked, ready.yes, level.value]);
 
   useEffect(() => {
     copied.value = false;
@@ -204,7 +227,10 @@ export function View({ slots, opened, ctx, lang }: ToolViewProps) {
           </>
         )}
         {table && task.value === 'paired' && second && <>{choose(TEXT.first[lang], 'first', numeric, first)}{choose(TEXT.second[lang], 'second', numeric.filter((k) => k !== first), second)}</>}
-        {table && (task.value === 'compare' || task.value === 'paired') && ready && list(TEXT.method[lang], ranks.value ? 'rank' : 'average', [['average', TEXT.average[lang]], ['rank', TEXT.rank[lang]]], (v) => (ranks.value = v === 'rank'))}
+        {table && ['compare', 'paired', 'repeated'].includes(task.value) && ready && list(TEXT.method[lang], ranks.value ? 'rank' : 'average', [['average', TEXT.average[lang]], ['rank', TEXT.rank[lang]]], (v) => (ranks.value = v === 'rank'))}
+        {table && task.value === 'twoway' && ready && <>{choose(TEXT.value[lang], 'value', numeric, value)}{choose(TEXT.groups[lang], 'byA', grouping.filter((k) => k !== value), byA)}{choose(TEXT.andBy[lang], 'byB', grouping.filter((k) => k !== value && k !== byA), byB)}</>}
+        {table && task.value === 'repeated' && numeric.length > 2 && tick(TEXT.times[lang], 'times', numeric, times)}
+        {table && task.value === 'yesno' && answer && yes && <>{choose(TEXT.answer[lang], 'answer', pairOf, answer)}{list(TEXT.yes[lang], yes, answer.answers.map((a) => [a, a]), (v) => set('yes', v))}{tick(TEXT.using[lang], 'drivers', numeric.filter((k) => k !== answer), drivers)}</>}
         {table && task.value === 'relation' && numeric.length > 1 && <>{choose(TEXT.explain[lang], 'y', numeric, y)}{tick(TEXT.using[lang], 'xs', numeric.filter((k) => k !== y), xs)}</>}
         {table && task.value === 'counts' && across && <>{choose(TEXT.rows[lang], 'across', grouping, across)}{choose(TEXT.columns[lang], 'down', grouping.filter((k) => k !== across), down, TEXT.alone[lang])}</>}
         {table && task.value === 'survey' && numeric.length > 0 && <>{tick(TEXT.questions[lang], 'items', numeric, items)}{box(TEXT.top[lang], String(picks.value.top ?? top), (v) => set('top', v))}</>}
@@ -277,6 +303,45 @@ function Outcome({ asked, answers, engine, level, lang, copied, copy }: { asked:
           )}
         </>
       );
+      break;
+    }
+    case 'twoway': {
+      const [yName, a, b] = names as [string, string, string], t = asked.table!, [ea, eb, both, rest_] = main!.rows! as [Row, Row, Row, Row], limit = 1 - level + 1e-12, cells = main!.rows!.slice(4);
+      const [one, two] = ea.p! < limit || eb.p! >= limit ? [[a, ea], [b, eb]] as const : [[b, eb], [a, ea]] as const;
+      finding = both.p! < limit ? say(FINDINGS.depends, lang, { y: yName, a, b, p: pText(both.p!) })
+        : say(one[1].p! < limit ? (two[1].p! < limit ? FINDINGS.bothDiffer : FINDINGS.oneDiffers) : FINDINGS.neither, lang, { y: yName, a: one[0], b: two[0], p: pText(one[1].p!), q: pText(two[1].p!) });
+      const line = (name: string, r: Row) => `${name} F(${num(r.df)}, ${num(rest_.df)}) = ${num(r.f)}, p ${pText(r.p!)}, partial η² = ${num(r.eta)}`;
+      report = `Two-way ANOVA (type III): ${line(a, ea)}; ${line(b, eb)}; ${line(`${a} × ${b}`, both)}.`;
+      numbers = facts('n', 'r2');
+      picture = t.columns.length < 7 && <Lines title={say(TEXT.effect, lang, { y: yName })} name={a} across={t.rows} series={t.columns.map((name, j) => ({ name, values: t.rows.map((_, i) => cells[i * t.columns.length + j]!.mean!) }))} />;
+      more = (
+        <>
+          <Grid head={['', 'F', 'p', 'η²', 'SS', 'df']} rows={[...([[a, ea], [b, eb], [`${a} × ${b}`, both]] as const).map(([name, r]) => [name, num(r.f), pOnly(r.p!), num(r.eta), num(r.ss), num(r.df)]), [TEXT.left[lang], '', '', '', num(rest_.ss), num(rest_.df)]]} />
+          <Grid head={[`${HEADS.mean[lang]} (n)`, ...t.columns]} rows={t.rows.map((r, i) => [r, ...t.columns.map((_, j) => { const c = cells[i * t.columns.length + j]!; return `${num(c.mean)} (${num(c.n)})`; })])} />
+        </>
+      );
+      break;
+    }
+    case 'repeated': {
+      const ranked = asked.ranked, p = ranked ? v.chiP! : v.p!, yes = p < 1 - level + 1e-12, apart = main!.rows!.slice(names.length), adjusted = ranked ? 'rankAdjusted' : 'adjusted';
+      finding = say(yes ? FINDINGS.timesDiffer : FINDINGS.timesSame, lang, { p: pText(p) });
+      report = ranked ? `Friedman test: χ²(${num(v.df1)}, n = ${num(v.n)}) = ${num(v.chi2)}, p ${pText(p)}, Kendall's W = ${num(v.kendall)}.` : `Repeated-measures ANOVA (Greenhouse-Geisser, ε = ${num(v.epsilon)}): F(${num(v.df1! * v.epsilon!)}, ${num(v.df2! * v.epsilon!)}) = ${num(v.f)}, p ${pText(p)}, partial η² = ${num(v.eta)}.`;
+      numbers = ranked ? [[label('friedman'), num(v.chi2)], ['p', pOnly(p)], ...facts('kendall', 'n')] : facts('f', 'p', 'epsilon', 'eta', 'n');
+      picture = groupsChart('');
+      more = (
+        <>
+          <Grid head={['', HEADS.mean[lang], HEADS.sd[lang], HEADS.median[lang]]} rows={names.map((n, i) => { const r = main!.rows![i]!; return [n, num(r.mean), num(r.sd), num(r.median)]; })} />
+          {yes && <><h2>{TEXT.pairs[lang]}</h2><Grid head={['', label('diff'), 'p']} rows={apart.map((r) => [`${names[r.first!]} – ${names[r.second!]}`, num(r.diff), <span key="p">{r[adjusted]! < 1 - level && <DoneIcon size={16} />} {pOnly(r[adjusted]!)}</span>])} /><p class="note">{TEXT.pairsNote[lang]}</p></>}
+        </>
+      );
+      break;
+    }
+    case 'yesno': {
+      const [yName, ...xNames] = names as [string, ...string[]], yes = asked.yes!, rows = main!.rows!, one = xNames.length === 1, right = num(Number((v.right! * 100).toPrecision(3)));
+      finding = !sure ? say(FINDINGS.noTell, lang, { yes, y: yName, p: pText(v.p!) }) : one ? say(FINDINGS.odds, lang, { x: xNames[0]!, yes, y: yName, r: num(rows[1]!.or), p: pText(v.p!) }) : say(FINDINGS.tells, lang, { yes, y: yName, p: pText(v.p!), right });
+      report = `Logistic regression for ${yName} = ${yes}: χ²(${num(v.df)}, n = ${num(v.n)}) = ${num(v.chi2)}, p ${pText(v.p!)}, Nagelkerke R² = ${num(v.nagelkerke)}. ${rows.slice(1).map((r, i) => `${xNames[i]}: OR = ${num(r.or)}, ${ci(r.low, r.high)}, p ${pText(r.p!)}`).join('; ')}.`;
+      numbers = [...facts('chi2', 'p', 'nagelkerke'), [label('right'), `${right}%`], [`“${yes}”`, `${num(v.yes)} / ${num(v.n)}`]];
+      more = <Grid head={['', lang === 'ne' ? 'गुणा (OR)' : 'Odds ratio', `${percent}%`, 'p', 'b', HEADS.se[lang]]} rows={rows.map((r, i) => [i ? xNames[i - 1]! : TEXT.constant[lang], i ? num(r.or) : '', i ? range(r.low, r.high) : '', pOnly(r.p!), num(r.b), num(r.se)])} />;
       break;
     }
     case 'relation': {

@@ -78,3 +78,24 @@ test('probability and sample size need no data, and charts answer to the keyboar
   await ask(page, 'sample size 1200 jana');
   await expect(page.locator('.finding')).toHaveText('Ask at least 292 people.');
 });
+
+test('two groupings, repeated columns and yes-or-no answers', async ({ page }) => {
+  await ask(page, 'two way anova');
+  await page.getByRole('button', { name: 'Use example data' }).click();
+  await expect(page.locator('.finding')).toContainText('Days late differs by City (p < 0.001) and by Over budget (p = 0.004)');
+  await expect(page.locator('.chart .line')).toHaveCount(2);
+  await expect(page.locator('table').first()).toContainText('City × Over budget');
+  await task(page).selectOption('repeated');
+  await expect(fact(page, 'F')).toHaveText('14.445');
+  await page.getByLabel('Compare by').selectOption('rank');
+  await expect(fact(page, 'Friedman χ²')).toBeVisible();
+  for (const name of ['Late payment', 'Bad weather']) await page.getByRole('checkbox', { name }).uncheck();
+  await expect(page.getByText('This needs data with three columns of numbers.')).toBeVisible();
+  await task(page).selectOption('yesno');
+  await expect(page.locator('.finding')).toContainText('odds of “Yes” in Over budget are multiplied by 1.211');
+  await box(page, 'Which answer counts as yes').selectOption('No');
+  await expect(page.locator('.finding')).toContainText('multiplied by 0.825');
+  await page.getByLabel('Your data').fill('done\thours\nyes\t9\nyes\t8\nyes\t7\nno\t3\nno\t2\nno\t1');
+  await expect(page.locator('.problem')).toContainText('splits yes from no without a single mistake');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+});

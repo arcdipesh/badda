@@ -55,6 +55,19 @@ test('a slang request opens the land tool with the answer', async ({ page }) => 
   await expect(page.locator('.line')).toHaveText('Namaste! What do you need?');
 });
 
+test('a request sent during a page change keeps its values', async ({ page }) => {
+  // Two address changes in one breath: their events arrive only after both are done.
+  await page.evaluate(() => {
+    const box = document.querySelector<HTMLInputElement>('input[type=text]')!;
+    box.value = '1 bigha kati kattha';
+    box.dispatchEvent(new Event('input', { bubbles: true }));
+    location.hash = '#/';
+    box.form!.requestSubmit();
+  });
+  await expect(page.locator('.answer')).toHaveText('20 kattha');
+  await expect(page.locator('.asked')).toHaveText('1 bigha kati kattha');
+});
+
 test('an unclear request gets buttons, not a guess', async ({ page }) => {
   await ask(page, 'photo of my jagga');
   await expect(page.locator('.picks')).toContainText('Land units');

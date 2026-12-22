@@ -1,6 +1,6 @@
 # Status
 
-Last updated 22 Dec 2026, version 2026.12.7. Current step: finishing Foundations while the first Phase 1 tools are built.
+Last updated 22 Dec 2026, version 2026.12.8. Current step: finishing Foundations while the first Phase 1 tools are built.
 
 | Plan | State | Left to do |
 | --- | --- | --- |

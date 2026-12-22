@@ -56,18 +56,18 @@ effect(() => {
   platform.settings.set('lang', lang.value);
 });
 
-let opening = false;
+/** The page the last request opened. While it is on show, its values must stay. */
+let requested: string | null = null;
 addEventListener('hashchange', () => {
   path.value = location.hash.slice(1) || '/';
-  // Arriving by link or the back button, not from a request.
-  if (!opening) {
-    slots.value = {};
-    choices.value = null;
-    asked.value = null;
-    register.value = 'friendly';
-    say(path.value.startsWith('/t/') ? 'open' : 'greeting');
-  }
-  opening = false;
+  // Compare addresses, not event order: two quick changes can arrive as events late, both showing the last page.
+  if (location.hash === requested) return;
+  requested = null;
+  slots.value = {};
+  choices.value = null;
+  asked.value = null;
+  register.value = 'friendly';
+  say(path.value.startsWith('/t/') ? 'open' : 'greeting');
   scrollTo(0, 0);
 });
 
@@ -87,9 +87,10 @@ export function openTool(tool: ToolManifest, withSlots: Slots = {}) {
 
 /** Moves to a page without the reset that a plain link gives. */
 function go(hash: string) {
+  requested = hash;
   if (location.hash === hash) return;
-  opening = true;
   location.hash = hash;
+  scrollTo(0, 0);
 }
 
 export async function submit(raw: string) {

@@ -77,6 +77,7 @@ export interface EngineIO {
   'image-codec': { in: ImageEncodeInput; out: Blob };
   arithmetic: { in: { expression: string }; out: ArithmeticAnswer };
   algebra: { in: AlgebraTask; out: AlgebraAnswer };
+  stats: { in: StatsTask; out: StatsAnswer };
   ocr: { in: OcrInput; out: { text: string; /** 0 to 100 */ confidence: number } };
   cutout: { in: { image: ImageData }; out: CutoutMask };
   heic: { in: { file: Blob }; out: ImageData };
@@ -163,6 +164,49 @@ export type AlgebraAnswer =
     note?: 'none' | 'all' | 'no-real' | 'numeric' | 'plus-c' | 'no-limit';
   }
   | { ok: false; reason: 'syntax' | 'too-hard' | 'no-variable' | 'diverges' };
+
+export type Distribution = 'normal' | 't' | 'chi2' | 'f' | 'binomial' | 'poisson';
+/** Lists hold numbers only: the tool leaves out empty cells, in pairs where rows belong together. */
+export type StatsTask = { /** Confidence, 0.95 when left out. */ level?: number } & (
+  | { op: 'describe'; x: number[] }
+  /** One list against a fixed average, two separate groups (Welch), or the same people twice. */
+  | { op: 't-one'; x: number[]; mean: number }
+  | { op: 't-two' | 't-paired'; x: number[]; y: number[] }
+  | { op: 'mann-whitney' | 'wilcoxon'; x: number[]; y: number[] }
+  | { op: 'anova' | 'kruskal'; groups: number[][] }
+  | { op: 'chi-table'; table: number[][] }
+  | { op: 'chi-fit'; observed: number[]; expected?: number[] }
+  | { op: 'correlate'; x: number[]; y: number[] }
+  | { op: 'regress'; y: number[]; x: number[][] }
+  /** One list of answers per question. */
+  | { op: 'reliability'; items: number[][] }
+  /** Relative Importance Index: how high each question scores out of `top`. */
+  | { op: 'importance'; items: number[][]; top: number }
+  | { op: 'below'; dist: Distribution; params: number[]; at: number }
+  /** The value that has this much probability below it. */
+  | { op: 'value'; dist: Distribution; params: number[]; p: number }
+  /** How many people to ask. `population` left out means very many. */
+  | { op: 'sample-size'; margin: number; share: number; population?: number }
+);
+export interface StatsCheck {
+  /** Such as "normal" or "equal-spread". */
+  about: string;
+  /** Which group or column, when there are several. */
+  of?: number;
+  ok: boolean;
+  p?: number;
+}
+export type StatsAnswer =
+  | {
+    ok: true;
+    /** Named numbers, such as t, df, p, low and high. */
+    values: Record<string, number>;
+    /** One line per group, column, pair or question. */
+    rows?: Record<string, number>[];
+    /** What the test takes for granted, and whether the data fits. */
+    checks?: StatsCheck[];
+  }
+  | { ok: false; reason: 'too-few' | 'no-spread' | 'bad-input' | 'columns-repeat' };
 
 export type OcrLanguage = 'nep' | 'eng';
 export interface OcrInput {

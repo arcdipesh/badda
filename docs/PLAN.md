@@ -44,7 +44,7 @@ Slots are added when their first tool is built. `intent`, `image-codec`, `arithm
 | pdf-edit | pdf-lib | qpdf |
 | arithmetic | Own exact-fraction engine | math.js |
 | algebra | Badda's own, with steps | SymPy on Pyodide |
-| stats | simple-statistics with jStat | SciPy on Pyodide |
+| stats | Badda's own, matched to SciPy | SciPy on Pyodide |
 | game-ai | Alpha-beta search | Monte Carlo search |
 | papers | OpenAlex | Own index with NepJOL |
 

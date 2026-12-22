@@ -34,3 +34,5 @@ Third-party parts that ship inside the app.
 **Dharni, pathi and tola.** Values from Nepal's 1968 weights and measures act, as listed at [nepalilanguage.org](https://nepalilanguage.org/numbers). They should be checked against the act itself.
 
 **Algebra test problems.** Answers in `tests/algebra-bank.json` were worked out with [SymPy](https://www.sympy.org) (BSD-3-Clause). It is not part of the app.
+
+**Statistics test answers.** `tests/stats-bank.json` was worked out with [SciPy](https://scipy.org), [statsmodels](https://www.statsmodels.org) and [pandas](https://pandas.pydata.org) (all BSD-3-Clause), and includes the public Longley dataset. They are not part of the app.

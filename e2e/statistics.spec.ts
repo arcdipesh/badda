@@ -1,0 +1,76 @@
+import { expect, test, type Page } from '@playwright/test';
+
+async function ask(page: Page, text: string) {
+  await page.getByRole('navigation').getByRole('link', { name: 'Home' }).click();
+  await page.getByRole('textbox', { name: 'Ask Badda' }).fill(text);
+  await page.keyboard.press('Enter');
+}
+const task = (page: Page) => page.getByLabel('What to find out');
+const fact = (page: Page, name: string) => page.locator('.facts div', { has: page.getByText(name, { exact: true }) }).locator('dd');
+const problems: string[] = [];
+test.beforeEach(async ({ page }) => {
+  problems.length = 0;
+  page.on('pageerror', (e) => problems.push(e.message));
+  await page.goto('/');
+});
+test.afterEach(() => expect(problems).toEqual([]));
+
+test('numbers in the request are described straight away', async ({ page }) => {
+  await ask(page, '12 15 18 20 ko average');
+  await expect(page.locator('.finding')).toHaveText('The average is 16.25, and the middle value is 16.5.');
+  await expect(fact(page, 'Standard deviation')).toHaveText('3.5');
+  await expect(page.locator('.chart')).toBeVisible();
+});
+
+test('every task gives an answer on the example data', async ({ page }) => {
+  await ask(page, 'statistics khola');
+  await page.getByRole('button', { name: 'Use example data' }).click();
+  await task(page).selectOption('compare');
+  await expect(page.locator('.finding')).toContainText('At least one group differs');
+  await expect(fact(page, 'F')).toHaveText('12.729');
+  await page.getByLabel('Compare by').selectOption('rank');
+  await expect(fact(page, 'H')).toBeVisible();
+  await task(page).selectOption('relation');
+  await expect(page.locator('.finding')).toContainText('It explains 93.6%');
+  await page.getByRole('checkbox', { name: 'Workers' }).check();
+  await expect(page.locator('.finding')).toContainText('Together these explain');
+  await task(page).selectOption('counts');
+  await expect(fact(page, 'χ²')).toBeVisible();
+  await task(page).selectOption('survey');
+  await expect(page.locator('.finding')).toContainText('“Late payment” scores highest (RII 0.867)');
+  await expect(page.locator('.finding')).toContainText('α = 0.871');
+  await page.getByLabel('Highest score on the scale').fill('3');
+  await expect(page.locator('.problem')).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+});
+
+test('a CSV file opens, and an Excel file is explained', async ({ page }) => {
+  await ask(page, 't test garnu cha');
+  const open = async (name: string, text: string) => {
+    const chooser = page.waitForEvent('filechooser');
+    await page.getByRole('button', { name: 'Open a CSV file' }).click();
+    await (await chooser).setFiles({ name, mimeType: 'text/csv', buffer: Buffer.from(text) });
+  };
+  await open('book.xlsx', 'PK\u0003\u0004 not text');
+  await expect(page.locator('.problem')).toContainText('That is an Excel file');
+  await open('two.csv', 'old,new\n10,14\n12,15\n11,17\n13,16\n9,15\n');
+  await expect(page.locator('.finding')).toContainText('new is higher than old by 4.4 on average');
+  await expect(fact(page, 't')).toHaveText('−5.047');
+  await expect(page.locator('.problem')).toHaveCount(0);
+});
+
+test('probability and sample size need no data, and charts answer to the keyboard', async ({ page }) => {
+  await ask(page, 'normal distribution probability');
+  await expect(page.locator('.answer')).toHaveText('0.975002');
+  await page.getByLabel('Find', { exact: true }).selectOption('inverse');
+  await expect(page.locator('.answer')).toHaveText('1.645');
+  await page.getByLabel('Shape').selectOption('binomial');
+  await page.getByLabel('Find', { exact: true }).selectOption('above');
+  await page.getByLabel('Value', { exact: true }).fill('8');
+  await expect(page.locator('.answer')).toHaveText('0.054688');
+  await page.locator('.chart svg').focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(page.locator('.tip')).toBeVisible();
+  await ask(page, 'sample size 1200 jana');
+  await expect(page.locator('.finding')).toHaveText('Ask at least 292 people.');
+});

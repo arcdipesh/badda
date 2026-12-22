@@ -184,3 +184,45 @@ progress:indeterminate::-webkit-progress-bar { background: transparent; }
 .formula .nothing { font-size: 1.5rem; }
 .steps { margin: .5rem 0 1rem; padding: 0; list-style-position: inside; }
 .steps li { padding: .75rem 0; border-top: 1px solid var(--rule); }
+
+/* Statistics. Chart colours are a step softer than the flag's and were checked for colour-blind readers. */
+:root { --mark: #3b6fc4; --mark-2: #c2415a; }
+@media (prefers-color-scheme: dark) { :root { --mark: #6a92da; --mark-2: #d76c80; } }
+.field textarea { padding: .75rem .9rem; font: 400 .9375rem/1.45 ui-monospace, 'Roboto Mono', monospace; white-space: pre; overflow: auto; resize: vertical; }
+.inline { display: flex; align-items: center; gap: .6rem; min-height: 44px; }
+input[type='checkbox'] { flex: none; width: 1.375rem; height: 1.375rem; margin: 0; accent-color: var(--accent); }
+.ticks { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: 0 .9rem; min-width: 0; margin: 0; padding: 0; border: 0; }
+.ticks legend { padding: 0; font-weight: 600; }
+.ticks label { display: flex; align-items: center; gap: .6rem; min-height: 46px; overflow-wrap: anywhere; }
+.finding { display: block; margin: 1.5rem 0 1rem; max-width: 36rem; font: 600 1.4375rem/1.35 var(--heading); overflow-wrap: anywhere; }
+.chart { margin: 1.25rem 0; padding: 1rem; max-width: 32rem; border: 1px solid var(--rule); border-radius: 22px; background: var(--card); }
+.chart figcaption { margin-bottom: .5rem; font-weight: 600; overflow-wrap: anywhere; }
+.plot { position: relative; }
+.chart svg { display: block; width: 100%; height: auto; overflow: visible; touch-action: pan-y; border-radius: 8px; }
+.chart text { fill: var(--quiet); font: 400 13px 'Mukta', sans-serif; font-variant-numeric: tabular-nums; }
+.chart .name, .chart .value { fill: var(--ink); font-size: 14px; }
+.chart .grid { stroke: var(--rule); stroke-width: 1; }
+.chart .mark { fill: var(--mark); }
+.chart .faint { opacity: .35; }
+.chart .ring { stroke: var(--card); stroke-width: 1.5; }
+.chart .range, .chart .fit { stroke: var(--mark-2); stroke-width: 2.5; stroke-linecap: round; }
+.chart .middle { fill: var(--mark-2); stroke: var(--card); stroke-width: 2; }
+.chart .area { fill: var(--mark); opacity: .35; }
+.chart .curve { fill: none; stroke: var(--mark); stroke-width: 2; stroke-linejoin: round; }
+.chart .here { fill: none; stroke: var(--ink); stroke-width: 2; }
+.tip { position: absolute; z-index: 1; padding: .3rem .65rem; max-width: 80%; border-radius: 10px; background: var(--ink); color: var(--page); font-size: .875rem; line-height: 1.3; transform: translate(-50%, calc(-100% - 12px)); pointer-events: none; }
+.legend { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; margin: 0 0 .5rem; color: var(--quiet); font-size: .875rem; }
+.legend span { display: flex; align-items: center; gap: .5rem; }
+.legend i { width: 9px; height: 9px; border-radius: 50%; background: var(--mark); }
+.legend .dot { opacity: .5; }
+.legend .mean { width: 11px; height: 11px; background: var(--mark-2); }
+.grid:is(div) { overflow-x: auto; margin: 1rem 0; }
+.grid table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+.grid :is(th, td) { padding: .5rem .75rem .5rem 0; border-bottom: 1px solid var(--rule); text-align: right; white-space: nowrap; }
+.grid thead th { color: var(--quiet); font-size: .875rem; font-weight: 600; }
+.grid :is(th, td):first-child { text-align: left; white-space: normal; min-width: 7rem; }
+.grid tbody th { font-weight: 400; }
+.grid td svg { vertical-align: -2px; }
+.checks { margin: .5rem 0 1.25rem; padding: 0; list-style: none; }
+.checks li { display: flex; gap: .75rem; padding: .5rem 0; max-width: 38rem; }
+.checks small { color: var(--quiet); }

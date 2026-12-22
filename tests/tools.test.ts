@@ -6,6 +6,8 @@ import { kept, place, refineMask } from '../tools/cutout/refine';
 import { readPages } from '../tools/pdf/read';
 import { applyLook } from '../tools/scan/look';
 import { flatten, isA4, pageShape } from '../tools/scan/warp';
+import { ticks } from '../tools/statistics/charts';
+import { only, readTable, together } from '../tools/statistics/table';
 import { phone } from './helpers';
 
 describe('PDF page lists', () => {
@@ -219,3 +221,40 @@ for (const engine of adapters.filter((a) => a.slot === 'scan-edges')) {
     });
   });
 }
+
+describe('statistics data', () => {
+  const names = (raw: string, header?: boolean) => readTable(raw, header)?.columns.map((c) => c.name);
+  const numbers = (raw: string) => readTable(raw)?.columns.map((c) => c.numbers);
+  it('reads cells from a spreadsheet, CSV, and plain lists', () => {
+    expect(numbers('a\tb\n1\t2\n3\t4')).toEqual([[1, 3], [2, 4]]);
+    expect(numbers('a,b\n1,2\n3,4')).toEqual([[1, 3], [2, 4]]);
+    expect(numbers('a;b\r\n1.5;2\r\n3;4')).toEqual([[1.5, 3], [2, 4]]);
+    for (const list of ['12 15 18', '12, 15, 18', '12\n15\n18', '१२ १५ १८']) expect(numbers(list)).toEqual([[12, 15, 18]]);
+    expect(numbers('1 2\n3 4')).toEqual([[1, 3], [2, 4]]);
+  });
+  it('keeps commas and quotes inside a cell', () => {
+    const t = readTable('place,cost\n"Lalitpur, Patan","1,20,000"\n"the ""old"" one",45%')!;
+    expect(t.columns[0]!.cells).toEqual(['Lalitpur, Patan', 'the "old" one']);
+    expect(t.columns[1]!.numbers).toEqual([120000, 45]);
+  });
+  it('leaves gaps empty and keeps rows together', () => {
+    const t = readTable('x\ty\n1\t5\n\t6\n3\tn/a\n4\t8')!;
+    expect(t.columns.map(only)).toEqual([[1, 3, 4], [5, 6, 8]]);
+    expect(together(t.columns)).toEqual([[1, 4], [5, 8]]);
+  });
+  it('names columns', () => {
+    expect(names('1,2\n3,4')).toEqual(['Column 1', 'Column 2']);
+    expect(names('a,a\n3,4')).toEqual(['a', 'a (2)']);
+    expect(names('2023,2024\n3,4', true)).toEqual(['2023', '2024']);
+    expect(readTable('  \n ')).toBeNull();
+  });
+  it('counts odd cells in a column of numbers', () => {
+    const t = readTable(`x\n${Array.from({ length: 19 }, (_, i) => i).join('\n')}\nabout 5`)!;
+    expect([t.columns[0]!.numeric, t.columns[0]!.odd]).toEqual([true, 1]);
+    expect(readTable('id\nA1\nB2\n3')!.columns[0]!.numeric).toBe(false);
+  });
+  it('picks round axis numbers', () => {
+    expect(ticks(0, 100)).toEqual([0, 20, 40, 60, 80, 100]);
+    expect(ticks(0.13, 0.31, 4)).toEqual([0.15, 0.2, 0.25, 0.3]);
+  });
+});

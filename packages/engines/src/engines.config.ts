@@ -9,6 +9,7 @@ export const engineConfig: EngineConfig = {
   'image-codec': { default: 'jsquash', fallback: ['jsquash', 'canvas'] },
   arithmetic: { default: 'exact', fallback: [] },
   algebra: { default: 'steps', fallback: [] },
+  stats: { default: 'classic', fallback: [] },
   ocr: { default: 'tesseract', fallback: [] },
   cutout: { default: 'u2netp', fallback: [] },
   heic: { default: 'libheif', fallback: [] },

@@ -7,6 +7,7 @@ export const manifest: ToolManifest = {
   title: { en: 'Scan a document', ne: 'कागजात स्क्यान' },
   label: { en: 'Scan', ne: 'स्क्यान' },
   icon: ScanIcon,
+  kind: 'files',
   order: 35,
   summary: { en: 'Photograph papers, straighten them and save one PDF', ne: 'कागजको फोटो खिचेर सिधा पार्ने र एउटै PDF बनाउने' },
   examples: ['document scan gara', 'kagaj scan garnu paryo', 'nagarikta scan garde', 'camscanner jasto scan', 'scan paper to pdf', 'form scan garera pdf banau', 'कागजात स्क्यान गर'],

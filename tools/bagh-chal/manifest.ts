@@ -7,6 +7,7 @@ export const manifest: ToolManifest = {
   title: { en: 'Bagh-Chal', ne: 'बाघचाल' },
   label: { en: 'Bagh-Chal', ne: 'बाघचाल' },
   icon: BaghChalIcon,
+  kind: 'games',
   order: 90,
   summary: { en: 'Tigers and goats, against Badda', ne: 'बाघ र बाख्रा, Badda सँग' },
   examples: ['bagh chal khelum', 'game khelne', 'baghchal', 'badda sanga khelau', 'tiger and goat game', 'बाघचाल खेलौं', 'bagh bakhra'],

@@ -8,6 +8,7 @@ export const manifest: ToolManifest = {
   title: { en: 'Algebra and calculus', ne: 'बीजगणित र क्याल्कुलस' },
   label: { en: 'Algebra', ne: 'बीजगणित' },
   icon: AlgebraIcon,
+  kind: 'numbers',
   order: 65,
   summary: { en: 'Equations, derivatives, integrals and limits, with the steps', ne: 'समीकरण, डेरिभेटिभ, इन्टिग्रल र लिमिट, चरणसहित' },
   examples: [

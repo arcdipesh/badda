@@ -19,7 +19,7 @@ Edit `data/replies.json`. Every line exists in three registers (`casual`, `frien
 ## Add a tool
 
 1. Create `tools/<id>/` with `manifest.ts` and `view.tsx`. `tools/units/` is a small example.
-2. Export `manifest`, with a short `label`, an `icon` from `@badda/ui`, an `order` on the home screen, an `id` equal to the folder name and at least three `examples`, including Nepali ones.
+2. Export `manifest`, with a short `label`, an `icon` from `@badda/ui`, a `kind` (its pastel), an `order` on the home screen, an `id` equal to the folder name and at least three `examples`, including Nepali ones.
 3. Export `View` from `view.tsx`. It receives `slots`, `lang`, `say` and `ctx`.
 4. Add new phrases to `data/routing-tests.json` and a browser test to `e2e/`.
 

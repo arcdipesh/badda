@@ -30,7 +30,7 @@ Set `CHROMIUM_PATH` to use a browser that is already installed.
 
 ## Look
 
-Read `brand/README.md` before you change anything people see. In short: three colours with no tints, solid blue for the one main action, crimson only for what cannot be undone, and icons only from `@badda/ui`. Never redraw or recolour the mascot or logo.
+Read `brand/README.md` before you change anything people see. In short: grey pages with pastel surfaces, solid blue for the one main action, rose only for what cannot be undone, and icons only from `@badda/ui`. Never redraw or recolour the mascot or logo.
 
 ## Never
 

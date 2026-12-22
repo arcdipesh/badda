@@ -1,6 +1,6 @@
 # Status
 
-Last updated 22 Dec 2026, version 2026.12.10. Current step: Phase 1 tools are built except feedback, which needs the live site, so Phase 2 has started.
+Last updated 22 Dec 2026, version 2026.12.11. Current step: Phase 1 tools are built except feedback, which needs the live site, so Phase 2 has started.
 
 | Plan | State | Left to do |
 | --- | --- | --- |
@@ -15,7 +15,7 @@ Last updated 22 Dec 2026, version 2026.12.10. Current step: Phase 1 tools are bu
 | P5 Sums, units, dates | Built | Review by a second person |
 | P6 Bagh-Chal | Built, three levels | Players needed: is hard hard enough, and quick enough on a cheap phone? |
 | R1 Algebra and calculus | Built | A maths teacher to read the Nepali step lines; try it on a phone |
-| Brand | Mascot, logo, icons and screens in place | Nepali wordmark; check the look on real phones |
+| Brand | Mascot, logo, icons and calmer grey and pastel screens in place | Nepali wordmark; check the look on real phones |
 
 ## What works today
 

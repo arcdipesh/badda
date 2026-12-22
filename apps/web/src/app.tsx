@@ -67,8 +67,8 @@ function Home() {
       </header>
       <h2 class="hidden">{t(T.tools)}</h2>
       <ul class="tools">
-        {app.tools.map(({ id, label, title, icon: Icon }) => (
-          <li key={id}><a href={`#/t/${id}`} title={t(title)}><Icon size={36} />{t(label)}</a></li>
+        {app.tools.map(({ id, kind, label, title, icon: Icon }) => (
+          <li key={id}><a href={`#/t/${id}`} title={t(title)}><span class={`badge ${kind}-kind`}><Icon size={30} /></span>{t(label)}</a></li>
         ))}
       </ul>
     </>
@@ -84,7 +84,7 @@ function Which({ choices }: { choices: ToolManifest[] }) {
         <h1><Line /></h1>
       </section>
       <ul class="picks">
-        {choices.map((c) => <li key={c.id}><button onClick={() => app.pickChoice(c)}><c.icon size={30} />{t(c.title)}</button></li>)}
+        {choices.map((c) => <li key={c.id}><button onClick={() => app.pickChoice(c)}><span class={`badge ${c.kind}-kind`}><c.icon size={28} /></span>{t(c.title)}</button></li>)}
       </ul>
     </>
   );

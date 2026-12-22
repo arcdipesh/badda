@@ -8,6 +8,7 @@ export const manifest: ToolManifest = {
   title: { en: 'Units', ne: 'नाप र तौल' },
   label: { en: 'Units', ne: 'नाप-तौल' },
   icon: UnitsIcon,
+  kind: 'numbers',
   order: 70,
   summary: { en: 'Tola, dharni, pau, mana, pathi, kg, feet, °C and more', ne: 'तोला, धार्नी, पाउ, माना, पाथी, केजी, फिट, °C र अरू' },
   examples: ['10 tola kati gram', '5 feet 6 inch lai cm', '2 dharni lai kg', '3 pathi kati litre', '1 pau kati gram', '100 fahrenheit in celsius', '५ तोला कति ग्राम', 'unit converter'],

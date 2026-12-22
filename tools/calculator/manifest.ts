@@ -8,6 +8,7 @@ export const manifest: ToolManifest = {
   title: { en: 'Calculator', ne: 'क्यालकुलेटर' },
   label: { en: 'Calculator', ne: 'हिसाब' },
   icon: EverydayMathIcon,
+  kind: 'numbers',
   order: 60,
   summary: { en: 'Exact sums, percentages, lakh and crore', ne: 'जोड, घटाउ, प्रतिशत, लाख र करोड' },
   examples: ['1200 ko 13%', '5 lakh 50 hajar / 12', '1500 + 13%', '25 guna 4', 'hisab gara', 'calculator khola', 'सय जोड पचास हिसाब'],

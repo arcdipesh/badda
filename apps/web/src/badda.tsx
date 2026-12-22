@@ -22,7 +22,6 @@ export const Wordmark = () => (
     </g>
     <circle cx="183" cy="82" r="8.5" fill="currentColor" />
     <circle cx="257" cy="82" r="8.5" fill="currentColor" />
-    <path class="halo" d="M152 126 Q215 164 281 126" fill="none" stroke-width="19" stroke-linecap="round" />
     <path d="M152 126 Q215 164 281 126" fill="none" stroke="#DC143C" stroke-width="12" stroke-linecap="round" />
   </svg>
 );

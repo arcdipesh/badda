@@ -8,6 +8,7 @@ export const manifest: ToolManifest = {
   title: { en: 'Land units', ne: 'जग्गाको नाप' },
   label: { en: 'Land', ne: 'जग्गा' },
   icon: LandIcon,
+  kind: 'numbers',
   order: 50,
   summary: { en: 'Ropani, aana, bigha, kattha, square metres and feet', ne: 'रोपनी, आना, बिघा, कट्ठा, वर्गमिटर र वर्गफिट' },
   examples: [

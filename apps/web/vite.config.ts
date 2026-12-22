@@ -54,8 +54,8 @@ export default defineConfig({
         lang: 'en',
         start_url: '/',
         display: 'standalone',
-        background_color: '#ffffff',
-        theme_color: '#003893',
+        background_color: '#f3f4f6',
+        theme_color: '#dfe8f6',
         categories: ['utilities', 'productivity'],
         icons: [
           { src: '/icon-192.png', sizes: '192x192', type: 'image/png' },

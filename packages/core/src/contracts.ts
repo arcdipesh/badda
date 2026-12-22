@@ -31,6 +31,8 @@ export interface ToolManifest {
   label: Localized;
   /** From @badda/ui. */
   icon: ComponentType<{ size?: number }>;
+  /** Sets the pastel behind its icon: papers and photos, numbers, or games. */
+  kind: 'files' | 'numbers' | 'games';
   /** Place on the home screen, lowest first. */
   order: number;
   summary: Localized;

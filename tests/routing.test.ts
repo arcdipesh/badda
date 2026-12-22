@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { EngineHost, ToolRegistry, createCleaner, createRouter, type EngineConfig } from '@badda/core';
+import { EngineHost, ToolRegistry, createCleaner, createRouter, joinNumbers, numbersFromWords, type EngineConfig } from '@badda/core';
 import { adapters, engineConfig } from '@badda/engines';
 import lexicon from '../data/lexicon.json';
 import heldOut from '../data/routing-tests.json';
@@ -26,6 +26,11 @@ for (const engine of adapters.filter((a) => a.slot === 'intent')) {
       const result = await route(say);
       expect(result.kind === 'open' && result.tool.id).toBe(tool);
     });
+    // Speech recognisers write Devanagari with joined endings, and numbers in words.
+    it.each(heldOut.spoken)('spoken: $say', async ({ say, tool }) => {
+      const result = await route(say);
+      expect(result.kind === 'open' && result.tool.id).toBe(tool);
+    });
     it.each(heldOut.notOpen)('does not guess: %s', async (phrase) => {
       expect((await route(phrase)).kind).not.toBe('open');
     });
@@ -35,5 +40,18 @@ for (const engine of adapters.filter((a) => a.slot === 'intent')) {
 describe('values read from a phrase', () => {
   it.each(heldOut.slots)('$say', ({ say, tool, slots }) => {
     expect(manifests[tool]!.readSlots!(clean(say))).toEqual(slots);
+  });
+});
+
+describe('numbers in words', () => {
+  it.each([
+    ['पाँच सय', '500'], ['दुई सय पच्चीस', '225'], ['एक लाख बीस हजार', '120000'], ['दुई करोड पचास लाख', '25000000'], ['सय', '100'], ['डेढ सय', '150'],
+    ['पाँच लाख दुई सय', '500200'], ['साढे सात हजार', '7500'], ['सवा दुई', '2.25'], ['पौने तीन', '2.75'], ['5 lakh 20 hajar', '520000'], ['1.5 लाख', '150000'],
+    ['twenty five', '25'], ['two hundred thirty four', '234'], ['three hundred thousand', '300000'], ['two thousand twenty four', '2024'], ['one hundred five', '105'],
+    ['300 400', '300 400'], ['दुई तीन', '2 3'], ['2081 5 12', '2081 5 12'], ['जग्गा ठूलो छ', 'जग्गा ठूलो छ'], ['छ रोपनी', '6 रोपनी'], ['photo 5', 'photo 5'],
+  ])('%s', (said, digits) => expect(joinNumbers(said.split(' ')).join(' ')).toBe(digits));
+  it('leaves a sentence without them alone', () => {
+    expect(numbersFromWords('5 lakh  ko 2%')).toBe('5 lakh  ko 2%');
+    expect(numbersFromWords('पाँच लाखको दुई प्रतिशत')).toBe('500000 को 2 प्रतिशत');
   });
 });

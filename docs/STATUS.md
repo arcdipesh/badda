@@ -1,6 +1,6 @@
 # Status
 
-Last updated 22 Dec 2026, version 2026.12.14. Current step: Phase 1 tools are built except feedback, which needs the live site, so Phase 2 has started.
+Last updated 22 Dec 2026, version 2026.12.15. Current step: Phase 1 tools are built except feedback, which needs the live site, so Phase 2 has started.
 
 | Plan | State | Left to do |
 | --- | --- | --- |
@@ -17,6 +17,7 @@ Last updated 22 Dec 2026, version 2026.12.14. Current step: Phase 1 tools are bu
 | R1 Algebra and calculus | Built | A maths teacher to read the Nepali step lines; try it on a phone |
 | R2 Statistics | Built | Someone who teaches statistics to read the wording, in Nepali above all; try real survey data |
 | R3 Research papers | Built | Try it on the live site; before launch, a free OpenAlex key behind a small Cloudflare function, or our own index (see [decision 0008](decisions/0008-papers.md)) |
+| Speaking to Badda | Built (not in the first plan) | Try it on real phones, in Nepali and English, in a noisy room |
 | Brand | Mascot, logo, icons and calmer grey and pastel screens in place | Nepali wordmark; check the look on real phones |
 
 ## What works today
@@ -34,7 +35,7 @@ Last updated 22 Dec 2026, version 2026.12.14. Current step: Phase 1 tools are bu
 - **Units:** length, weight, volume and temperature, with tola, dharni, pau, mana, pathi and muri
 - **Nepali dates:** BS to AD and back, 2000 to 2089 BS, with the weekday
 - **Land units:** ropani and bigha systems, square metres and feet
-- Requests in English, romanized Nepali and Devanagari, with buttons when Badda is unsure
+- Requests in English, romanized Nepali and Devanagari, typed or spoken, with buttons when Badda is unsure
 - History, English and Nepali screens, light and dark, offline after one visit
 
 ## Known limits
@@ -55,7 +56,8 @@ Last updated 22 Dec 2026, version 2026.12.14. Current step: Phase 1 tools are bu
 - Papers with no DOI that only sit in a university library, such as many Nepali theses, are often in neither catalogue.
 - APA citations are plain text, without italics.
 - A number date such as 2030-01-15 is read as AD up to 2043 and as BS from 2044. The Calendar box switches it.
-- Nepali number words work for units and land, but not inside sums.
+- Speaking needs internet in most browsers, and the browser's maker turns the sound into text. Firefox has no such service, so there is no microphone button there. An iPhone app opened from the home screen may refuse it.
+- Numbers in words work up to अर्ब, in Nepali and English. "छ" at the end of a sentence is read as "is", not six.
 - Nepali reply lines need a review by a second native speaker.
 
 ## Who has what

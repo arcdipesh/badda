@@ -3,6 +3,15 @@ import type { Localized } from '@badda/core';
 export const T = {
   ask: { en: 'Ask Badda', ne: 'Badda लाई भन' },
   send: { en: 'Send', ne: 'पठाऊ' },
+  speak: { en: 'Speak', ne: 'बोल' },
+  stop: { en: 'Done speaking', ne: 'बोलिसकेँ' },
+  cancel: { en: 'Cancel', ne: 'रद्द गर' },
+  speakIn: { en: 'Language you speak', ne: 'बोल्ने भाषा' },
+  speakNote: {
+    en: 'Your browser turns speech into text. Most browsers send the sound to their maker for this, such as Google or Apple. Badda gets only the words, and keeps them on this device.',
+    ne: 'बोलेको कुरालाई अक्षरमा ब्राउजरले बदल्छ। त्यसका लागि धेरै ब्राउजरले आवाज आफ्नो कम्पनीलाई पठाउँछन्, जस्तै Google वा Apple। Badda ले शब्द मात्र पाउँछ, र ती यही डिभाइसमा रहन्छन्।',
+  },
+  speakStart: { en: 'OK, listen', ne: 'हुन्छ, सुन' },
   hint: { en: 'photo compress garde ta', ne: 'photo compress garde ta' },
   main: { en: 'Main', ne: 'मुख्य' },
   tools: { en: 'Tools', ne: 'साधनहरू' },

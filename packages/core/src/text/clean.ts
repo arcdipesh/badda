@@ -1,9 +1,9 @@
 import type { CleanQuery, Register } from '../contracts';
+import { joinNumbers } from '../numbers';
 
 export interface Lexicon {
   /** canonical word -> every way people write it. Multi-word variants are allowed. */
   words: Record<string, string[]>;
-  numbers: Record<string, number>;
   /** Dropped before matching. */
   fillers: string[];
   casual: string[];
@@ -22,8 +22,29 @@ export function splitWords(raw: string): string[] {
     .normalize('NFC')
     .toLowerCase()
     .replace(/[०-९]/g, (d) => String(d.charCodeAt(0) - 0x0966))
-    .replace(/(\d),(?=\d)/g, '$1');
+    .replace(/(\d),(?=\d)/g, '$1')
+    .replace(/['’]s\b/g, '');
   return text.match(WORD) ?? [];
+}
+
+/** Endings that Nepali joins to a word: "फोटोको", "फोटोलाई". */
+const JOINED = /(हरूको|हरूलाई|हरू|हरु|लाई|बाट|सम्म|सँग|द्वारा|को|का|की|मा|ले)$/;
+/** "गरिदेऊ", "गरिदिनुहोस्", "गर्नुहोस्", "गर्ने", and "घटाइदेऊ", which is "घटाउ" underneath. */
+const VERB: [RegExp, string][] = [
+  [/ाइ(देउ|देउन|दे|दिनु|दिनुस्|दिनुहोस्|दिनुहोला)$/, 'ाउ'], [/ि?(देउ|देउन|दिनु|दिनुस्|दिनुहोस्|दिनुहोला)$/, ''],
+  [/्?(नुहोस्|नुहोला|नुस्|नु|ने|न)$/, ''],
+];
+
+/** The spellings to try for a Devanagari word, plainest last. */
+export function* stems(word: string): Generator<string> {
+  const short = word.replace(/ऊ/g, 'उ');
+  if (short !== word) yield short;
+  const noun = short.replace(JOINED, '');
+  if (noun !== short && noun.length > 1) yield noun;
+  for (const [end, put] of VERB) {
+    const verb = short.replace(end, put);
+    if (verb !== short && verb.length > 1) yield verb;
+  }
 }
 
 export function createCleaner(lexicon: Lexicon): Cleaner {
@@ -37,7 +58,6 @@ export function createCleaner(lexicon: Lexicon): Cleaner {
     }
   }
   phrases.sort((a, b) => b[0].length - a[0].length);
-  const numbers = new Map(Object.entries(lexicon.numbers).map(([w, n]) => [w.normalize('NFC'), String(n)]));
   const setOf = (list: string[]) => new Set(list.map((w) => w.normalize('NFC')));
   const fillers = setOf(lexicon.fillers), casual = setOf(lexicon.casual), formal = setOf(lexicon.formal);
 
@@ -47,8 +67,10 @@ export function createCleaner(lexicon: Lexicon): Cleaner {
       : words.some((w) => casual.has(w)) ? 'casual' : 'friendly';
     let line = ` ${words.join(' ')} `;
     for (const [from, to] of phrases) line = line.replaceAll(from, to);
-    const tokens = line.trim().split(' ').filter(Boolean)
-      .map((w) => single.get(w) ?? numbers.get(w) ?? w)
+    const known = (w: string) => single.has(w) || fillers.has(w);
+    const tokens = joinNumbers(line.trim().split(' ').filter(Boolean))
+      .map((w) => (known(w) || !/^[ऀ-ॿ]/.test(w) ? w : [...stems(w)].find(known) ?? w))
+      .map((w) => single.get(w) ?? w)
       .filter((w) => !fillers.has(w));
     return { raw, tokens, register };
   };

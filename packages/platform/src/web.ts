@@ -1,4 +1,5 @@
 import type { Capability, DeviceInfo, Platform } from '@badda/core';
+import { createListen } from './speech';
 
 interface InstallEvent extends Event {
   prompt(): Promise<unknown>;
@@ -81,6 +82,7 @@ export function createWebPlatform(): Platform {
           }
         }
       : undefined,
+    listen: createListen(),
     settings: {
       get(key) {
         try {

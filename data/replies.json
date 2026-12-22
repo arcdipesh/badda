@@ -226,5 +226,41 @@
     "casual": { "en": "Library le jawaf diyena. Ek chin ma feri gara.", "ne": "लाइब्रेरीले जवाफ दिएन। एक छिनमा फेरि गर।" },
     "friendly": { "en": "The catalogues did not answer. Try again in a minute.", "ne": "सूचीहरूले जवाफ दिएनन्। एक मिनेटमा फेरि कोसिस गर।" },
     "formal": { "en": "The catalogues did not respond. Please try again in a minute.", "ne": "सूचीहरूबाट जवाफ आएन। कृपया एक मिनेटपछि फेरि प्रयास गर्नुहोस्।" }
+  },
+  "voice-ask": {
+    "mood": "explaining",
+    "casual": { "en": "Bhana. Pahila yo herna ta.", "ne": "भन। पहिला यो हेर त।" },
+    "friendly": { "en": "You can say it instead. Read this first.", "ne": "बोलेर पनि भन्न मिल्छ। पहिले यो पढ।" },
+    "formal": { "en": "You may speak your request. Please read this first.", "ne": "बोलेर पनि भन्न सक्नुहुन्छ। कृपया पहिले यो पढ्नुहोस्।" }
+  },
+  "voice-listening": {
+    "mood": "ready",
+    "casual": { "en": "Bhana, sundai chhu.", "ne": "भन, सुन्दै छु।" },
+    "friendly": { "en": "I'm listening.", "ne": "भन, सुनिरहेको छु।" },
+    "formal": { "en": "Please speak. I am listening.", "ne": "भन्नुहोस्, सुनिरहेको छु।" }
+  },
+  "voice-silent": {
+    "mood": "not-sure",
+    "casual": { "en": "Kehi sunina. Feri bhana.", "ne": "केही सुनिनँ। फेरि भन।" },
+    "friendly": { "en": "I didn't hear anything. Try again, a little closer.", "ne": "केही सुनिनँ। अलि नजिकबाट फेरि भन।" },
+    "formal": { "en": "Nothing was heard. Please try again, a little closer.", "ne": "केही सुनिएन। कृपया अलि नजिकबाट फेरि भन्नुहोस्।" }
+  },
+  "voice-blocked": {
+    "mood": "sorry",
+    "casual": { "en": "Mic khulena. Keyboard ko mic chalau na.", "ne": "माइक खुलेन। किबोर्डको माइक चलाऊ न।" },
+    "friendly": { "en": "I can't use the microphone here. Allow it in your browser, or use the mic on your keyboard.", "ne": "यहाँ माइक चलेन। ब्राउजरमा अनुमति देऊ, वा किबोर्डको माइक चलाऊ।" },
+    "formal": { "en": "The microphone is not available here. Please allow it in your browser, or use the one on your keyboard.", "ne": "यहाँ माइक चलेन। कृपया ब्राउजरमा अनुमति दिनुहोस्, वा किबोर्डको माइक प्रयोग गर्नुहोस्।" }
+  },
+  "voice-offline": {
+    "mood": "offline",
+    "casual": { "en": "Net chhaina, bolera hudaina. Lekha.", "ne": "नेट छैन, बोलेर हुँदैन। लेख।" },
+    "friendly": { "en": "Speaking needs internet. Typing works without it.", "ne": "बोलेर भन्न इन्टरनेट चाहिन्छ। लेख्न चाहिँदैन।" },
+    "formal": { "en": "Speaking needs an internet connection. Please type instead.", "ne": "बोलेर भन्न इन्टरनेट चाहिन्छ। कृपया लेख्नुहोस्।" }
+  },
+  "voice-failed": {
+    "mood": "sorry",
+    "casual": { "en": "Bujhina yaar. Feri bhana ki lekha.", "ne": "बुझिनँ यार। फेरि भन कि लेख।" },
+    "friendly": { "en": "That didn't work. Try again, or type it.", "ne": "यो भएन। फेरि भन, वा लेख।" },
+    "formal": { "en": "That did not work. Please try again, or type your request.", "ne": "यो हुन सकेन। कृपया फेरि भन्नुहोस्, वा लेख्नुहोस्।" }
   }
 }

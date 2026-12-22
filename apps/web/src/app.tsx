@@ -5,6 +5,7 @@ import type { Localized, Tool, ToolManifest } from '@badda/core';
 import { BackIcon, DeleteIcon, HistoryIcon, HomeIcon, InstallIcon, SendIcon, SettingsIcon, SyncIcon } from '@badda/ui';
 import { registerSW } from 'virtual:pwa-register';
 import { Badda, Line, Wordmark } from './badda';
+import { SpeakButton, SpeakPanel, stopListening } from './speak';
 import * as app from './state';
 import { T } from './strings';
 
@@ -47,6 +48,7 @@ const Asked = () => (app.asked.value ? <p class="asked">{app.asked.value}</p> : 
 
 function Home() {
   const text = useSignal('');
+  useEffect(() => stopListening, []);
   return (
     <>
       <header class="hello">
@@ -55,6 +57,7 @@ function Home() {
         <form
           onSubmit={(e) => {
             e.preventDefault();
+            stopListening();
             void app.submit(text.value);
           }}
         >
@@ -62,8 +65,10 @@ function Home() {
             type="text" enterKeyHint="go" autocomplete="off" aria-label={t(T.ask)} placeholder={t(T.hint)}
             value={text.value} onInput={(e) => (text.value = e.currentTarget.value)}
           />
+          <SpeakButton text={text} />
           <button aria-label={t(T.send)}><SendIcon /></button>
         </form>
+        <SpeakPanel text={text} />
       </header>
       <h2 class="hidden">{t(T.tools)}</h2>
       <ul class="tools">

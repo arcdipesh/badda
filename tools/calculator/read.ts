@@ -1,4 +1,4 @@
-import { plainDigits } from '@badda/core';
+import { numbersFromWords, plainDigits } from '@badda/core';
 
 const SCALES: [RegExp, number][] = [
   [/^(saya|hundred|सय)$/, 100], [/^(hajar|hazar|thousand|हजार)$/, 1000], [/^(lakh|lac|laakh|लाख)$/, 100_000],
@@ -9,14 +9,14 @@ const WORDS: [RegExp, string][] = [
   [/^(guna|gunaa|times|x|गुणा)$/, '*'], [/^(bhag|bhaag|भाग)$/, '/'],
   [/^(percent|pratishat|pratisat|प्रतिशत)$/, '%'], [/^(root|sqrt|vargamul|वर्गमूल)$/, 'sqrt'],
 ];
-const SKIP = /^(oi|badda|kati|ho|hunchha|huncha|hunxa|bhaneko|what|is|equals|calculate|hisab|gara|gar|garde|ta|na|yaar|please|hajur|को|कति|हो|हुन्छ|हिसाब|गर)$/;
+const SKIP = /^(oi|badda|kati|ho|hunchha|huncha|hunxa|bhaneko|what|is|equals|calculate|hisab|gara|gar|garde|ta|na|yaar|please|hajur|को|कति|हो|हुन्छ|हिसाब|गर|गरिदेऊ|गरिदेउ|लाई|ओइ|बड्डा)$/;
 
 /**
  * Turns "1 lakh 20 hajar ko 13%" into "120000 * 13%".
  * Null when any word is not about sums, or with `needsOperator` when there is nothing to work out.
  */
 export function toExpression(raw: string, needsOperator = false): string | null {
-  const text = plainDigits(raw.normalize('NFC').toLowerCase())
+  const text = numbersFromWords(plainDigits(raw.normalize('NFC').toLowerCase()))
     .replace(/(\d),(?=\d)/g, '$1')
     .replace(/divided by/g, '/').replace(/multiplied by/g, '*').replace(/square root( of)?|√/g, 'sqrt')
     .replace(/[×✕]/g, '*').replace(/÷/g, '/').replace(/[−–]/g, '-').replace(/\*\*/g, '^');

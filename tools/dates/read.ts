@@ -1,4 +1,4 @@
-import { plainDigits, splitWords, type CleanQuery, type Slots } from '@badda/core';
+import { joinNumbers, plainDigits, splitWords, type CleanQuery, type Slots } from '@badda/core';
 import { AD_SPELLINGS, BS_SPELLINGS } from './months';
 
 /**
@@ -11,7 +11,7 @@ export function readDate({ raw }: CleanQuery): Slots {
     const [year, month, day] = found.slice(1).map(Number) as [number, number, number];
     return { from: year >= 2044 ? 'bs' : 'ad', year, month, day };
   }
-  const words = splitWords(raw);
+  const words = joinNumbers(splitWords(raw));
   const numbers = words.filter((w) => /^\d+$/.test(w)).map(Number);
   const year = numbers.find((n) => n >= 1000 && n <= 9999);
   const day = numbers.find((n) => n >= 1 && n <= 32);

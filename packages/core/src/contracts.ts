@@ -360,6 +360,23 @@ export interface DeviceInfo {
   language: string;
 }
 
+export interface ListenOptions {
+  /** Such as "ne-NP". */
+  language: string;
+  /** The words so far. They can still change. */
+  onWords(text: string): void;
+}
+/** Why nothing was heard. "blocked" is no microphone permission, or no speech service in this browser. */
+export type ListenProblem = 'blocked' | 'silent' | 'offline' | 'failed' | 'cancelled';
+export interface Listening {
+  /** Settles once, with the final words or the problem. */
+  done: Promise<{ text: string } | { problem: ListenProblem }>;
+  /** Stop listening and use what was heard so far. */
+  finish(): void;
+  /** Stop and throw it away. */
+  cancel(): void;
+}
+
 export interface Platform {
   device: DeviceInfo;
   capabilities(): Set<Capability>;
@@ -371,6 +388,8 @@ export interface Platform {
   /** Only works right after a tap or click. */
   copy(text: string): Promise<void>;
   share?: (files: File[]) => Promise<void>;
+  /** Speech to text. Missing where the browser has none. Only works right after a tap or click. */
+  listen?: (options: ListenOptions) => Listening;
   settings: {
     get(key: string): string | undefined;
     set(key: string, value: string): void;

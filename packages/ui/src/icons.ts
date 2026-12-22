@@ -41,6 +41,8 @@ export {
   House as HomeIcon,
   Search as SearchIcon,
   ArrowUp as SendIcon,
+  Mic as SpeakIcon,
+  Square as StopIcon,
   History as HistoryIcon,
   Settings as SettingsIcon,
   Languages as LanguageIcon,

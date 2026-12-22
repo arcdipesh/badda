@@ -1,4 +1,5 @@
 import { joinNumbers, plainDigits, splitWords, type CleanQuery, type Slots } from '@badda/core';
+import { askedHoliday } from './holidays';
 import { AD_SPELLINGS, BS_SPELLINGS } from './months';
 
 /**
@@ -11,6 +12,9 @@ export function readDate({ raw }: CleanQuery): Slots {
     const [year, month, day] = found.slice(1).map(Number) as [number, number, number];
     return { from: year >= 2044 ? 'bs' : 'ad', year, month, day };
   }
+  const now = new Date();
+  const holiday = askedHoliday(raw, `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`);
+  if (holiday) return { from: 'bs', ...holiday };
   const words = joinNumbers(splitWords(raw));
   const numbers = words.filter((w) => /^\d+$/.test(w)).map(Number);
   const year = numbers.find((n) => n >= 1000 && n <= 9999);

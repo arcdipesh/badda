@@ -1,5 +1,7 @@
 import { BS_EPOCH_UTC, BS_FIRST_YEAR, BS_MONTHS } from './bs-months';
 
+export { BS_FIRST_YEAR };
+
 export interface CalendarDate {
   year: number;
   /** 1 to 12. */

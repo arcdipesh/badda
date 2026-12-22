@@ -71,6 +71,10 @@
     {"say": "twenty five times four", "tool": "calculator"}
   ],
   "open": [
+    {"say": "dashain kahile ho", "tool": "dates"},
+    {"say": "calendar khola", "tool": "dates"},
+    {"say": "yo mahina ko patro", "tool": "dates"},
+    {"say": "नेपाली पात्रो देखाऊ", "tool": "dates"},
     {"say": "8 aana kati ropani huncha", "tool": "land-units"},
     {"say": "oi badda 3 kattha lai sq ft ma badla ta", "tool": "land-units"},
     {"say": "mero jagga 12 dhur", "tool": "land-units"},

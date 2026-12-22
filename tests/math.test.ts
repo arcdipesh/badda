@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { HOLIDAYS, askedHoliday } from '../tools/dates/holidays';
 import {
   EngineHost, adToBs, bsMonthLength, bsToAd, convertMeasure, groupDigits, weekday, type EngineConfig,
 } from '@badda/core';
@@ -32,6 +33,20 @@ for (const engine of adapters.filter((a) => a.slot === 'arithmetic')) {
     });
   });
 }
+
+describe('holidays', () => {
+  it.each(Object.entries(HOLIDAYS))('%s: every BS date is the AD date printed beside it', (year, list) => {
+    for (const { bs: [month, day], ad, name } of list) {
+      const date = bsToAd({ year: Number(year), month, day })!;
+      expect(`${date.year}-${String(date.month).padStart(2, '0')}-${String(date.day).padStart(2, '0')}`, name.en).toBe(ad);
+    }
+  });
+  it.each([
+    ['dashain kahile ho', '2026-06-01', [2083, 6, 31]], ['दशैं कहिले हो', '2026-10-20', [2083, 7, 3]], ['tihar kun din ho', '2027-02-01', [2083, 7, 26]],
+    ['when is holi', '2026-12-22', [2083, 12, 7]], ['lhosar kahile', '2026-12-22', [2083, 9, 15]], ['lhosar kahile', '2027-01-20', [2083, 10, 24]],
+    ['dashain ko photo', '2026-06-01', null], ['kahile hola', '2026-06-01', null],
+  ] as const)('%s on %s', (raw, today, date) => expect(askedHoliday(raw, today)).toEqual(date && { year: date[0], month: date[1], day: date[2] }));
+});
 
 describe('calendar', () => {
   // Known dates from outside the conversion table.

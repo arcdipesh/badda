@@ -8,6 +8,8 @@
     "resize": ["risize", "naap", "रिसाइज"],
     "jpg": ["jpeg", "जेपीजी", "जेपिजी"],
     "png": ["पीएनजी", "पिएनजी"],
+    "calendar": ["patro", "paatro", "calender", "kalendar", "पात्रो", "क्यालेन्डर"],
+    "holiday": ["bida", "bidaa", "chhutti", "chutti", "holidays", "बिदा", "छुट्टी"],
     "date": ["miti", "gate", "tarikh", "मिति", "गते", "तारिख"],
     "today": ["aaja", "aja", "aajako", "aajko", "आज", "आजको"],
     "bs": ["b s", "bikram sambat", "bikram", "bikram samvat", "वि सं", "विक्रम संवत्"],

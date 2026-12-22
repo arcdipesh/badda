@@ -158,7 +158,7 @@ test('sums, units and dates answer straight from the box', async ({ page }) => {
   await expect(page.locator('.answer')).toHaveText('25 April 2015 Saturday');
   await page.getByLabel('Calendar').selectOption('ad');
   await expect(page.locator('.answer')).toHaveText('12 Baisakh 2072 Saturday');
-  await page.getByLabel('Day').fill('31');
+  await page.getByRole('textbox', { name: 'Day' }).fill('31');
   await expect(page.locator('.problem')).toBeVisible();
 });
 

@@ -55,6 +55,8 @@ export {
   Trash2 as DeleteIcon,
   X as CloseIcon,
   ArrowLeft as BackIcon,
+  ChevronLeft as PreviousIcon,
+  ChevronRight as NextIcon,
   Ellipsis as MoreIcon,
   Play as PlayIcon,
   Check as DoneIcon,

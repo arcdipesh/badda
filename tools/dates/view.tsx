@@ -1,9 +1,10 @@
-import { useSignal } from '@preact/signals';
+import { useComputed, useSignal } from '@preact/signals';
 import {
   BS_LAST_YEAR, adToBs, bsToAd, weekday,
   type CalendarDate, type Lang, type Localized, type ToolViewProps,
 } from '@badda/core';
 import { DatesIcon } from '@badda/ui';
+import { MonthCalendar } from './calendar';
 import { AD_NAMES, BS_NAMES, DAYS } from './months';
 
 type Calendar = 'bs' | 'ad';
@@ -48,6 +49,10 @@ export function View({ slots, lang }: ToolViewProps) {
     month.value = String(date.month);
     day.value = String(date.day);
   };
+  const shown = useComputed(() => {
+    const date = { year: Number(year.value), month: Number(month.value), day: Number(day.value) };
+    return from.value === 'bs' ? (bsToAd(date) ? date : undefined) : adToBs(date);
+  });
   const typed: CalendarDate = { year: Number(year.value), month: Number(month.value), day: Number(day.value) };
   const other = from.value === 'bs' ? bsToAd(typed) : adToBs(typed);
   const target: Calendar = from.value === 'bs' ? 'ad' : 'bs';
@@ -61,8 +66,12 @@ export function View({ slots, lang }: ToolViewProps) {
     </label>
   );
 
+  // Someone who asked about a date sees the answer first. Everyone else came for the calendar.
+  const calendar = <MonthCalendar chosen={shown} today={adToBs(now)} lang={lang} onPick={(date) => set('bs', date)} />;
+
   return (
     <>
+      {!slots.from && calendar}
       <div class="fields">
         <label class="field">
           <span>{TEXT.from[lang]}</span>
@@ -95,6 +104,7 @@ export function View({ slots, lang }: ToolViewProps) {
         </>
       )}
       <div class="actions"><button onClick={() => set('ad', today())}><DatesIcon />{TEXT.today[lang]}</button></div>
+      {slots.from && calendar}
     </>
   );
 }

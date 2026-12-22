@@ -46,6 +46,6 @@ Slots are added when their first tool is built. `intent`, `image-codec`, `arithm
 | algebra | Badda's own, with steps | SymPy on Pyodide |
 | stats | Badda's own, matched to SciPy | SciPy on Pyodide |
 | game-ai | Alpha-beta search | Monte Carlo search |
-| papers | OpenAlex | Own index with NepJOL |
+| papers | OpenAlex and Crossref (NepJOL) | Own index |
 
 Not planned: a DWG viewer.

@@ -1,0 +1,844 @@
+{
+ "about": {
+  "results": [
+   {
+    "id": "https://openalex.org/W4381089877",
+    "doi": "https://doi.org/10.36348/sjet.2023.v08i06.001",
+    "display_name": "Causes of Delay in Construction Projects in Nepal",
+    "publication_year": 2023,
+    "type": "article",
+    "is_retracted": false,
+    "cited_by_count": 30,
+    "primary_location": {
+     "landing_page_url": "https://doi.org/10.36348/sjet.2023.v08i06.001",
+     "pdf_url": "https://doi.org/10.36348/sjet.2023.v08i06.001",
+     "source": {
+      "display_name": "Saudi Journal of Engineering and Technology",
+      "is_suspected_hijacked": false
+     }
+    },
+    "best_oa_location": {
+     "landing_page_url": "https://doi.org/10.36348/sjet.2023.v08i06.001",
+     "pdf_url": "https://doi.org/10.36348/sjet.2023.v08i06.001",
+     "source": {
+      "display_name": "Saudi Journal of Engineering and Technology",
+      "is_suspected_hijacked": false
+     }
+    },
+    "open_access": {
+     "is_oa": true,
+     "oa_url": "https://doi.org/10.36348/sjet.2023.v08i06.001"
+    },
+    "biblio": {
+     "volume": "8",
+     "issue": "06",
+     "first_page": "108",
+     "last_page": "114"
+    },
+    "authorships": [
+     {
+      "author": {
+       "display_name": "Mahendra Bhattarai"
+      },
+      "countries": [
+       "GB"
+      ],
+      "raw_author_name": "Mahendra Bhattarai"
+     }
+    ],
+    "abstract_inverted_index": null
+   },
+   {
+    "id": "https://openalex.org/W4410717157",
+    "doi": "https://doi.org/10.55214/25768484.v9i5.7420",
+    "display_name": "An assessment of construction delay management: A Nepalese perspective",
+    "publication_year": 2025,
+    "type": "article",
+    "is_retracted": false,
+    "cited_by_count": 4,
+    "primary_location": {
+     "landing_page_url": "https://doi.org/10.55214/25768484.v9i5.7420",
+     "pdf_url": "https://learning-gate.com/index.php/2576-8484/article/download/7420/2554",
+     "source": {
+      "display_name": "Edelweiss Applied Science and Technology",
+      "is_suspected_hijacked": false
+     }
+    },
+    "best_oa_location": {
+     "landing_page_url": "https://doi.org/10.55214/25768484.v9i5.7420",
+     "pdf_url": "https://learning-gate.com/index.php/2576-8484/article/download/7420/2554",
+     "source": {
+      "display_name": "Edelweiss Applied Science and Technology",
+      "is_suspected_hijacked": false
+     }
+    },
+    "open_access": {
+     "is_oa": true,
+     "oa_url": "https://learning-gate.com/index.php/2576-8484/article/download/7420/2554"
+    },
+    "biblio": {
+     "volume": "9",
+     "issue": "5",
+     "first_page": "2157",
+     "last_page": "2168"
+    },
+    "authorships": [
+     {
+      "author": {
+       "display_name": "Om Prakash Giri"
+      },
+      "countries": [
+       "NP"
+      ],
+      "raw_author_name": "Om Prakash Giri"
+     },
+     {
+      "author": {
+       "display_name": "Anuska Pahari"
+      },
+      "countries": [
+       "NP"
+      ],
+      "raw_author_name": "Anuska Pahari"
+     },
+     {
+      "author": {
+       "display_name": "Basu Dev Lamichhane"
+      },
+      "countries": [
+       "NP"
+      ],
+      "raw_author_name": "Basu Dev Lamichhane"
+     }
+    ],
+    "abstract_inverted_index": null
+   },
+   {
+    "id": "https://openalex.org/W7131629250",
+    "doi": "https://doi.org/10.1016/j.wdp.2026.100769",
+    "display_name": "Evaluating the key causes and impacts of delays in municipal construction projects in Nepal",
+    "publication_year": 2026,
+    "type": "article",
+    "is_retracted": false,
+    "cited_by_count": 4,
+    "primary_location": {
+     "landing_page_url": "https://doi.org/10.1016/j.wdp.2026.100769",
+     "pdf_url": null,
+     "source": {
+      "display_name": "World Development Perspectives",
+      "is_suspected_hijacked": false
+     }
+    },
+    "best_oa_location": null,
+    "open_access": {
+     "is_oa": false,
+     "oa_url": null
+    },
+    "biblio": {
+     "volume": "41",
+     "issue": null,
+     "first_page": "100769",
+     "last_page": "100769"
+    },
+    "authorships": [
+     {
+      "author": {
+       "display_name": "Madhav Prasad Koirala"
+      },
+      "countries": [
+       "NP"
+      ],
+      "raw_author_name": "Madhav Prasad Koirala"
+     },
+     {
+      "author": {
+       "display_name": "Asmita Bhusal"
+      },
+      "countries": [
+       "NP"
+      ],
+      "raw_author_name": "Asmita Bhusal"
+     }
+    ],
+    "abstract_inverted_index": null
+   },
+   {
+    "id": "https://openalex.org/W3164976130",
+    "doi": null,
+    "display_name": "Delay in Building Construction Projects in Developing Countries : A Case Study of Nepal",
+    "publication_year": 2005,
+    "type": "article",
+    "is_retracted": false,
+    "cited_by_count": 4,
+    "primary_location": {
+     "landing_page_url": "http://dspace.kci.go.kr/handle/kci/1467821",
+     "pdf_url": null,
+     "source": {
+      "display_name": "대한설비관리학회지",
+      "is_suspected_hijacked": false
+     }
+    },
+    "best_oa_location": null,
+    "open_access": {
+     "is_oa": false,
+     "oa_url": null
+    },
+    "biblio": {
+     "volume": null,
+     "issue": null,
+     "first_page": null,
+     "last_page": null
+    },
+    "authorships": [
+     {
+      "author": {
+       "display_name": "니르멀"
+      },
+      "countries": [],
+      "raw_author_name": "니르멀"
+     },
+     {
+      "author": {
+       "display_name": "Youngdae Lee"
+      },
+      "countries": [],
+      "raw_author_name": "Youngdae Lee"
+     },
+     {
+      "author": {
+       "display_name": "Kim Soo Yong"
+      },
+      "countries": [],
+      "raw_author_name": "Kim Soo Yong"
+     },
+     {
+      "author": {
+       "display_name": "김사명"
+      },
+      "countries": [],
+      "raw_author_name": "김사명"
+     }
+    ],
+    "abstract_inverted_index": null
+   },
+   {
+    "id": "https://openalex.org/W4400833165",
+    "doi": "https://doi.org/10.3126/injet-indev.v1i1.67935",
+    "display_name": "Analysis of Payment Delay in Road Construction Projects: The Case Road Division Surkhet, Nepal",
+    "publication_year": 2024,
+    "type": "article",
+    "is_retracted": false,
+    "cited_by_count": 12,
+    "primary_location": {
+     "landing_page_url": "http://dx.doi.org/10.3126/injet-indev.v1i1.67935",
+     "pdf_url": "https://www.nepjol.info/index.php/injetindev/article/download/67935/51835",
+     "source": {
+      "display_name": "International Journal on Engineering Technology and Infrastructure Development",
+      "is_suspected_hijacked": false
+     }
+    },
+    "best_oa_location": {
+     "landing_page_url": "http://dx.doi.org/10.3126/injet-indev.v1i1.67935",
+     "pdf_url": "https://www.nepjol.info/index.php/injetindev/article/download/67935/51835",
+     "source": {
+      "display_name": "International Journal on Engineering Technology and Infrastructure Development",
+      "is_suspected_hijacked": false
+     }
+    },
+    "open_access": {
+     "is_oa": true,
+     "oa_url": "https://www.nepjol.info/index.php/injetindev/article/download/67935/51835"
+    },
+    "biblio": {
+     "volume": "1",
+     "issue": "1",
+     "first_page": "36",
+     "last_page": "51"
+    },
+    "authorships": [
+     {
+      "author": {
+       "display_name": "Top Narayan Paudel"
+      },
+      "countries": [
+       "NP"
+      ],
+      "raw_author_name": "Top Narayan Paudel"
+     },
+     {
+      "author": {
+       "display_name": "Subash Kumar Bhattarai"
+      },
+      "countries": [
+       "NP"
+      ],
+      "raw_author_name": "Subash Kumar Bhattarai"
+     },
+     {
+      "author": {
+       "display_name": "Uttam Neupane"
+      },
+      "countries": [
+       "NP"
+      ],
+      "raw_author_name": "Uttam Neupane"
+     }
+    ],
+    "abstract_inverted_index": {
+     "Payment": [
+      0
+     ],
+     "has": [
+      1
+     ],
+     "been": [
+      2
+     ],
+     "an": [
+      3
+     ],
+     "issue": [
+      4
+     ],
+     "of": [
+      5
+     ],
+     "major": [
+      6
+     ],
+     "concern": [
+      7
+     ],
+     "in": [
+      8,
+      24
+     ],
+     "the": [
+      9
+     ],
+     "construction": [
+      10
+     ],
+     "industry": [
+      11
+     ],
+     "and": [
+      12
+     ],
+     "most": [
+      13
+     ],
+     "contractors": [
+      14
+     ],
+     "reported": [
+      15
+     ],
+     "that": [
+      16
+     ],
+     "they": [
+      17
+     ],
+     "have": [
+      18
+     ],
+     "gone": [
+      19
+     ],
+     "through": [
+      20
+     ],
+     "late": [
+      21
+     ],
+     "payment": [
+      22
+     ],
+     "situations": [
+      23
+     ],
+     "government-funded": [
+      25
+     ],
+     "projects.": [
+      26
+     ]
+    }
+   }
+  ]
+ },
+ "by": {
+  "results": [
+   {
+    "id": "https://openalex.org/W4385201641",
+    "doi": "https://doi.org/10.4236/eng.2023.157033",
+    "display_name": "Perception-Based Assessment of the Factors Causing Delays in Construction Projects",
+    "publication_year": 2023,
+    "type": "article",
+    "is_retracted": false,
+    "cited_by_count": 0,
+    "primary_location": {
+     "landing_page_url": "https://doi.org/10.4236/eng.2023.157033",
+     "pdf_url": "https://www.scirp.org/journal/PaperDownload.aspx?paperID=126541",
+     "source": {
+      "display_name": "Engineering",
+      "is_suspected_hijacked": false
+     }
+    },
+    "best_oa_location": {
+     "landing_page_url": "https://doi.org/10.4236/eng.2023.157033",
+     "pdf_url": "https://www.scirp.org/journal/PaperDownload.aspx?paperID=126541",
+     "source": {
+      "display_name": "Engineering",
+      "is_suspected_hijacked": false
+     }
+    },
+    "open_access": {
+     "is_oa": true,
+     "oa_url": "https://www.scirp.org/journal/PaperDownload.aspx?paperID=126541"
+    },
+    "biblio": {
+     "volume": null,
+     "issue": null,
+     "first_page": null,
+     "last_page": null
+    },
+    "abstract_inverted_index": null
+   },
+   {
+    "id": "https://openalex.org/W4403044097",
+    "doi": "https://doi.org/10.3126/ljbe.v12i1.70319",
+    "display_name": "An opinion survey of Delay in Road Construction in City Area and its effects",
+    "publication_year": 2024,
+    "type": "article",
+    "is_retracted": false,
+    "cited_by_count": 0,
+    "primary_location": {
+     "landing_page_url": "https://doi.org/10.3126/ljbe.v12i1.70319",
+     "pdf_url": "https://nepjol.info/index.php/ljbe/article/download/70319/53648",
+     "source": {
+      "display_name": "The Lumbini Journal of Business and Economics",
+      "is_suspected_hijacked": false
+     }
+    },
+    "best_oa_location": {
+     "landing_page_url": "https://doi.org/10.3126/ljbe.v12i1.70319",
+     "pdf_url": "https://nepjol.info/index.php/ljbe/article/download/70319/53648",
+     "source": {
+      "display_name": "The Lumbini Journal of Business and Economics",
+      "is_suspected_hijacked": false
+     }
+    },
+    "open_access": {
+     "is_oa": true,
+     "oa_url": "https://nepjol.info/index.php/ljbe/article/download/70319/53648"
+    },
+    "biblio": {
+     "volume": null,
+     "issue": null,
+     "first_page": null,
+     "last_page": null
+    },
+    "abstract_inverted_index": null
+   },
+   {
+    "id": "https://openalex.org/W7131629250",
+    "doi": "https://doi.org/10.1016/j.wdp.2026.100769",
+    "display_name": "Evaluating the key causes and impacts of delays in municipal construction projects in Nepal",
+    "publication_year": 2026,
+    "type": "article",
+    "is_retracted": false,
+    "cited_by_count": 4,
+    "primary_location": {
+     "landing_page_url": "https://doi.org/10.1016/j.wdp.2026.100769",
+     "pdf_url": null,
+     "source": {
+      "display_name": "World Development Perspectives",
+      "is_suspected_hijacked": false
+     }
+    },
+    "best_oa_location": null,
+    "open_access": {
+     "is_oa": false,
+     "oa_url": null
+    },
+    "biblio": {
+     "volume": "41",
+     "issue": null,
+     "first_page": "100769",
+     "last_page": "100769"
+    },
+    "authorships": [
+     {
+      "author": {
+       "display_name": "Madhav Prasad Koirala"
+      },
+      "countries": [
+       "NP"
+      ],
+      "raw_author_name": "Madhav Prasad Koirala"
+     },
+     {
+      "author": {
+       "display_name": "Asmita Bhusal"
+      },
+      "countries": [
+       "NP"
+      ],
+      "raw_author_name": "Asmita Bhusal"
+     }
+    ],
+    "abstract_inverted_index": null
+   },
+   {
+    "id": "https://openalex.org/W2558666886",
+    "doi": "https://doi.org/10.3126/jacem.v2i0.16101",
+    "display_name": "Causes of Delays of Motorable Bridge Construction Under Postal Highway Projects, Department of Roads",
+    "publication_year": 2016,
+    "type": "article",
+    "is_retracted": false,
+    "cited_by_count": 0,
+    "primary_location": {
+     "landing_page_url": "https://doi.org/10.3126/jacem.v2i0.16101",
+     "pdf_url": "https://www.nepjol.info/index.php/JACEM/article/download/16101/13052",
+     "source": {
+      "display_name": "Journal of Advanced College of Engineering and Management",
+      "is_suspected_hijacked": false
+     }
+    },
+    "best_oa_location": {
+     "landing_page_url": "https://doi.org/10.3126/jacem.v2i0.16101",
+     "pdf_url": "https://www.nepjol.info/index.php/JACEM/article/download/16101/13052",
+     "source": {
+      "display_name": "Journal of Advanced College of Engineering and Management",
+      "is_suspected_hijacked": false
+     }
+    },
+    "open_access": {
+     "is_oa": true,
+     "oa_url": "https://www.nepjol.info/index.php/JACEM/article/download/16101/13052"
+    },
+    "biblio": {
+     "volume": null,
+     "issue": null,
+     "first_page": null,
+     "last_page": null
+    },
+    "abstract_inverted_index": null
+   }
+  ]
+ },
+ "nepjol": {
+  "message": {
+   "items": [
+    {
+     "publisher": "Nepal Journals Online (JOL)",
+     "DOI": "10.3126/oodbodhan.v8i1.81247",
+     "type": "journal-article",
+     "page": "57-67",
+     "is-referenced-by-count": 0,
+     "title": [
+      "Analysis of Construction Delay Factors: A Case Study of Ghiring Rural Municipality, Nepal"
+     ],
+     "author": [
+      {
+       "given": "Amrit Kumar",
+       "family": "Shrestha",
+       "affiliation": []
+      },
+      {
+       "given": "Sundar",
+       "family": "Adhikari",
+       "affiliation": []
+      }
+     ],
+     "container-title": [
+      "OODBODHAN"
+     ],
+     "published": {
+      "date-parts": [
+       [
+        2025,
+        7,
+        8
+       ]
+      ]
+     },
+     "volume": "8",
+     "abstract": "<jats:p>This study investigates the primary causes and effects of construction delays in public infrastructure projects executed under National Competitive Bidding (NCB) in Ghiring Rural Municipality, Nepal, from fiscal years 2074/75 to 2080/81.</jats:p>",
+     "license": [
+      {
+       "URL": "https://creativecommons.org/licenses/by-nc-nd/4.0"
+      }
+     ],
+     "link": [
+      {
+       "URL": "https://www.nepjol.info/index.php/oodbodhan/article/download/81247/62284",
+       "content-type": "application/pdf"
+      },
+      {
+       "URL": "https://www.nepjol.info/index.php/oodbodhan/article/download/81247/62284",
+       "content-type": "unspecified"
+      }
+     ]
+    },
+    {
+     "publisher": "Nepal Journals Online (JOL)",
+     "DOI": "10.3126/ljbe.v12i1.70319",
+     "type": "journal-article",
+     "page": "30-40",
+     "is-referenced-by-count": 0,
+     "title": [
+      "An opinion survey of Delay in Road Construction in City Area and its effects"
+     ],
+     "author": [
+      {
+       "given": "Pramshu",
+       "family": "Nepal",
+       "affiliation": []
+      }
+     ],
+     "container-title": [
+      "The Lumbini Journal of Business and Economics"
+     ],
+     "published": {
+      "date-parts": [
+       [
+        2024,
+        9,
+        30
+       ]
+      ]
+     },
+     "volume": "12",
+     "issue": "1",
+     "abstract": "<jats:p>Purpose: This study aims to investigate the causes and effects of delays in road construction across various areas in Nepal.</jats:p>",
+     "link": [
+      {
+       "URL": "https://nepjol.info/index.php/ljbe/article/download/70319/53648",
+       "content-type": "application/pdf"
+      },
+      {
+       "URL": "https://nepjol.info/index.php/ljbe/article/download/70319/53648",
+       "content-type": "unspecified"
+      }
+     ]
+    },
+    {
+     "publisher": "Nepal Journals Online (JOL)",
+     "DOI": "10.3126/joeis.v4i1.81582",
+     "type": "journal-article",
+     "page": "252-266",
+     "is-referenced-by-count": 0,
+     "title": [
+      "Identifying And Ranking The Significant Causes Of Construction Delay In Private Hydropower Projects In Nepal"
+     ],
+     "author": [
+      {
+       "given": "Rajendra Prasad",
+       "family": "Koirala",
+       "affiliation": []
+      }
+     ],
+     "container-title": [
+      "Journal of Engineering Issues and Solutions"
+     ],
+     "published": {
+      "date-parts": [
+       [
+        2025,
+        7,
+        21
+       ]
+      ]
+     },
+     "volume": "4",
+     "issue": "1",
+     "abstract": "<jats:p>\r\n\r\n\r\nConstruction delays in hydropower projects causes a significant challenge to project completion and operations, particularly in Nepal’s private sector.\r\n\r\n\r\n</jats:p>",
+     "link": [
+      {
+       "URL": "https://www.nepjol.info/index.php/joeis/article/download/81582/62529",
+       "content-type": "application/pdf"
+      },
+      {
+       "URL": "https://www.nepjol.info/index.php/joeis/article/download/81582/62529",
+       "content-type": "unspecified"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "everything": {
+  "message": {
+   "items": [
+    {
+     "publisher": "Nepal Journals Online (JOL)",
+     "DOI": "10.3126/oodbodhan.v8i1.81247",
+     "type": "journal-article",
+     "page": "57-67",
+     "is-referenced-by-count": 0,
+     "title": [
+      "Analysis of Construction Delay Factors: A Case Study of Ghiring Rural Municipality, Nepal"
+     ],
+     "author": [
+      {
+       "given": "Amrit Kumar",
+       "family": "Shrestha",
+       "affiliation": []
+      },
+      {
+       "given": "Sundar",
+       "family": "Adhikari",
+       "affiliation": []
+      }
+     ],
+     "container-title": [
+      "OODBODHAN"
+     ],
+     "published": {
+      "date-parts": [
+       [
+        2025,
+        7,
+        8
+       ]
+      ]
+     },
+     "volume": "8",
+     "license": [
+      {
+       "URL": "https://creativecommons.org/licenses/by-nc-nd/4.0"
+      }
+     ],
+     "link": [
+      {
+       "URL": "https://www.nepjol.info/index.php/oodbodhan/article/download/81247/62284",
+       "content-type": "application/pdf"
+      },
+      {
+       "URL": "https://www.nepjol.info/index.php/oodbodhan/article/download/81247/62284",
+       "content-type": "unspecified"
+      }
+     ]
+    },
+    {
+     "publisher": "Advanced Research Publications",
+     "DOI": "10.24321/2456.9925.202104",
+     "type": "journal-article",
+     "page": "6-24",
+     "is-referenced-by-count": 0,
+     "title": [
+      "Assessment of Delay Factors and its Impacts on Selected Road Construction Supervised by Department of Road"
+     ],
+     "author": [
+      {
+       "name": "Master’s Scholar, Department of Construction Management, United Technical College, Bharatpur, Nepal.",
+       "affiliation": []
+      },
+      {
+       "given": "Bhawani",
+       "family": "Dhakal",
+       "affiliation": []
+      }
+     ],
+     "container-title": [
+      "Journal of Advanced Research in Construction and Urban Architecture"
+     ],
+     "published": {
+      "date-parts": [
+       [
+        2021,
+        5,
+        14
+       ]
+      ]
+     },
+     "volume": "6",
+     "issue": "2"
+    },
+    {
+     "publisher": "SASPR Edu International Pvt. Ltd",
+     "DOI": "10.36348/sjet.2023.v08i06.001",
+     "type": "journal-article",
+     "page": "108-114",
+     "is-referenced-by-count": 5,
+     "title": [
+      "Causes of Delay in Construction Projects in Nepal"
+     ],
+     "author": [
+      {
+       "given": "Mahendra",
+       "family": "Bhattarai",
+       "affiliation": []
+      }
+     ],
+     "container-title": [
+      "Saudi Journal of Engineering and Technology"
+     ],
+     "published": {
+      "date-parts": [
+       [
+        2023,
+        6,
+        12
+       ]
+      ]
+     },
+     "volume": "8",
+     "issue": "06"
+    },
+    {
+     "publisher": "Informa Law from Routledge",
+     "DOI": "10.4324/9781315103730-26",
+     "type": "book-chapter",
+     "page": "163-174",
+     "is-referenced-by-count": 0,
+     "title": [
+      "Construction delay insurance"
+     ],
+     "author": [
+      {
+       "given": "Andrew",
+       "family": "Burr",
+       "affiliation": []
+      }
+     ],
+     "container-title": [
+      "Delay and Disruption in Construction Contracts"
+     ]
+    },
+    {
+     "publisher": "Informa Law from Routledge",
+     "DOI": "10.4324/9780429196676-23",
+     "type": "book-chapter",
+     "page": "1011-1021",
+     "is-referenced-by-count": 0,
+     "title": [
+      "Construction delay insurance"
+     ],
+     "author": [
+      {
+       "given": "Andrew",
+       "family": "Burr",
+       "affiliation": []
+      }
+     ],
+     "container-title": [
+      "Delay and Disruption in Construction Contracts"
+     ],
+     "published": {
+      "date-parts": [
+       [
+        2024,
+        9,
+        5
+       ]
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

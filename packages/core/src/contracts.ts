@@ -78,6 +78,7 @@ export interface EngineIO {
   arithmetic: { in: { expression: string }; out: ArithmeticAnswer };
   algebra: { in: AlgebraTask; out: AlgebraAnswer };
   stats: { in: StatsTask; out: StatsAnswer };
+  papers: { in: PaperQuery; out: PaperResults };
   ocr: { in: OcrInput; out: { text: string; /** 0 to 100 */ confidence: number } };
   cutout: { in: { image: ImageData }; out: CutoutMask };
   heic: { in: { file: Blob }; out: ImageData };
@@ -207,6 +208,55 @@ export type StatsAnswer =
     checks?: StatsCheck[];
   }
   | { ok: false; reason: 'too-few' | 'no-spread' | 'bad-input' | 'columns-repeat' };
+
+export interface PaperQuery {
+  /** What the papers are about. May be empty when `author` is given. */
+  topic: string;
+  author?: string;
+  /** About Nepal, by people working in Nepal, both, or only journals on Nepal Journals Online. */
+  scope: 'both' | 'about' | 'by' | 'nepjol';
+  /** Published this year or later. */
+  since?: number;
+  /** 1 for the first page. */
+  page?: number;
+}
+export interface PaperAuthor {
+  name: string;
+  /** When the source gives them apart. */
+  family?: string;
+  given?: string;
+}
+export interface Paper {
+  /** The DOI in small letters, or another address that never changes. */
+  id: string;
+  title: string;
+  authors: PaperAuthor[];
+  year?: number;
+  kind: 'article' | 'chapter' | 'book' | 'thesis' | 'conference' | 'preprint' | 'report' | 'other';
+  /** The journal, book or conference. */
+  where?: string;
+  volume?: string;
+  issue?: string;
+  pages?: string;
+  doi?: string;
+  /** The paper's own page. */
+  url?: string;
+  /** Where the whole text can be read without paying. */
+  free?: { url: string; pdf: boolean };
+  cited: number;
+  abstract?: string;
+  /** Someone who wrote it works in Nepal. */
+  byNepal: boolean;
+  nepjol: boolean;
+  /** Withdrawn, or the journal is suspected of being a copy of a real one. */
+  warning?: 'retracted' | 'hijacked';
+}
+export interface PaperResults {
+  papers: Paper[];
+  /** How the catalogues answered. "busy" means a daily or per-second limit. */
+  sources: { name: string; state: 'ok' | 'busy' | 'failed'; found: number }[];
+  more: boolean;
+}
 
 export type OcrLanguage = 'nep' | 'eng';
 export interface OcrInput {

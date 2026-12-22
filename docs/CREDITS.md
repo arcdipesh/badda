@@ -36,3 +36,5 @@ Third-party parts that ship inside the app.
 **Algebra test problems.** Answers in `tests/algebra-bank.json` were worked out with [SymPy](https://www.sympy.org) (BSD-3-Clause). It is not part of the app.
 
 **Statistics test answers.** `tests/stats-bank.json` was worked out with [SciPy](https://scipy.org), [statsmodels](https://www.statsmodels.org) and [pandas](https://pandas.pydata.org) (all BSD-3-Clause), and includes the public Longley dataset. They are not part of the app.
+
+**Research papers.** Search results come live from [OpenAlex](https://openalex.org) (CC0) and [Crossref](https://www.crossref.org). `tests/papers/recorded.json` and `tools/papers/example.json` hold a few of their records, saved on 22 December 2026.

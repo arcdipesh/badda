@@ -34,6 +34,9 @@ export {
   Ruler as UnitsIcon,
   CalendarDays as DatesIcon,
   Table2 as TableIcon,
+  Bookmark as SaveIcon,
+  ExternalLink as OpenPageIcon,
+  Quote as CiteIcon,
   // app
   House as HomeIcon,
   Search as SearchIcon,

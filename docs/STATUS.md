@@ -1,6 +1,6 @@
 # Status
 
-Last updated 22 Dec 2026, version 2026.12.13. Current step: Phase 1 tools are built except feedback, which needs the live site, so Phase 2 has started.
+Last updated 22 Dec 2026, version 2026.12.14. Current step: Phase 1 tools are built except feedback, which needs the live site, so Phase 2 has started.
 
 | Plan | State | Left to do |
 | --- | --- | --- |
@@ -16,6 +16,7 @@ Last updated 22 Dec 2026, version 2026.12.13. Current step: Phase 1 tools are bu
 | P6 Bagh-Chal | Built, three levels | Players needed: is hard hard enough, and quick enough on a cheap phone? |
 | R1 Algebra and calculus | Built | A maths teacher to read the Nepali step lines; try it on a phone |
 | R2 Statistics | Built | Someone who teaches statistics to read the wording, in Nepali above all; try real survey data |
+| R3 Research papers | Built | Try it on the live site; before launch, a free OpenAlex key behind a small Cloudflare function, or our own index (see [decision 0008](decisions/0008-papers.md)) |
 | Brand | Mascot, logo, icons and calmer grey and pastel screens in place | Nepali wordmark; check the look on real phones |
 
 ## What works today
@@ -27,6 +28,7 @@ Last updated 22 Dec 2026, version 2026.12.13. Current step: Phase 1 tools are bu
 - **Bagh-Chal:** as goats or tigers, with undo
 - **Photo:** size limit, exact pixels, JPG, PNG and WebP
 - **Algebra and calculus:** equations, simultaneous equations, factors, derivatives, integrals and limits, with the steps
+- **Research papers:** papers about Nepal or by people working there, free ones first, with a list to keep and citations as APA, for Zotero and Mendeley, and for LaTeX
 - **Statistics:** paste cells or open a CSV, then averages, group tests, regression, χ², survey questions (Cronbach's α and RII), probability and sample size, with charts and a line to copy into a report
 - **Calculator:** exact fractions, percentages, lakh and crore, Nepali word order ("1200 ma 13% jod")
 - **Units:** length, weight, volume and temperature, with tola, dharni, pau, mana, pathi and muri
@@ -49,6 +51,9 @@ Last updated 22 Dec 2026, version 2026.12.13. Current step: Phase 1 tools are bu
 - On 875 problems marked by SymPy, algebra got all of them. On 63 textbook integrals it had not seen before, it could not do 5, such as √(tan x), and said so.
 - Statistics reads CSV and pasted cells, not Excel files. It draws at most 400 dots a group and 1,500 in a scatter, but always counts every value.
 - No repeated-measures or two-way ANOVA, logistic regression or factor analysis yet.
+- Paper search needs the internet every time. OpenAlex allows about 100 searches a day for each internet address without a key, and one Badda search uses up to two. Phones on one network often share an address. When it runs out, Badda goes on with Crossref and says so.
+- Papers with no DOI that only sit in a university library, such as many Nepali theses, are often in neither catalogue.
+- APA citations are plain text, without italics.
 - A number date such as 2030-01-15 is read as AD up to 2043 and as BS from 2044. The Calendar box switches it.
 - Nepali number words work for units and land, but not inside sums.
 - Nepali reply lines need a review by a second native speaker.

@@ -1,6 +1,7 @@
 import type { EngineAdapter } from '@badda/core';
 import { stepsAlgebra } from './algebra/engine';
 import { classicStats } from './stats/engine';
+import { paperCatalogues } from './papers/engine';
 import { exactArithmetic } from './arithmetic/exact';
 import { u2netpCutout } from './cutout/u2netp';
 import { alphaBeta } from './game-ai/alpha-beta';
@@ -16,6 +17,6 @@ import { lineScanEdges } from './scan-edges/lines';
 
 /** Every adapter in the app. Add yours here; engines.config.ts decides which one runs. */
 export const adapters = [
-  rulesIntent, jsquashCodec, canvasCodec, exactArithmetic, stepsAlgebra, classicStats, tesseractOcr, u2netpCutout, lineScanEdges, libheifOpener, jsqrReader, pdfLibEdit, pdfjsRender, alphaBeta,
+  rulesIntent, jsquashCodec, canvasCodec, exactArithmetic, stepsAlgebra, classicStats, paperCatalogues, tesseractOcr, u2netpCutout, lineScanEdges, libheifOpener, jsqrReader, pdfLibEdit, pdfjsRender, alphaBeta,
 ] as unknown as EngineAdapter[];
 export { engineConfig } from './engines.config';

@@ -196,5 +196,35 @@
     "casual": { "en": "La, ek page bhayo! Aru chha?", "ne": "ल, एक पेज भयो! अरू छ?" },
     "friendly": { "en": "Page added. Any more?", "ne": "पेज थपियो। अरू छ?" },
     "formal": { "en": "The page has been added. Are there more?", "ne": "पेज थपियो। अरू पनि छन्?" }
+  },
+  "papers-searching": {
+    "mood": "thinking",
+    "casual": { "en": "Library khojdai chhu, parkha...", "ne": "लाइब्रेरी खोज्दै छु, पर्ख..." },
+    "friendly": { "en": "Looking through the catalogues...", "ne": "सूचीहरूमा खोज्दै छु..." },
+    "formal": { "en": "Searching the catalogues, please wait...", "ne": "सूचीहरूमा खोज्दै छु, पर्खनुहोस्..." }
+  },
+  "papers-found": {
+    "mood": "done",
+    "casual": { "en": "La, {n} ota bhetiyo. Free wala mathi chha.", "ne": "ल, {n} वटा भेटियो। फ्री वाला माथि छ।" },
+    "friendly": { "en": "Found {n}. The free ones come first.", "ne": "{n} वटा भेटिए। सित्तैमा पढ्न मिल्ने माथि छन्।" },
+    "formal": { "en": "{n} papers were found. Those free to read are listed first.", "ne": "{n} वटा लेख भेटिए। निःशुल्क पढ्न मिल्ने सुरुमा छन्।" }
+  },
+  "papers-none": {
+    "mood": "not-sure",
+    "casual": { "en": "Kehi bhetina yaar. Arko shabda le khoja na.", "ne": "केही भेटिनँ यार। अर्को शब्दले खोज न।" },
+    "friendly": { "en": "Nothing found. Try fewer or different words.", "ne": "केही भेटिएन। थोरै वा अर्कै शब्दले खोज।" },
+    "formal": { "en": "No papers were found. Please try fewer or different words.", "ne": "कुनै लेख भेटिएन। कृपया थोरै वा फरक शब्द प्रयोग गर्नुहोस्।" }
+  },
+  "papers-offline": {
+    "mood": "offline",
+    "casual": { "en": "Net chhaina yaar. Paper khojna net chahinchha.", "ne": "नेट छैन यार। पेपर खोज्न नेट चाहिन्छ।" },
+    "friendly": { "en": "No internet. Searching for papers needs it every time.", "ne": "इन्टरनेट छैन। लेख खोज्न हरेक पटक चाहिन्छ।" },
+    "formal": { "en": "You are offline. Searching for papers needs an internet connection.", "ne": "इन्टरनेट छैन। लेख खोज्न इन्टरनेट चाहिन्छ।" }
+  },
+  "papers-failed": {
+    "mood": "sorry",
+    "casual": { "en": "Library le jawaf diyena. Ek chin ma feri gara.", "ne": "लाइब्रेरीले जवाफ दिएन। एक छिनमा फेरि गर।" },
+    "friendly": { "en": "The catalogues did not answer. Try again in a minute.", "ne": "सूचीहरूले जवाफ दिएनन्। एक मिनेटमा फेरि कोसिस गर।" },
+    "formal": { "en": "The catalogues did not respond. Please try again in a minute.", "ne": "सूचीहरूबाट जवाफ आएन। कृपया एक मिनेटपछि फेरि प्रयास गर्नुहोस्।" }
   }
 }

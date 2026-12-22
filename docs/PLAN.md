@@ -29,17 +29,17 @@ F1 to F4 run in order. After Gate 1, P1 to P6 can run side by side. After Gate 2
 
 ## Engine slots
 
-Slots are added when their first tool is built. `intent`, `image-codec`, `arithmetic`, `ocr`, `qr`, `pdf-edit`, `pdf-render`, `game-ai` and `cutout` exist today.
+Slots are added when their first tool is built. `intent`, `image-codec`, `arithmetic`, `ocr`, `qr`, `pdf-edit`, `pdf-render`, `game-ai`, `cutout`, `scan-edges` and `heic` exist today.
 
 | Slot | Default | Swap to |
 | --- | --- | --- |
 | intent | Word rules | Trained word-pattern model |
 | image-codec | jSquash (MozJPEG, libwebp) | Browser |
-| heic | HEIC decoder | Browser's own |
+| heic | libheif, only where the browser cannot open HEIC | Another decoder |
 | cutout | U²-Netp | BiRefNet lite, desktop only |
 | ocr | Tesseract | ONNX OCR model |
 | qr | jsQR | Browser BarcodeDetector |
-| scan-edges | Own scanner | OpenCV.js |
+| scan-edges | Badda's own line finder | OpenCV.js |
 | pdf-render | pdf.js | PDFium |
 | pdf-edit | pdf-lib | qpdf |
 | arithmetic | Own exact-fraction engine | math.js |

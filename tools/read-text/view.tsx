@@ -1,6 +1,6 @@
 import { useSignal } from '@preact/signals';
 import { useEffect, useRef } from 'preact/hooks';
-import type { Localized, OcrLanguage, ToolViewProps } from '@badda/core';
+import { PHOTO_TYPES, openPhoto, type EngineRunner, type Localized, type OcrLanguage, type ToolViewProps } from '@badda/core';
 import { CopyIcon, DoneIcon, PhotoIcon } from '@badda/ui';
 
 const TEXT = {
@@ -22,8 +22,8 @@ const TEXT = {
 const CHOICES: Record<string, OcrLanguage[]> = { both: ['nep', 'eng'], eng: ['eng'], nep: ['nep'] };
 
 /** Tesseract reads letters best at about 30 pixels tall, so small photos are enlarged and huge ones reduced. */
-async function prepare(file: Blob) {
-  const photo = await createImageBitmap(file);
+async function prepare(file: Blob, engines: EngineRunner) {
+  const photo = await openPhoto(file, engines);
   const longest = Math.max(photo.width, photo.height);
   const scale = longest > 2600 ? 2600 / longest : longest < 1300 ? Math.min(2, 1300 / longest) : 1;
   const canvas = document.createElement('canvas');
@@ -51,14 +51,14 @@ export function View({ slots, ctx, lang, say }: ToolViewProps) {
   useEffect(() => () => job.current?.abort(), []);
 
   async function choose() {
-    const [file] = await ctx.platform.files.pick({ accept: 'image/*' });
+    const [file] = await ctx.platform.files.pick({ accept: PHOTO_TYPES });
     if (!file) return;
     job.current?.abort();
     const mine = (job.current = new AbortController());
     [text.value, qr.value, copied.value, used.value, progress.value] = [null, null, false, true, 0];
     say('photo-working');
     try {
-      const ready = await prepare(file).catch(() => null);
+      const ready = await prepare(file, ctx.engines).catch(() => null);
       if (!ready) return say('photo-unreadable');
       const code = (await ctx.engines.run('qr', { image: ready.image }, mine.signal)).value;
       if (mine.signal.aborted) return;

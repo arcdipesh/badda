@@ -4,6 +4,8 @@ import { adapters, engineConfig } from '@badda/engines';
 import { LINES, START, moves, play, rules, winner, type Move, type State } from '../tools/bagh-chal/rules';
 import { kept, place, refineMask } from '../tools/cutout/refine';
 import { readPages } from '../tools/pdf/read';
+import { applyLook } from '../tools/scan/look';
+import { flatten, isA4, pageShape } from '../tools/scan/warp';
 import { phone } from './helpers';
 
 describe('PDF page lists', () => {
@@ -110,3 +112,110 @@ describe('cutting out a subject', () => {
     expect(white[(100 * side + 100) * 4]).toBeLessThan(45);
   });
 });
+
+describe('scanning', () => {
+  /** What a camera sees of a flat page: turned, tilted and pushed back. */
+  const seen = (w: number, h: number, tiltX: number, tiltY: number, spin: number) => {
+    const focal = 0.75, far = 3.2;
+    return [[-w, -h], [w, -h], [w, h], [-w, h]].map(([x, y]) => {
+      const [sx, sy] = [x! * Math.cos(spin) - y! * Math.sin(spin), x! * Math.sin(spin) + y! * Math.cos(spin)];
+      const [ax, az] = [sx * Math.cos(tiltY), sx * Math.sin(tiltY)];
+      const [ay, bz] = [sy * Math.cos(tiltX) - az * Math.sin(tiltX), sy * Math.sin(tiltX) + az * Math.cos(tiltX)];
+      return { x: 0.5 + (focal * ax) / (far + bz), y: 0.5 + (focal * ay) / (far + bz) };
+    });
+  };
+  it.each([[0, 0, 0], [0.5, 0.3, 0.2], [0.6, -0.4, 0.1], [-0.45, 0.5, -0.3], [0.7, 0, 0]])('finds A4 again at tilt %s, %s and spin %s', (tiltX, tiltY, spin) => {
+    expect(isA4(pageShape(seen(1, Math.SQRT2, tiltX, tiltY, spin), 1000, 1000), 1)).toBe(true);
+  });
+  it('keeps a card the shape of a card', () => {
+    expect(pageShape(seen(1.586, 1, 0.5, 0.3, 0.1), 1000, 1000)).toBeCloseTo(1.586, 1);
+  });
+
+  const dots = (width: number, height: number, colour: (x: number, y: number) => number[]) => {
+    const data = new Uint8ClampedArray(width * height * 4);
+    for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) data.set([...colour(x, y), 255], (y * width + x) * 4);
+    return { data, width, height };
+  };
+  it('flattens the page and turns it', () => {
+    // Four coloured quarters inside a slanted shape.
+    const corners = [{ x: 0.2, y: 0.1 }, { x: 0.9, y: 0.2 }, { x: 0.8, y: 0.9 }, { x: 0.1, y: 0.8 }];
+    const marks = corners.map((c) => [c.x * 0.8 + 0.1, c.y * 0.8 + 0.1]);
+    const photo = dots(400, 400, (x, y) => {
+      const near = marks.findIndex(([mx, my]) => Math.hypot(x / 400 - mx!, y / 400 - my!) < 0.06);
+      return [[255, 0, 0], [0, 255, 0], [0, 0, 255], [255, 255, 0]][near] ?? [200, 200, 200];
+    });
+    const corner = (page: ReturnType<typeof flatten>, u: number, v: number) => [...page.data.slice((Math.round(v * page.height) * page.width + Math.round(u * page.width)) * 4)].slice(0, 3);
+    const flat = flatten(photo, corners, 0, 1000), turned = flatten(photo, corners, 1, 1000);
+    expect(corner(flat, 0.1, 0.1)).toEqual([255, 0, 0]);
+    expect(corner(flat, 0.9, 0.1)).toEqual([0, 255, 0]);
+    expect(corner(flat, 0.9, 0.9)).toEqual([0, 0, 255]);
+    // Clockwise: the top left goes to the top right.
+    expect(corner(turned, 0.9, 0.1)).toEqual([255, 0, 0]);
+    expect([turned.width, turned.height]).toEqual([flat.height, flat.width]);
+  });
+  it('keeps an ID photo as it is, but clears a shadow', () => {
+    const light = (x: number) => 170 + (x / 500) * 60;
+    const page = dots(500, 320, (x, y) => {
+      if (x > 30 && x < 180 && y > 40 && y < 250) return [light(x) * 0.45, light(x) * 0.55, light(x) * 0.75];
+      const shade = x > 330 ? 0.72 : 1;
+      return [light(x) * shade, light(x) * shade, light(x) * 0.96 * shade];
+    });
+    applyLook(page, 'clean');
+    const at = (x: number, y: number) => [...page.data.slice((y * 500 + x) * 4, (y * 500 + x) * 4 + 3)];
+    const [middle, edge] = [at(105, 145), at(40, 60)];
+    // No bleached centre, and still blue.
+    middle.forEach((v, k) => expect(Math.abs(v - edge[k]!)).toBeLessThan(14));
+    expect(middle[2]! - middle[0]!).toBeGreaterThan(50);
+    expect(middle[0]!).toBeLessThan(140);
+    at(430, 160).forEach((v) => expect(v).toBeGreaterThan(235));
+    at(250, 20).forEach((v) => expect(v).toBeGreaterThan(235));
+  });
+  it('turns uneven light into white paper and keeps the ink', () => {
+    const make = () => dots(400, 560, (x, y) => {
+      const light = 90 + (x / 400) * 130, ink = y % 28 < 4 && x % 9 < 6 && x > 40 && x < 360;
+      return ink ? [light * 0.2, light * 0.2, light * 0.25] : [light, light * 0.98, light * 0.9];
+    });
+    for (const look of ['clean', 'print'] as const) {
+      const page = make();
+      applyLook(page, look);
+      const at = (x: number, y: number) => page.data[(y * 400 + x) * 4]!;
+      expect(at(20, 300), look).toBeGreaterThan(235);
+      expect(at(385, 300), look).toBeGreaterThan(235);
+      expect(at(45, 282), look).toBeLessThan(70);
+      expect(at(351, 282), look).toBeLessThan(70);
+    }
+  });
+});
+
+for (const engine of adapters.filter((a) => a.slot === 'scan-edges')) {
+  const host = new EngineHost(adapters, { ...engineConfig, 'scan-edges': { default: engine.info.id, fallback: [] } }, phone);
+  const find = async (colour: (x: number, y: number) => number) => {
+    const data = new Uint8ClampedArray(600 * 800 * 4);
+    for (let y = 0, seed = 3; y < 800; y++) {
+      for (let x = 0; x < 600; x++) {
+        seed = (seed * 16807) % 2147483647;
+        const v = colour(x, y) + (seed % 12) - 6;
+        data.set([v, v, v, 255], (y * 600 + x) * 4);
+      }
+    }
+    return (await host.run('scan-edges', { image: { data, width: 600, height: 800 } as ImageData })).value;
+  };
+  describe(`page finder "${engine.info.id}"`, () => {
+    it('finds a slanted page with print on it', async () => {
+      const quad = [[120, 90], [500, 130], [470, 700], [90, 660]];
+      const inside = (x: number, y: number) => quad.every(([ax, ay], i) => {
+        const [bx, by] = quad[(i + 1) % 4]!;
+        return (bx! - ax!) * (y - ay!) - (by! - ay!) * (x - ax!) > 0;
+      });
+      const found = await find((x, y) => (!inside(x, y) ? 90 : y % 30 < 5 && x > 180 && x < 420 && x % 11 < 7 ? 60 : 225));
+      expect(found!.confidence).toBeGreaterThan(0.8);
+      found!.corners.forEach((c, i) => {
+        expect(Math.abs(c.x * 600 - quad[i]![0]!)).toBeLessThan(9);
+        expect(Math.abs(c.y * 800 - quad[i]![1]!)).toBeLessThan(9);
+      });
+    });
+    it('is not sure when there is no page', async () => {
+      expect((await find(() => 140))?.confidence ?? 0).toBeLessThan(0.7);
+    });
+  });
+}

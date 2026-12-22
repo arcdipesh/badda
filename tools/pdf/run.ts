@@ -1,4 +1,4 @@
-import type { EngineRunner, ToolContext } from '@badda/core';
+import { openPhoto, type EngineRunner, type ToolContext } from '@badda/core';
 
 export class Unreadable extends Error {}
 /** Long side of a photo placed in a PDF: sharp at A4 without a huge file. */
@@ -17,7 +17,7 @@ export async function photosToPdf(files: File[], { engines }: ToolContext, step:
   const photos: { bytes: Uint8Array }[] = [];
   for (const [i, file] of files.entries()) {
     step(i, files.length);
-    const photo = await createImageBitmap(file).catch(() => {
+    const photo = await openPhoto(file, engines, signal).catch(() => {
       throw new Unreadable(file.name);
     });
     const scale = Math.min(1, PHOTO_SIDE / Math.max(photo.width, photo.height));

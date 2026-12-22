@@ -1,6 +1,6 @@
 import { useSignal } from '@preact/signals';
 import { useEffect, useRef } from 'preact/hooks';
-import type { Localized, ToolViewProps } from '@badda/core';
+import { PHOTO_TYPES, openPhoto, type EngineRunner, type Localized, type ToolViewProps } from '@badda/core';
 import { DownloadIcon, PhotoIcon, ShareIcon } from '@badda/ui';
 import { kept, place, refineMask } from './refine';
 
@@ -26,8 +26,8 @@ const MAX_SIDE = 2400;
 
 const rgb = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)) as [number, number, number];
 
-async function open(file: Blob): Promise<ImageData> {
-  const photo = await createImageBitmap(file);
+async function open(file: Blob, engines: EngineRunner): Promise<ImageData> {
+  const photo = await openPhoto(file, engines);
   const scale = Math.min(1, MAX_SIDE / Math.max(photo.width, photo.height));
   const canvas = document.createElement('canvas');
   canvas.width = Math.max(1, Math.round(photo.width * scale));
@@ -79,7 +79,7 @@ export function View({ slots, ctx, lang, say }: ToolViewProps) {
   }, [cut.value, choice.value, own.value]);
 
   async function choose() {
-    const [file] = await ctx.platform.files.pick({ accept: 'image/*' });
+    const [file] = await ctx.platform.files.pick({ accept: PHOTO_TYPES });
     if (!file) return;
     job.current.abort();
     const { signal } = (job.current = new AbortController());
@@ -87,7 +87,7 @@ export function View({ slots, ctx, lang, say }: ToolViewProps) {
     [cut.value, busy.value, used.value] = [null, true, true];
     say('photo-working');
     try {
-      const photo = await open(file).catch(() => null);
+      const photo = await open(file, ctx.engines).catch(() => null);
       if (signal.aborted) return;
       if (!photo) return say('photo-unreadable');
       const { value } = await ctx.engines.run('cutout', { image: photo }, signal);

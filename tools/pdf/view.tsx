@@ -1,6 +1,6 @@
 import { useSignal } from '@preact/signals';
 import { useEffect, useRef } from 'preact/hooks';
-import type { Localized, ToolViewProps } from '@badda/core';
+import { PHOTO_TYPES, type Localized, type ToolViewProps } from '@badda/core';
 import { AddFileIcon, DoneIcon, ShareIcon } from '@badda/ui';
 import { readPages, type Task } from './read';
 import { Unreadable, countPages, joinPdfs, pagesToPhotos, photosToPdf, pickPages, shrinkPdf } from './run';
@@ -61,7 +61,7 @@ export function View({ slots, ctx, lang, say }: ToolViewProps) {
   };
 
   async function choose() {
-    const picked = await ctx.platform.files.pick({ accept: task.value === 'photos' ? 'image/*' : 'application/pdf,.pdf', multiple: many });
+    const picked = await ctx.platform.files.pick({ accept: task.value === 'photos' ? PHOTO_TYPES : 'application/pdf,.pdf', multiple: many });
     if (!picked.length) return;
     results.value = [];
     files.value = many ? [...files.value, ...picked] : picked;

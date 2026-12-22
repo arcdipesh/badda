@@ -1,0 +1,16 @@
+import type { ToolManifest } from '@badda/core';
+import { ScanIcon } from '@badda/ui';
+
+export const manifest: ToolManifest = {
+  id: 'scan',
+  phase: 1,
+  title: { en: 'Scan a document', ne: 'कागजात स्क्यान' },
+  label: { en: 'Scan', ne: 'स्क्यान' },
+  icon: ScanIcon,
+  order: 35,
+  summary: { en: 'Photograph papers, straighten them and save one PDF', ne: 'कागजको फोटो खिचेर सिधा पार्ने र एउटै PDF बनाउने' },
+  examples: ['document scan gara', 'kagaj scan garnu paryo', 'nagarikta scan garde', 'camscanner jasto scan', 'scan paper to pdf', 'form scan garera pdf banau', 'कागजात स्क्यान गर'],
+  engines: ['scan-edges', 'image-codec', 'pdf-edit', 'heic'],
+  readSlots: ({ tokens }) => ({ look: tokens.includes('print') ? 'print' : undefined }),
+  load: async () => import('./view'),
+};

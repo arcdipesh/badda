@@ -1,4 +1,4 @@
-import type { EngineRunner, ImageFormat, Result } from '@badda/core';
+import { openPhoto, type EngineRunner, type ImageFormat, type Result } from '@badda/core';
 
 export class UnreadablePhoto extends Error {}
 export class TooSmallTarget extends Error {}
@@ -21,7 +21,7 @@ const MAX_QUALITY = 92;
 const MAX_PIXELS = 16_000_000;
 
 export async function processPhoto(file: Blob, options: PhotoOptions, engines: EngineRunner, signal?: AbortSignal): Promise<Processed> {
-  const photo = await createImageBitmap(file).catch(() => {
+  const photo = await openPhoto(file, engines, signal).catch(() => {
     throw new UnreadablePhoto();
   });
   try {

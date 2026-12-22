@@ -2,6 +2,7 @@ export * from './contracts';
 export * from './calendar/bs';
 export * from './engine-host';
 export * from './numbers';
+export * from './photo';
 export * from './registry';
 export * from './router';
 export * from './text/clean';

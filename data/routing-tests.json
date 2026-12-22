@@ -35,7 +35,11 @@
     {"say": "badda yesko bg hataideu ta", "tool": "cutout"},
     {"say": "hajur yo photo ko background hataidinuhos", "tool": "cutout"},
     {"say": "make background white", "tool": "cutout"},
-    {"say": "फोटोको ब्याकग्राउन्ड हटाउ", "tool": "cutout"}
+    {"say": "फोटोको ब्याकग्राउन्ड हटाउ", "tool": "cutout"},
+    {"say": "oi badda yo kagaj scan garde na", "tool": "scan"},
+    {"say": "hajur mero citizenship scan garidinuhos", "tool": "scan"},
+    {"say": "2 page document scan", "tool": "scan"},
+    {"say": "नागरिकता स्क्यान गर्नुहोस्", "tool": "scan"}
   ],
   "notOpen": [
     "",
@@ -70,6 +74,7 @@
     {"say": "pdf ko page split", "tool": "pdf", "slots": {"task": "pick"}},
     {"say": "ma bagh khelchhu", "tool": "bagh-chal", "slots": {"side": "tiger"}},
     {"say": "photo ma seto background rakha", "tool": "cutout", "slots": {"background": "white"}},
-    {"say": "bg hataideu", "tool": "cutout", "slots": {}}
+    {"say": "bg hataideu", "tool": "cutout", "slots": {}},
+    {"say": "document scan black and white", "tool": "scan", "slots": {"look": "print"}}
   ]
 }

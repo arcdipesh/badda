@@ -16,6 +16,11 @@ const NAMED: Record<string, URL> = {
   'pdfjs/jbig2.wasm': from('pdfjs-dist/wasm/jbig2.wasm'),
   'pdfjs/qcms_bg.wasm': from('pdfjs-dist/wasm/qcms_bg.wasm'),
   'cutout/u2netp.onnx': new URL('../../packages/engines/models/u2netp.onnx', import.meta.url),
+  // LGPL files stay whole and separate, with their licence beside them.
+  'heic/worker.js': new URL('../../packages/engines/src/heic/worker.js', import.meta.url),
+  'heic/libheif.js': from('libheif-js/libheif-wasm/libheif.js'),
+  'heic/libheif.wasm': from('libheif-js/libheif-wasm/libheif.wasm'),
+  'heic/LICENSE.txt': from('libheif-js/libheif-wasm/LICENSE'),
   'ocr/eng.traineddata.gz': from('@tesseract.js-data/eng/4.0.0_best_int/eng.traineddata.gz'),
   'ocr/nep.traineddata.gz': from('@tesseract.js-data/nep/4.0.0_best_int/nep.traineddata.gz'),
 };
@@ -61,11 +66,11 @@ export default defineConfig({
       workbox: {
         globPatterns: ['**/*.{html,js,mjs,css,wasm,woff2,png,svg}'],
         // Big engines are kept the first time they are used, not on the first visit.
-        globIgnores: ['**/tesseract*', 'assets/worker.min*', '**/pdf.worker*', 'assets/pdf.min*', 'pdfjs/**', 'cutout/**', 'assets/ort-*', 'assets/u2netp*'],
+        globIgnores: ['**/tesseract*', 'assets/worker.min*', '**/pdf.worker*', 'assets/pdf.min*', 'pdfjs/**', 'cutout/**', 'heic/**', 'assets/ort-*', 'assets/u2netp*'],
         maximumFileSizeToCacheInBytes: 3_000_000,
         clientsClaim: true,
         runtimeCaching: [{
-          urlPattern: ({ sameOrigin, url }) => sameOrigin && /^\/(assets|pdfjs|ocr|cutout)\//.test(url.pathname),
+          urlPattern: ({ sameOrigin, url }) => sameOrigin && /^\/(assets|pdfjs|ocr|cutout|heic)\//.test(url.pathname),
           handler: 'CacheFirst',
           options: { cacheName: 'engines', expiration: { maxEntries: 40 }, cacheableResponse: { statuses: [200] } },
         }],

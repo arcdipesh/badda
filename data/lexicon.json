@@ -44,7 +44,9 @@
     "merge": ["join", "combine", "jod", "jodne", "jodnu", "milau", "milaune", "जोड", "जोड्ने"],
     "split": ["chhutyau", "chutyau", "separate", "extract"],
     "page": ["pages", "pej", "पेज"],
-    "scan": ["scanner", "iskyan", "स्क्यान"],
+    "document": ["documents", "kagaj", "kagat", "kagajat", "paper", "papers", "nagarikta", "citizenship", "कागज", "कागजात", "नागरिकता"],
+    "print": ["black and white", "kalo seto", "b w"],
+    "scan": ["camscanner", "cam scanner", "scanning", "scanner", "iskyan", "स्क्यान"],
     "text": ["akshar", "akshyar", "lekheko", "ocr", "अक्षर"],
     "read": ["nikala", "nikal", "nikaldeu", "nikalne", "padha", "padhdeu", "copy", "निकाल", "निकाल्ने", "पढ"],
     "qr": ["qrcode", "q r"],
@@ -74,7 +76,7 @@
     "बीस": 20, "पच्चीस": 25, "पचास": 50, "सय": 100, "आधा": 0.5, "डेढ": 1.5
   },
   "fillers": [
-    "oi", "oii", "badda", "yo", "k", "ke", "के", "yesko", "yeslai", "tyo", "mero", "euta", "duita", "sanga", "code", "auta", "ta", "la", "na", "hai", "ni", "yaar", "yar", "bro", "dai", "bhai",
+    "oi", "oii", "badda", "yo", "k", "ke", "के", "yesko", "yeslai", "tyo", "mero", "euta", "duita", "ota", "wata", "वटा", "sanga", "code", "auta", "ta", "la", "na", "hai", "ni", "yaar", "yar", "bro", "dai", "bhai",
     "lai", "ko", "banau", "banaideu", "बनाउ", "ma", "bata", "samma", "kati", "ho", "hunchha", "huncha", "cha", "chha", "gara", "gar", "garde", "gardeu", "garnu", "garnus", "garnuhos",
     "gardinus", "gardinuhos", "garidinuhos", "dinus", "dinuhos", "hajur", "kripaya", "please", "plz", "pls", "malai", "chahiyo",
     "to", "in", "into", "the", "a", "an", "my", "this", "is", "of", "how", "many", "much", "me", "can", "you", "for", "make", "it",

@@ -76,6 +76,8 @@ export interface EngineIO {
   arithmetic: { in: { expression: string }; out: ArithmeticAnswer };
   ocr: { in: OcrInput; out: { text: string; /** 0 to 100 */ confidence: number } };
   cutout: { in: { image: ImageData }; out: CutoutMask };
+  heic: { in: { file: Blob }; out: ImageData };
+  'scan-edges': { in: { image: ImageData }; out: { corners: Corner[]; /** 0 to 1 */ confidence: number } | null };
   qr: { in: { image: ImageData }; out: string | null };
   'pdf-edit': { in: PdfEdit; out: Uint8Array };
   'pdf-render': { in: PdfRenderInput; out: PdfPage };
@@ -99,6 +101,12 @@ export interface ImageEncodeInput {
   quality: number;
 }
 export type ImageFormat = 'image/jpeg' | 'image/png' | 'image/webp';
+
+/** A spot in a photo: 0 is the left or top edge, 1 the right or bottom. */
+export interface Corner {
+  x: number;
+  y: number;
+}
 
 /** How likely each point belongs to the subject, 0 to 1. Usually smaller than the photo and stretched over it. */
 export interface CutoutMask {
@@ -213,7 +221,8 @@ export interface Platform {
   device: DeviceInfo;
   capabilities(): Set<Capability>;
   files: {
-    pick(options: { accept: string; multiple?: boolean }): Promise<File[]>;
+    /** With `camera`, a phone opens its camera straight away. */
+    pick(options: { accept: string; multiple?: boolean; camera?: boolean }): Promise<File[]>;
     save(file: File): Promise<void>;
   };
   /** Only works right after a tap or click. */

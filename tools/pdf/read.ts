@@ -11,7 +11,6 @@ export function readPdf({ tokens }: CleanQuery): Slots {
   if (has('merge')) task = 'join';
   else if (has('split', 'page')) task = 'pick';
   else if (photo >= 0) task = photo > tokens.lastIndexOf('pdf') && has('pdf') ? 'images' : 'photos';
-  else if (has('scan')) task = 'photos';
   else if (has('compress')) task = 'shrink';
   return { task };
 }

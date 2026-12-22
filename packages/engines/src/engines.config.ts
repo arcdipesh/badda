@@ -10,6 +10,8 @@ export const engineConfig: EngineConfig = {
   arithmetic: { default: 'exact', fallback: [] },
   ocr: { default: 'tesseract', fallback: [] },
   cutout: { default: 'u2netp', fallback: [] },
+  heic: { default: 'libheif', fallback: [] },
+  'scan-edges': { default: 'lines', fallback: [] },
   qr: { default: 'jsqr', fallback: [] },
   'pdf-edit': { default: 'pdf-lib', fallback: [] },
   'pdf-render': { default: 'pdfjs', fallback: [] },

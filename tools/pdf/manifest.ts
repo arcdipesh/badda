@@ -10,8 +10,8 @@ export const manifest: ToolManifest = {
   icon: PdfIcon,
   order: 40,
   summary: { en: 'Photos to PDF, join, pick pages, make smaller, pages to photos', ne: 'फोटोबाट PDF, जोड्ने, पेज छान्ने, सानो बनाउने, पेजको फोटो' },
-  examples: ['photo lai pdf banau', 'pdf merge gara', 'duita pdf jod', 'pdf compress garde', 'pdf ko page split', 'pdf lai jpg', 'document scan gara', 'पिडिएफ जोड्ने'],
-  engines: ['pdf-edit', 'pdf-render', 'image-codec'],
+  examples: ['photo lai pdf banau', 'pdf merge gara', 'duita pdf jod', 'pdf compress garde', 'pdf ko page split', 'pdf lai jpg', 'पिडिएफ जोड्ने'],
+  engines: ['pdf-edit', 'pdf-render', 'image-codec', 'heic'],
   readSlots: readPdf,
   load: async () => import('./view'),
 };

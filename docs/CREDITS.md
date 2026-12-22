@@ -18,6 +18,15 @@ Third-party parts that ship inside the app.
 | [Baloo 2](https://github.com/EkType/Baloo2) by Ek Type | Headings | OFL-1.1 |
 | [Mukta](https://github.com/EkType/Mukta) by Ek Type | Text | OFL-1.1 |
 
+## LGPL part
+
+[libheif](https://github.com/strukturag/libheif) and [libde265](https://github.com/strukturag/libde265), packaged as [libheif-js](https://github.com/catdad-experiments/libheif-js) 1.23.7, open HEIC photos. They are licensed under LGPL-3.0.
+
+- They ship unchanged and whole in `/heic/`, with the licence text in `/heic/LICENSE.txt`.
+- Nothing from them is mixed into Badda's own code. `heic/worker.js` loads them and talks to the app by messages.
+- To use your own build, replace `/heic/libheif.js` and `/heic/libheif.wasm`.
+- The files load only on devices that cannot open HEIC by themselves.
+
 ## Data
 
 **Bikram Sambat calendar, 2000 to 2089 BS.** Month lengths were compared across four npm packages: [nepali-date-converter](https://www.npmjs.com/package/nepali-date-converter) (MIT), [bikram-sambat](https://www.npmjs.com/package/bikram-sambat) (Apache-2.0), [ad-bs-converter](https://www.npmjs.com/package/ad-bs-converter) (ISC) and [@sbmdkl/nepali-date-converter](https://www.npmjs.com/package/@sbmdkl/nepali-date-converter) (MIT). All four agree on every month in that range. They disagree on some earlier years, so those are left out.

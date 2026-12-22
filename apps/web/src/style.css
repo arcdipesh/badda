@@ -135,3 +135,20 @@ progress:indeterminate::-webkit-progress-bar { background: transparent; }
   .says .mascot { width: 13rem; }
 }
 @media (prefers-reduced-motion: reduce) { progress:indeterminate { animation: none; } button:active:enabled, .tools a:active { transform: none; } }
+
+/* Scan */
+.corners { position: relative; margin: 1rem auto; touch-action: none; user-select: none; -webkit-user-select: none; }
+.corners img { display: block; width: 100%; height: 100%; -webkit-touch-callout: none; pointer-events: none; }
+.corners svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.corners polygon { fill: none; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.corners .edge { stroke: var(--badda-white); stroke-width: 7px; }
+.corners .line { stroke: var(--badda-blue); stroke-width: 3px; }
+.corner { position: absolute; width: 56px; height: 56px; margin: -28px 0 0 -28px; padding: 0; border: 0; border-radius: 50%; background: radial-gradient(circle, var(--badda-white) 0 7px, var(--badda-blue) 7.5px 12px, var(--badda-white) 12.5px 14px, transparent 14.5px); cursor: grab; touch-action: none; }
+.corner:active:enabled { cursor: grabbing; transform: none; }
+.lens { position: absolute; top: 8px; width: 116px; height: 116px; border: 3px solid var(--badda-blue); outline: 3px solid var(--badda-white); border-radius: 50%; background-color: var(--badda-white); background-repeat: no-repeat; background-origin: border-box; pointer-events: none; }
+.lens::after { content: ''; position: absolute; inset: 0; background: linear-gradient(var(--badda-crimson), var(--badda-crimson)) center / 2px 28px no-repeat, linear-gradient(var(--badda-crimson), var(--badda-crimson)) center / 28px 2px no-repeat; }
+.sheets { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: 1rem .75rem; list-style: none; margin: 1rem 0; padding: 0; text-align: center; }
+.sheet { display: grid; place-items: center; width: 100%; height: 13rem; padding: .6rem; border: 2px solid var(--ink); border-radius: 18px; background: none; cursor: pointer; }
+.sheet img { max-width: 100%; max-height: 11.6rem; border: 1px solid var(--ink); }
+.sheets .row { display: flex; justify-content: center; }
+.sheets .row button { display: grid; place-items: center; width: 48px; height: 48px; border: 0; border-radius: 18px; background: none; color: inherit; cursor: pointer; }

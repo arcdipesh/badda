@@ -172,5 +172,29 @@
     "casual": { "en": "Net chhaina yaar. Net aaye pachhi feri gara.", "ne": "नेट छैन यार। नेट आएपछि फेरि गर।" },
     "friendly": { "en": "No internet. This needs it once, then it works offline.", "ne": "इन्टरनेट छैन। यसलाई एक पटक चाहिन्छ, त्यसपछि अफलाइन चल्छ।" },
     "formal": { "en": "You are offline. Please connect once; after that it works without internet.", "ne": "इन्टरनेट छैन। कृपया एक पटक जोड्नुहोस्, त्यसपछि बिना इन्टरनेट चल्छ।" }
+  },
+  "scan-found": {
+    "mood": "explaining",
+    "casual": { "en": "Page bhetiyo! Kuna milena bhane tana.", "ne": "पेज भेटियो! कुना मिलेन भने तान।" },
+    "friendly": { "en": "Found the page. Drag a corner if it's off.", "ne": "पेज भेटियो। कुना मिलेन भने तानेर मिलाऊ।" },
+    "formal": { "en": "The page was found. Please drag any corner that is off.", "ne": "पेज भेटियो। कुना नमिले कृपया तानेर मिलाउनुहोस्।" }
+  },
+  "scan-lost": {
+    "mood": "not-sure",
+    "casual": { "en": "Kagaj ko kuna dekhina yaar. Aafai mila na.", "ne": "कागजको कुना देखिनँ यार। आफैं मिला न।" },
+    "friendly": { "en": "I can't see the page's edges. Drag the corners to them.", "ne": "कागजको किनारा देखिनँ। कुनाहरू तानेर मिलाऊ।" },
+    "formal": { "en": "The page's edges are not clear. Please drag the corners into place.", "ne": "कागजको किनारा प्रस्ट भएन। कृपया कुनाहरू तानेर मिलाउनुहोस्।" }
+  },
+  "scan-adjust": {
+    "mood": "explaining",
+    "casual": { "en": "La, kuna mila.", "ne": "ल, कुना मिला।" },
+    "friendly": { "en": "Drag the corners where you want them.", "ne": "कुनाहरू तानेर मिलाऊ।" },
+    "formal": { "en": "Please drag the corners into place.", "ne": "कृपया कुनाहरू तानेर मिलाउनुहोस्।" }
+  },
+  "scan-added": {
+    "mood": "done",
+    "casual": { "en": "La, ek page bhayo! Aru chha?", "ne": "ल, एक पेज भयो! अरू छ?" },
+    "friendly": { "en": "Page added. Any more?", "ne": "पेज थपियो। अरू छ?" },
+    "formal": { "en": "The page has been added. Are there more?", "ne": "पेज थपियो। अरू पनि छन्?" }
   }
 }

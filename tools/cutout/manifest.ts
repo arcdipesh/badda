@@ -12,7 +12,7 @@ export const manifest: ToolManifest = {
   order: 20,
   summary: { en: 'Keep the person or thing, on clear, white or any colour', ne: 'मान्छे वा सामान मात्र राख्ने, पारदर्शी, सेतो वा अरू रङमा' },
   examples: ['yesko bg hataideu ta', 'photo ko background hatau', 'remove background', 'background white banau', 'photo ma nilo background rakha', 'bg change gara', 'ब्याकग्राउन्ड हटाइदेउ'],
-  engines: ['cutout', 'image-codec'],
+  engines: ['cutout', 'image-codec', 'heic'],
   readSlots: ({ tokens }) => ({ background: COLOURS.find((c) => tokens.includes(c)) }),
   load: async () => import('./view'),
 };

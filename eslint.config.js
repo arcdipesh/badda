@@ -31,5 +31,6 @@ export default ts.config(
   },
   { files: ['packages/ui/src/**'], rules: deny({ group: ['@badda/*', '**/apps/**', '**/tools/**'], message: 'UI imports no other part of Badda.' }) },
   { files: ['apps/**'], rules: deny({ group: ['lucide-preact'], message: 'Import icons from @badda/ui.' }) },
+  { files: ['packages/engines/src/heic/worker.js'], languageOptions: { globals: { importScripts: 'readonly', self: 'readonly' } } },
   { files: ['scripts/**'], rules: { 'no-restricted-globals': 'off' } },
 );

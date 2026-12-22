@@ -11,7 +11,7 @@ Handy tools for Nepal that run on your own phone or computer. Ask in English, Ne
 - **Same input, same answer.** No LLM. Every result names the engine that made it.
 - **One app everywhere.** Android, iPhone, desktop and any modern browser.
 
-Today Badda handles photos, backgrounds, PDFs, printed text and QR codes, sums, land and everyday units, Nepali dates, and a game of Bagh-Chal. [docs/STATUS.md](docs/STATUS.md) says what works today and [docs/PLAN.md](docs/PLAN.md) says what comes next.
+Today Badda handles photos, backgrounds, scans, PDFs, printed text and QR codes, sums, land and everyday units, Nepali dates, and a game of Bagh-Chal. [docs/STATUS.md](docs/STATUS.md) says what works today and [docs/PLAN.md](docs/PLAN.md) says what comes next.
 
 ## Run it
 
@@ -49,4 +49,4 @@ Slang and reply lines need no coding: see [CONTRIBUTING.md](CONTRIBUTING.md). AI
 
 ## Licence
 
-The code is [Apache-2.0](LICENSE). The Badda name, logo and mascot are not: see [brand/README.md](brand/README.md). Third-party parts are listed in [docs/CREDITS.md](docs/CREDITS.md).
+The code is [Apache-2.0](LICENSE). One optional part, the HEIC opener, is LGPL and kept in separate files: see [docs/CREDITS.md](docs/CREDITS.md). The Badda name, logo and mascot are not open source: see [brand/README.md](brand/README.md). Third-party parts are listed in [docs/CREDITS.md](docs/CREDITS.md).

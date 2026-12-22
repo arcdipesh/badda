@@ -37,7 +37,7 @@ That is all: the app finds the folder by itself. A tool may import only `@badda/
 
 A new slot also needs its input and output types in `EngineIO` (`packages/core/src/contracts.ts`), a line in `engines.config.ts` and its own tests. Leave `fallback` empty for math and statistics, because they must never switch engines silently.
 
-Allowed licences: Apache-2.0, MIT, BSD, ISC, MPL-2.0 and OFL for fonts. Ask before using LGPL. GPL, AGPL and non-commercial licences are not accepted.
+Allowed licences: Apache-2.0, MIT, BSD, ISC, MPL-2.0 and OFL for fonts. LGPL is fine only if the library stays in its own separate files with its licence beside them, like `heic/`. GPL, AGPL and non-commercial licences are not accepted.
 
 Big files such as models go in `packages/engines/models/`, with their source, licence and checksum in the README there.
 

@@ -50,12 +50,13 @@ export function createWebPlatform(): Platform {
       return set;
     },
     files: {
-      pick: ({ accept, multiple = false }) =>
+      pick: ({ accept, multiple = false, camera = false }) =>
         new Promise((resolve) => {
           const input = document.createElement('input');
           input.type = 'file';
           input.accept = accept;
           input.multiple = multiple;
+          if (camera) input.setAttribute('capture', 'environment');
           input.onchange = () => resolve([...(input.files ?? [])]);
           input.addEventListener('cancel', () => resolve([]));
           input.click();

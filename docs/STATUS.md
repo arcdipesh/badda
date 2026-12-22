@@ -1,6 +1,6 @@
 # Status
 
-Last updated 22 Dec 2026, version 2026.12.8. Current step: finishing Foundations while the first Phase 1 tools are built.
+Last updated 22 Dec 2026, version 2026.12.9. Current step: finishing Foundations while the first Phase 1 tools are built.
 
 | Plan | State | Left to do |
 | --- | --- | --- |
@@ -8,9 +8,9 @@ Last updated 22 Dec 2026, version 2026.12.8. Current step: finishing Foundations
 | F2 Contracts and engine host | Done | |
 | F3 Command box and intent | Working with word rules | Decide whether Kitta's trained model may be published here, then add it as a second `intent` engine |
 | F4 Pilots | Built | Try on a 3 GB Android phone and an iPhone. **Gate 1** is not passed until then |
-| P1 Photo, recent requests | Built, except HEIC | HEIC needs libheif, which is LGPL: maintainer decision |
-| P2 Read text, Scan | Reading text and QR codes works. Photos become a PDF | Find page edges and straighten a scan; try real photos of forms |
-| P3 PDF, Share links | PDF tool built | Encrypted share links; a 50-page PDF on a real phone |
+| P1 Photo, history | Built, with iPhone HEIC photos | Try photos from a real iPhone |
+| P2 Read text, Scan | Built | Try real papers: creased, shiny, on a white table, in poor light |
+| P3 PDF, Share links | PDF tool built | Share links need the Cloudflare site and a storage bucket first; a 50-page PDF on a real phone |
 | P4 Background removal | Built | Time it on a real phone: the goal is under 5 s. On a 2-core test machine it takes about 3 s, plus 3 s to start the first time |
 | P5 Sums, units, dates | Built | Review by a second person |
 | P6 Bagh-Chal | Built, three levels | Players needed: is hard hard enough, and quick enough on a cheap phone? |
@@ -18,6 +18,7 @@ Last updated 22 Dec 2026, version 2026.12.8. Current step: finishing Foundations
 
 ## What works today
 
+- **Scan:** finds the page, straightens it, cleans it up, and joins pages into one A4 PDF
 - **Read text:** printed Nepali and English, and QR codes
 - **Remove a background:** clear, white, blue, red or any colour
 - **PDF:** photos to PDF, join, pick pages, make smaller, pages to photos
@@ -37,7 +38,9 @@ Last updated 22 Dec 2026, version 2026.12.8. Current step: finishing Foundations
 - "Make smaller" turns PDF pages into pictures, so their text can no longer be selected.
 - Firefox opens a saved WebP photo in a new tab. Not yet checked by hand whether it also lands in Downloads.
 - PDFs with a password must be unlocked first.
-- HEIC photos open only where the browser can read them (Safari).
+- Opening HEIC photos downloads about 0.6 MB the first time, on devices that cannot open them alone.
+- The page finder was measured on 60 made-up photos: all within 3% of the true corners, 58 within 1.5%. Real photos will be harder.
+- The clean look can lighten a large grey picture, because it looks like shaded paper. "As in the photo" keeps it.
 - A number date such as 2030-01-15 is read as AD up to 2043 and as BS from 2044. The Calendar box switches it.
 - Nepali number words work for units and land, but not inside sums.
 - Nepali reply lines need a review by a second native speaker.

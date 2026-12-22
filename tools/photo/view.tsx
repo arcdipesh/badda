@@ -1,6 +1,6 @@
 import { useSignal } from '@preact/signals';
 import { useEffect, useRef } from 'preact/hooks';
-import type { ImageFormat, Localized, ToolViewProps } from '@badda/core';
+import { PHOTO_TYPES, type ImageFormat, type Localized, type ToolViewProps } from '@badda/core';
 import { DownloadIcon, PhotoIcon, ShareIcon, SyncIcon } from '@badda/ui';
 import { TooSmallTarget, UnreadablePhoto, processPhoto, type Processed } from './run';
 
@@ -92,7 +92,7 @@ export function View({ slots, ctx, lang, say }: ToolViewProps) {
   }
 
   async function choose() {
-    const [file] = await ctx.platform.files.pick({ accept: 'image/*' });
+    const [file] = await ctx.platform.files.pick({ accept: PHOTO_TYPES });
     if (file) await work(file);
   }
 

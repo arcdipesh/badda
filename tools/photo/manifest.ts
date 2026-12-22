@@ -20,7 +20,7 @@ export const manifest: ToolManifest = {
     'webp photo to png',
     'फोटो सानो गरिदेउ',
   ],
-  engines: ['image-codec'],
+  engines: ['image-codec', 'heic'],
   claims: claimPhoto,
   readSlots: readPhoto,
   load: async () => import('./view'),

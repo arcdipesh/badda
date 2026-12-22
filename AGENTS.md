@@ -35,7 +35,7 @@ Read `brand/README.md` before you change anything people see. In short: grey pag
 
 ## Never
 
-- Send a person's file or text off the device, unless they pressed a button that says so, right there on the screen. Today that is paper search, speaking, share links and feedback. Keep `apps/web/public/privacy.html` true.
+- Send a person's file or text off the device, unless they pressed a button that says so, right there on the screen. Today that is paper search, speaking, share links, feedback, "Your other devices" and the AI switch in Settings. Keep `apps/web/public/privacy.html` true.
 - Add an LLM call, tracking or a new network request without a decision record.
 - Commit secrets, or code copied from a private project. This repository is public.
 - Claim something works on a device it was not tested on.

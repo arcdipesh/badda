@@ -40,6 +40,7 @@ pnpm e2e
 | `packages/platform/` | The only code that knows which device it is on |
 | `packages/ui/` | Icons |
 | `apps/web/` | The app shell |
+| `apps/android/`, `apps/ios/` | The store apps around it |
 | `brand/` | Mascot, logo and the rules for using them |
 | `data/` | Slang, Badda's lines, test phrases |
 

@@ -10,7 +10,8 @@ permissions:
   contents: read
 jobs:
   build:
-    runs-on: macos-latest
+    # Apple-chip Macs were fully booked when this was made. Any macOS runner will do.
+    runs-on: macos-15-intel
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4

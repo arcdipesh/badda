@@ -1,6 +1,6 @@
 # Status
 
-Last updated 22 Dec 2026, version 2026.12.28. Current step: every Phase 1 and 2 tool is built. Share links and feedback switch on once the site has storage ([DEPLOY.md](DEPLOY.md), step 5).
+Last updated 22 Dec 2026, version 2026.12.29. Current step: every Phase 1 and 2 tool is built. Share links and feedback switch on once the site has storage ([DEPLOY.md](DEPLOY.md), step 5).
 
 | Plan | State | Left to do |
 | --- | --- | --- |
@@ -21,6 +21,7 @@ Last updated 22 Dec 2026, version 2026.12.28. Current step: every Phase 1 and 2 
 | Speaking to Badda | Built (not in the first plan) | Try it on real phones, in Nepali and English, in a noisy room |
 | Nepali typing | Built (not in the first plan) | Real chat messages; someone who writes Nepali well to read the verb forms in `translit/forms.ts` |
 | R4 Play Store app, launch | App project built on GitHub for every change. Store text and pictures drafted | Live site, developer account, signing key, 12 testers for 14 days: see [PLAY.md](PLAY.md) |
+| iPhone app | Built and tested in a simulator by GitHub | A real iPhone, an Apple account and a licence question: see [IOS.md](IOS.md) |
 | Brand | Mascot, logo, icons and calmer grey and pastel screens in place | Nepali wordmark; check the look on real phones |
 
 ## What works today

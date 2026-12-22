@@ -1,6 +1,6 @@
 # Status
 
-Last updated 22 Dec 2026, version 2026.12.32. Current step: the site is live at https://badda.dipesh-air.workers.dev. Next: try the box with real people, and connect badda.org.
+Last updated 22 Dec 2026, version 2026.12.33. Current step: the site is live at https://badda.dipesh-air.workers.dev. Next: try the box with real people, and connect badda.org.
 
 | Plan | State | Left to do |
 | --- | --- | --- |

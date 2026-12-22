@@ -26,3 +26,26 @@ test('the date is at the top and the box is in the middle of the screen', async 
   expect(middle).toBeGreaterThan(0.38);
   expect(middle).toBeLessThan(0.62);
 });
+
+test('language and light or dark are one press away, and are remembered', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.goto('/');
+  const back = () => page.evaluate(() => getComputedStyle(document.documentElement).backgroundColor);
+  const light = await back();
+  await page.getByRole('button', { name: 'Switch to dark' }).click();
+  expect(await back()).not.toBe(light);
+  await page.getByRole('button', { name: 'नेपाली' }).click();
+  await expect(page.locator('.line')).toHaveText('नमस्ते! के चाहियो?');
+  await page.reload();
+  await expect(page.getByRole('button', { name: 'उज्यालो बनाऊ' })).toBeVisible();
+  expect(await back()).not.toBe(light);
+  await page.getByRole('button', { name: 'English' }).click();
+  // Light by choice stays light on a dark phone, and "same as the device" follows it again.
+  await page.getByRole('button', { name: 'Switch to light' }).click();
+  await page.emulateMedia({ colorScheme: 'dark' });
+  expect(await back()).toBe(light);
+  await page.goto('/#/settings');
+  await page.getByLabel('Look').selectOption('auto');
+  expect(await back()).not.toBe(light);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+});

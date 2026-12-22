@@ -70,3 +70,12 @@ describe('how Badda talks', () => {
     for (const low of ['Tero palo.', 'तेरो पालो।', 'ल आइज, खेलौं!', 'कति हात उठाउँछस्?', 'JPG कि PNG दे न।']) expect(low).toMatch(LOW);
   });
 });
+
+describe('dark mode', () => {
+  it('has the same colours whether the device or the person asks for it', () => {
+    const css = readFileSync('apps/web/src/style.css', 'utf8'), clean = (text?: string) => text?.replace(/\s+/g, ' ').trim();
+    const device = /:root:not\(\[data-theme='light'\]\) \{(.*?)\}/s.exec(css)?.[1], person = /:root\[data-theme='dark'\] \{(.*?)\}/s.exec(css)?.[1];
+    expect(clean(device)).toContain('color-scheme: dark');
+    expect(clean(person)).toBe(clean(device));
+  });
+});

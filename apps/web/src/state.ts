@@ -95,6 +95,22 @@ effect(() => {
   platform.settings.set('lang', lang.value);
 });
 
+export type Theme = 'auto' | 'light' | 'dark';
+const savedTheme = platform.settings.get('theme');
+/** `auto` follows the device. */
+export const theme = signal<Theme>(savedTheme === 'light' || savedTheme === 'dark' ? savedTheme : 'auto');
+const night = signal(platform.dark.now());
+platform.dark.onChange(() => (night.value = platform.dark.now()));
+export const isDark = computed(() => (theme.value === 'auto' ? night.value : theme.value === 'dark'));
+effect(() => {
+  const root = document.documentElement;
+  if (theme.value === 'auto') delete root.dataset.theme;
+  else root.dataset.theme = theme.value;
+  platform.settings.set('theme', theme.value);
+  // The bar around the page on phones.
+  for (const tag of document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')) tag.content = isDark.value ? '#1d2026' : '#f3f4f6';
+});
+
 /** The page the last request opened. While it is on show, its values must stay. */
 let requested: string | null = null;
 addEventListener('hashchange', () => {

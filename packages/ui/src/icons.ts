@@ -49,6 +49,8 @@ export {
   Square as StopIcon,
   History as HistoryIcon,
   Settings as SettingsIcon,
+  Sun as LightIcon,
+  Moon as DarkIcon,
   Languages as LanguageIcon,
   Camera as CameraIcon,
   FilePlus as AddFileIcon,

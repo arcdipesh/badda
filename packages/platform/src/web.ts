@@ -39,6 +39,7 @@ export function createWebPlatform({ server = false, helper = false }: { server?:
   });
   addEventListener('appinstalled', () => changeInstall(null));
 
+  const night = matchMedia('(prefers-color-scheme: dark)');
   const probe = new File([''], 'a.jpg', { type: 'image/jpeg' });
   const canShare = typeof navigator.canShare === 'function' && navigator.canShare({ files: [probe] });
 
@@ -88,6 +89,7 @@ export function createWebPlatform({ server = false, helper = false }: { server?:
     share: canShare ? (files) => sharing({ files }) : undefined,
     shareText: typeof navigator.share === 'function' ? (text) => sharing(/^https?:\S+$/.test(text) ? { url: text } : { text }) : undefined,
     listen: createListen(),
+    dark: { now: () => night.matches, onChange: (listener) => night.addEventListener('change', listener) },
     settings: {
       get(key) {
         try {

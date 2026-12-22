@@ -501,6 +501,11 @@ export interface Platform {
   };
   /** Speech to text. Missing where the browser has none. Only works right after a tap or click. */
   listen?: (options: ListenOptions) => Listening;
+  /** Whether the device itself is set to dark, and when that changes. */
+  dark: {
+    now(): boolean;
+    onChange(listener: () => void): void;
+  };
   settings: {
     get(key: string): string | undefined;
     set(key: string, value: string): void;

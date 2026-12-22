@@ -2,7 +2,7 @@ import { signal, useSignal } from '@preact/signals';
 import { useEffect } from 'preact/hooks';
 import type { ComponentChildren, ComponentType } from 'preact';
 import { type Localized, type Tool, type ToolManifest } from '@badda/core';
-import { BackIcon, DeleteIcon, FeedbackIcon, HistoryIcon, HomeIcon, InstallIcon, SettingsIcon, SyncIcon } from '@badda/ui';
+import { BackIcon, DarkIcon, DeleteIcon, FeedbackIcon, HistoryIcon, HomeIcon, InstallIcon, LightIcon, SettingsIcon, SyncIcon } from '@badda/ui';
 import { registerSW } from 'virtual:pwa-register';
 import { Badda, Line, Wordmark } from './badda';
 import { Box, DropZone } from './box';
@@ -64,10 +64,24 @@ function StripOf({ tool }: { tool: ToolManifest }) {
   return <a class="strip" href={`#/t/${tool.id}`} aria-label={t(tool.title)}>{Strip && <Strip lang={app.lang.value} />}</a>;
 }
 
+/** Language and light or dark, one press each. The language button is written in the language it leads to. */
+function Switches() {
+  const nepali = app.lang.value === 'ne', dark = app.isDark.value;
+  return (
+    <>
+      <button type="button" class="switch word" lang={nepali ? 'en' : 'ne'} aria-label={nepali ? 'English' : 'नेपाली'} title={nepali ? 'English' : 'नेपाली'} onClick={() => (app.lang.value = nepali ? 'en' : 'ne')} data-short={nepali ? 'EN' : 'ने'}><span>{nepali ? 'English' : 'नेपाली'}</span></button>
+      <button type="button" class="switch" aria-label={t(dark ? T.toLight : T.toDark)} title={t(dark ? T.toLight : T.toDark)} onClick={() => (app.theme.value = dark ? 'light' : 'dark')}>{dark ? <LightIcon size={22} /> : <DarkIcon size={22} />}</button>
+    </>
+  );
+}
+
 function Home() {
   return (
     <div class="home">
-      {app.tools.filter((tool) => tool.strip).map((tool) => <StripOf key={tool.id} tool={tool} />)}
+      <div class="top">
+        {app.tools.filter((tool) => tool.strip).map((tool) => <StripOf key={tool.id} tool={tool} />)}
+        <Switches />
+      </div>
       <header class="hello">
         <Badda />
         <h1><Line /></h1>
@@ -167,6 +181,14 @@ function Settings() {
           <select value={app.lang.value} onChange={(e) => (app.lang.value = e.currentTarget.value === 'ne' ? 'ne' : 'en')}>
             <option value="en">English</option>
             <option value="ne">नेपाली</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>{t(T.theme)}</span>
+          <select value={app.theme.value} onChange={(e) => (app.theme.value = e.currentTarget.value as app.Theme)}>
+            <option value="auto">{t(T.themeAuto)}</option>
+            <option value="light">{t(T.themeLight)}</option>
+            <option value="dark">{t(T.themeDark)}</option>
           </select>
         </label>
       </div>

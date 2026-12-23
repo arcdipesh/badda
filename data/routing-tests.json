@@ -70,6 +70,15 @@
     {"say": "twenty five times four", "tool": "calculator"}
   ],
   "open": [
+    {"say": "Imadol 5 hal ko thegana", "tool": "address"},
+    {"say": "साविक इमाडोल गाविस वडा नं ५", "tool": "address"},
+    {"say": "purano thegana lubhu 3 lalitpur", "tool": "address"},
+    {"say": "old VDC to new municipality", "tool": "address"},
+    {"say": "Chainpur gabisa ahile kun palika ma parcha", "tool": "address"},
+    {"say": "mahalaxmi 4 pahila kun gabisa thiyo", "tool": "address"},
+    {"say": "purano wada bata naya wada", "tool": "address"},
+    {"say": "naya thegana khoja", "tool": "address"},
+    {"say": "thegana pramanit ko nibedan", "tool": "letter"},
     {"say": "driving licence kasari banaune", "tool": "services"},
     {"say": "passport renew garnu cha", "tool": "services"},
     {"say": "PAN card kaha banaune", "tool": "services"},

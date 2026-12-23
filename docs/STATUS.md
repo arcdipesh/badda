@@ -1,6 +1,6 @@
 # Status
 
-Last updated 23 Dec 2026, version 2026.12.40. Current step: the site is live at https://badda.dipesh-air.workers.dev. Next: old and new addresses (N3 in [PLAN.md](PLAN.md)), and connect badda.org.
+Last updated 23 Dec 2026, version 2026.12.41. Current step: the site is live at https://badda.dipesh-air.workers.dev. Next: Lok Sewa (N4 in [PLAN.md](PLAN.md)), and connect badda.org.
 
 | Plan | State | Left to do |
 | --- | --- | --- |
@@ -28,7 +28,8 @@ Last updated 23 Dec 2026, version 2026.12.40. Current step: the site is live at 
 ## What works today
 
 - **Sarkari sewa:** 17 government services: which office, its real address and what to take, each with its source and date. Tells whether a pasted address is the government's
-- **Nibedan:** 13 letters for the ward, office, school, bank and more, in Nepali or English, from one sentence, as a PDF to print
+- **Old and new address:** from an old VDC or municipality and ward to today's municipality and ward, and back. In both scripts, offline, with the letter to the ward
+- **Nibedan:** 14 letters for the ward, office, school, bank and more, in Nepali or English, from one sentence, as a PDF to print
 - **Next steps:** the suggestions under the box follow the file (a letter, a face, an iPhone photo, a table, Preeti text) and what was just done to it
 - **Badda Board:** mind maps, flowcharts, timelines and groups, made by talking or by hand. Pipes have meanings, so it can say what comes first and what waits for what. Takes photos, CSV and indented text; saves a picture or a list
 - **Scan:** finds the page, straightens it, cleans it up, and joins pages into one A4 PDF

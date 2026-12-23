@@ -183,6 +183,7 @@ async function hear(request: Request, store: Store, now: number): Promise<Respon
 
 /** Every tool, in the words of its own manifest. A test keeps the two the same. */
 export const TOOLS: Record<string, string> = {
+  address: 'From an old VDC and ward to today’s municipality and ward',
   algebra: 'Equations, derivatives, integrals, limits and matrices, with the steps',
   'bagh-chal': 'Tigers and goats, against Badda',
   services: 'Which office, its real website, and what to take with you',

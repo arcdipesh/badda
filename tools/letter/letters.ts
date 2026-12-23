@@ -6,7 +6,7 @@ import type { Lang, Localized } from '@badda/core';
 
 export type Field =
   | 'name' | 'phone' | 'district' | 'palika' | 'ward' | 'office' | 'place' | 'reason' | 'from' | 'days' | 'since' | 'purpose' | 'other' | 'relation' | 'item' | 'post'
-  | 'education' | 'experience' | 'year' | 'level' | 'subject' | 'body' | 'attached';
+  | 'old' | 'education' | 'experience' | 'year' | 'level' | 'subject' | 'body' | 'attached';
 export type Filled = Partial<Record<Field, string>>;
 export interface Letter { date: string; to: string[]; subject: string; greeting: string; body: string[]; attached: string[]; sign: string[] }
 
@@ -42,6 +42,14 @@ export const KINDS: Kind[] = [
       ne: [`उपर्युक्त विषयमा ${v('reason')} मिति ${v('from', 14)} देखि ${v('days', 5)} दिन उपस्थित हुन नसक्ने व्यहोरा अनुरोध छ। उक्त अवधिको बिदा स्वीकृत गरिदिनुहुन विनम्र अनुरोध गर्दछु।`],
       en: [`I will not be able to attend for ${v('days', 5)} day(s) from ${v('from', 14)}, because ${v('reason')}. I kindly request you to approve my leave for this period.`],
     }),
+  },
+  {
+    id: 'address', label: { en: 'Old and new address', ne: 'ठेगाना प्रमाणित' }, fields: ['old', 'purpose'], declares: true,
+    to: wardOffice, subject: () => ({ ne: 'ठेगाना प्रमाणित गरिपाऊँ।', en: 'Request to certify an address' }),
+    body: (v) => ({
+      ne: [`उपर्युक्त विषयमा मेरो कागजातमा उल्लेख भएको साविकको ठेगाना ${v('old', 40)} हाल ${live(v).ne} मा पर्ने व्यहोरा अनुरोध छ।`, `${v('purpose')} प्रयोजनका लागि साविक र हालको ठेगाना एउटै भएको सिफारिस आवश्यक परेकोले यो निवेदन पेश गर्दछु। ${PLEASE.ne} नियमानुसार सिफारिस उपलब्ध गराइदिनुहुन अनुरोध गर्दछु।`],
+      en: [`The old address in my documents, ${v('old', 40)}, is now ${live(v).en}.`, `I need a recommendation that the old and the present address are the same place, for ${v('purpose')}. ${PLEASE.en} I kindly request you to issue it as per the rules.`],
+    }), attached: ID,
   },
   {
     id: 'residence', label: { en: 'Residence recommendation', ne: 'बसोबास सिफारिस' }, fields: ['since', 'purpose'], declares: true,

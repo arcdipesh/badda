@@ -40,6 +40,8 @@ Third-party parts that ship inside the app.
 
 **Public holidays, 2083 BS.** From the Ministry of Home Affairs notice in the Nepal Gazette of 18 Falgun 2082, as listed by [Pradhan & Associates](https://pradhanlaw.com/publications/list-of-public-holidays-2083-202627) and [College Nepal](https://www.collegenp.com/article/list-of-public-holidays-of-nepal-2083). The two agree on every dated day.
 
+**Old and new addresses.** `tools/address/places.json` is worked out from three tables in [nepal_data](https://github.com/code-geek/nepal_data) by Ashish Acharya and contributors (MIT). Two of them were made by the Nepal Poverty Team of the World Bank, which published them in [nepal_wards_mapping](https://github.com/Suraj1127/nepal_wards_mapping) without naming a licence. The third follows the gazette of March 2017. Today's names were compared with [py-nepali](https://github.com/opensource-nepal/py-nepali) (MIT), the [2079 local election lists](https://github.com/ErKiran/2079-local-election-candidate-list) and, for names and ward counts, the [palika data audit](https://github.com/madaneeyy/nepal-palika-data-audit) by Madan Pandey (ODbL), which follows the register of the Survey Department published by UN OCHA and the 2021 census.
+
 **Dharni, pathi and tola.** Values from Nepal's 1968 weights and measures act, as listed at [nepalilanguage.org](https://nepalilanguage.org/numbers). They should be checked against the act itself.
 
 **Algebra test problems.** Answers in `tests/algebra-bank.json` and `tests/matrix-bank.json` were worked out with [SymPy](https://www.sympy.org) (BSD-3-Clause). It is not part of the app.

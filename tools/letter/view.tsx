@@ -30,6 +30,7 @@ const LABELS: Record<Field, Localized> = {
   name: { en: 'Your name', ne: 'तिम्रो नाम' }, phone: { en: 'Phone', ne: 'फोन' }, palika: { en: 'Municipality', ne: 'नगर वा गाउँपालिका' }, ward: { en: 'Ward', ne: 'वडा नं.' }, district: { en: 'District', ne: 'जिल्ला' },
   office: { en: 'Name of the office, school or bank', ne: 'कार्यालय, विद्यालय वा बैंकको नाम' }, place: { en: 'Its place', ne: 'त्यसको ठाउँ' }, reason: { en: 'Because', ne: 'कारण' }, from: { en: 'Date', ne: 'मिति' }, days: { en: 'How many days', ne: 'कति दिन' },
   since: { en: 'Since when', ne: 'कहिलेदेखि' }, purpose: { en: 'What do you need it for', ne: 'के कामका लागि' }, other: { en: 'Name of the other person', ne: 'अर्को व्यक्तिको नाम' }, relation: { en: 'How you are related', ne: 'नाता' }, item: { en: 'What', ne: 'के' },
+  old: { en: 'Old address, as in your papers', ne: 'साविक ठेगाना, कागजातमा जस्तो छ' },
   post: { en: 'Post', ne: 'पद' }, education: { en: 'Your education', ne: 'शैक्षिक योग्यता' }, experience: { en: 'Your experience', ne: 'अनुभव' }, year: { en: 'Year you finished', ne: 'पूरा गरेको साल' }, level: { en: 'Class or programme', ne: 'कक्षा वा तह' },
   subject: { en: 'Subject', ne: 'विषय' }, body: { en: 'What do you want to say', ne: 'के भन्नु छ' }, attached: { en: 'Papers to attach, one on each line', ne: 'संलग्न कागजात, एक लाइनमा एउटा' },
 };

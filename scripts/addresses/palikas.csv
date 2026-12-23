@@ -1,0 +1,754 @@
+code,district,name,name_ne,type,wards,was,was_ne,gazette_code
+10101,Taplejung,Phaktanglung,फक्ताङलुङ गाउँपालिका,rural,7,,,1005
+10102,Taplejung,Mikwakhola,मिक्वाखोला गाउँपालिका,rural,5,,,1004
+10103,Taplejung,Meringden,मेरिङदेन गाउँपालिका,rural,6,,,1003
+10104,Taplejung,Maiwakhola,मैवाखोला गाउँपालिका,rural,6,,,1002
+10105,Taplejung,Aatharai Tribeni,आठराई त्रिवेणी गाउँपालिका,rural,5,,,1001
+10106,Taplejung,Phungling,फुङलिङ नगरपालिका,mun,11,,,1006
+10107,Taplejung,Pathivara Yangwarak,पाथीभरा याङवरक गाउँपालिका,rural,6,Yangwarak,याङ्वरक,1009
+10108,Taplejung,Sirijanga,सिरीजङ्घा गाउँपालिका,rural,8,,,1008
+10109,Taplejung,Sidingba,सिदिङ्वा गाउँपालिका,rural,7,,,1007
+10201,Sankhuwasabha,Bhotkhola,भोटखोला गाउँपालिका,rural,5,,,9001
+10202,Sankhuwasabha,Makalu,मकालु गाउँपालिका,rural,6,,,9007
+10203,Sankhuwasabha,Silichong,सिलीचोङ गाउँपालिका,rural,5,,,9010
+10204,Sankhuwasabha,Chichila,चिचिला गाउँपालिका,rural,5,,,9003
+10205,Sankhuwasabha,Sabhapokhari,सभापोखरी गाउँपालिका,rural,6,,,9009
+10206,Sankhuwasabha,Khandbari,खाँदवारी नगरपालिका,mun,11,,,9005
+10207,Sankhuwasabha,Panchakhapan,पाँचखपन नगरपालिका,mun,9,,,9008
+10208,Sankhuwasabha,Chainpur,चैनपुर नगरपालिका,mun,11,,,9002
+10209,Sankhuwasabha,Madi,मादी नगरपालिका,mun,9,,,9006
+10210,Sankhuwasabha,Dharmadevi,धर्मदेवी नगरपालिका,mun,9,,,9004
+10301,Solukhumbu,Khumbu Pasanglhamu,खुम्वु पासाङल्हमु गाउँपालिका,rural,5,,,11003
+10302,Solukhumbu,Mahakulung,महाकुलुङ गाउँपालिका,rural,5,,,11005
+10303,Solukhumbu,Sotang,सोताङ गाउँपालिका,rural,5,,,11008
+10304,Solukhumbu,Mapya Dudhkoshi,माप्य दुधकोशी गाउँपालिका,rural,7,Dhudhakoshi,दुधकोशी,11002
+10305,Solukhumbu,Thulung Dudhkoshi,थुलुङ दुधकोशी गाउँपालिका,rural,9,Dhudha Koushika,दुधकौशिका,11001
+10306,Solukhumbu,Necha Salyan,नेचासल्यान गाउँपालिका,rural,5,,,11006
+10307,Solukhumbu,Solu Dudhkunda,सोलु दुधकुण्ड नगरपालिका,mun,11,,,11007
+10308,Solukhumbu,Likhu Pike,लिखु पिके गाउँपालिका,rural,5,,,11004
+10401,Okhaldhunga,Chishankhu Gadhi,चिशंखुगढी गाउँपालिका,rural,8,,,12002
+10402,Okhaldhunga,Siddhicharan,सिद्दिचरण नगरपालिका,mun,12,,,12007
+10403,Okhaldhunga,Molung,मोलुङ गाउँपालिका,rural,8,,,12006
+10404,Okhaldhunga,Khiji Demba,खिजिदेम्वा गाउँपालिका,rural,9,,,12003
+10405,Okhaldhunga,Likhu,लिखु गाउँपालिका,rural,9,,,12004
+10406,Okhaldhunga,Champadevi,चम्पादेवी गाउँपालिका,rural,10,,,12001
+10407,Okhaldhunga,Sunkoshi,सुनकोशी गाउँपालिका,rural,10,,,12008
+10408,Okhaldhunga,Manebhanjyang,मानेभञ्ज्याङ गाउँपालिका,rural,9,,,12005
+10501,Khotang,Kepilasgadhi,केपिलासगढी गाउँपालिका,rural,7,,,13006
+10502,Khotang,Aiselukharka,ऐसेलुखर्क गाउँपालिका,rural,7,,,13001
+10503,Khotang,Rawa Besi,रावा बेसी गाउँपालिका,rural,6,Lamidanda,लामिडाँडा,13008
+10504,Khotang,Halesi Tuwachung,हलेसी तुवाचुङ नगरपालिका,mun,11,,,13004
+10505,Khotang,Diktel Rupakot Majhuwagadhi,दिक्तेल रुपाकोट मझुवागढी नगरपालिका,mun,15,Rupakot Majhuwagadhi,रुपाकोट मझुवागढी,13009
+10506,Khotang,Sakela,साकेला गाउँपालिका,rural,5,,,13010
+10507,Khotang,Diprung Chuichumma,दिप्रुङ चुइचुम्मा गाउँपालिका,rural,7,Diprung,दिप्रुङ्ग,13003
+10508,Khotang,Khotehang,खोटेहाङ गाउँपालिका,rural,9,,,13007
+10509,Khotang,Jante Dhunga,जन्तेढुंगा गाउँपालिका,rural,6,,,13005
+10510,Khotang,Baraha Pokhari,बराहपोखरी गाउँपालिका,rural,6,,,13002
+10601,Bhojpur,Shadananda,षडानन्द नगरपालिका,mun,14,,,10008
+10602,Bhojpur,Salpa Silichho,साल्पासिलिछो गाउँपालिका,rural,6,,,10007
+10603,Bhojpur,Temkemaiyum,टेम्केमैयुङ गाउँपालिका,rural,9,Tyamke Maiyum,ट्याम्के मैयुम,10009
+10604,Bhojpur,Bhojpur,भोजपुर नगरपालिका,mun,12,,,10003
+10605,Bhojpur,Arun,अरुण गाउँपालिका,rural,7,,,10002
+10606,Bhojpur,Pauwa Dunma,पौवादुङमा गाउँपालिका,rural,6,,,10005
+10607,Bhojpur,Ramprasad Rai,रामप्रसाद राई गाउँपालिका,rural,8,,,10006
+10608,Bhojpur,Hatuwagadhi,हतुवागढी गाउँपालिका,rural,9,,,10004
+10609,Bhojpur,Aamchowk,आमचोक गाउँपालिका,rural,10,,,10001
+10701,Dhankuta,Mahalaxmi,महालक्ष्मी नगरपालिका,mun,9,,,7005
+10702,Dhankuta,Pakhribas,पाख्रिवास नगरपालिका,mun,10,,,7006
+10703,Dhankuta,Chhathar Jorpati,छथर जोरपाटी गाउँपालिका,rural,6,,,7002
+10704,Dhankuta,Dhankuta,धनकुटा नगरपालिका,mun,10,,,7003
+10705,Dhankuta,Shahidbhumi,सहिदभूमि गाउँपालिका,rural,7,Khalsa Chhintang Sahidbhumi,खाल्सा छिन्ताङ्ग सहीदभूमि,7004
+10706,Dhankuta,Sangurigadhi,सागुरीगढी गाउँपालिका,rural,10,,,7007
+10707,Dhankuta,Chaubise,चौविसे गाउँपालिका,rural,8,,,7001
+10801,Tehrathum,Aatharai,आठराई गाउँपालिका,rural,7,,,8001
+10802,Tehrathum,Phedap,फेदाप गाउँपालिका,rural,5,,,8006
+10803,Tehrathum,Menchhayayem,मेन्छयायेम गाउँपालिका,rural,6,,,8004
+10804,Tehrathum,Myanglung,म्याङलुङ नगरपालिका,mun,10,,,8005
+10805,Tehrathum,Laligurans,लालिगुँरास नगरपालिका,mun,9,,,8003
+10806,Tehrathum,Chhathar,छथर गाउँपालिका,rural,6,,,8002
+10901,Panchthar,Yangbarak,याङवरक गाउँपालिका,rural,6,,,2008
+10902,Panchthar,Hilihan,हिलिहाङ गाउँपालिका,rural,7,,,2003
+10903,Panchthar,Falelung,फालेलुङ गाउँपालिका,rural,8,,,2001
+10904,Panchthar,Phidim,फिदिम नगरपालिका,mun,14,,,2006
+10905,Panchthar,Falgunanda,फाल्गुनन्द गाउँपालिका,rural,7,,,2002
+10906,Panchthar,Kummayak,कुम्मायक गाउँपालिका,rural,5,,,2004
+10907,Panchthar,Tumbewa,तुम्वेवा गाउँपालिका,rural,5,,,2007
+10908,Panchthar,Miklajung,मिक्लाजुङ गाउँपालिका,rural,8,,,2005
+11001,Ilam,Mai Jogmai,माईजोगमाई गाउँपालिका,rural,6,,,3006
+11002,Ilam,Sandakpur,सन्दकपुर गाउँपालिका,rural,5,,,3009
+11003,Ilam,Ilam,इलाम नगरपालिका,mun,12,,,3004
+11004,Ilam,Deumai,देउमाई नगरपालिका,mun,9,,,3002
+11005,Ilam,Fakfokathum,फाकफोकथुम गाउँपालिका,rural,7,,,3003
+11006,Ilam,Mangsebung,माङसेबुङ गाउँपालिका,rural,6,,,3007
+11007,Ilam,Chulachuli,चुलाचुली गाउँपालिका,rural,6,,,3001
+11008,Ilam,Mai,माई नगरपालिका,mun,10,,,3005
+11009,Ilam,Suryodaya,सूर्योदय नगरपालिका,mun,14,,,3010
+11010,Ilam,Rong,रोङ गाउँपालिका,rural,6,,,3008
+11101,Jhapa,Mechinagar,मेची नगर नगरपालिका,mun,15,,,4014
+11102,Jhapa,Buddhashanti,बुद्धशान्ति गाउँपालिका,rural,7,,,4005
+11103,Jhapa,Arjundhara,अर्जुनधारा नगरपालिका,mun,11,,,4001
+11104,Jhapa,Kankai,कन्काई नगरपालिका,mun,9,,,4013
+11105,Jhapa,Shivasatakshi,शिवसताक्षि नगरपालिका,mun,11,,,4015
+11106,Jhapa,Kamal,कमल गाउँपालिका,rural,7,,,4012
+11107,Jhapa,Damak,दमक नगरपालिका,mun,10,,,4006
+11108,Jhapa,Gauradaha,गौरादह नगरपालिका,mun,9,,,4007
+11109,Jhapa,Gauriganj,गौरीगंज गाउँपालिका,rural,6,,,4008
+11110,Jhapa,Jhapa,झापा गाउँपालिका,rural,7,,,4010
+11111,Jhapa,Barhadashi,बाह्रदशी गाउँपालिका,rural,7,,,4002
+11112,Jhapa,Birtamod,विर्तामोड नगरपालिका,mun,10,,,4004
+11113,Jhapa,Haldibari,हल्दीवारी गाउँपालिका,rural,5,,,4009
+11114,Jhapa,Bhadrapur,भद्रपुर नगरपालिका,mun,10,,,4003
+11115,Jhapa,Kachanakawal,कचनकवल गाउँपालिका,rural,7,,,4011
+11201,Morang,Miklajung,मिक्लाजुङ गाउँपालिका,rural,9,,,5011
+11202,Morang,Letang,लेटाङ नगरपालिका,mun,9,,,5010
+11203,Morang,Kerabari,केरावारी गाउँपालिका,rural,10,,,5009
+11204,Morang,Sundarharaicha,सुन्दरहरैंचा नगरपालिका,mun,12,,,5015
+11205,Morang,Belbari,बेलवारी नगरपालिका,mun,11,,,5001
+11206,Morang,Kanepokhari,कानेपोखरी गाउँपालिका,rural,7,,,5007
+11207,Morang,Pathari Shanishchare,पथरी शनिश्चरे नगरपालिका,mun,10,,,5012
+11208,Morang,Urlabari,उर्लावारी नगरपालिका,mun,9,,,5017
+11209,Morang,Ratuwamai,रतुवामाई नगरपालिका,mun,10,,,5014
+11210,Morang,Sunwarshi,सुनवर्षी नगरपालिका,mun,9,,,5016
+11211,Morang,Rangeli,रंगेली नगरपालिका,mun,9,,,5013
+11212,Morang,Gramthan,ग्रामथान गाउँपालिका,rural,7,,,5005
+11213,Morang,Budhiganga,बुढीगंगा गाउँपालिका,rural,7,,,5003
+11214,Morang,Biratnagar,विराटनगर महानगरपालिका,metro,19,,,5002
+11215,Morang,Katahari,कटहरी गाउँपालिका,rural,7,,,5008
+11216,Morang,Dhanapalthan,धनपालथान गाउँपालिका,rural,7,,,5004
+11217,Morang,Jahada,जहदा गाउँपालिका,rural,7,,,5006
+11301,Sunsari,Dharan,धरान उपमहानगरपालिका,sub,20,,,6005
+11302,Sunsari,Barahakshetra,बराहक्षेत्र नगरपालिका,mun,11,Baraha,बराह,6001
+11303,Sunsari,Koshi,कोशी गाउँपालिका,rural,8,,,6011
+11304,Sunsari,Bhokraha Narsingh,भोक्राहा नरसिंह गाउँपालिका,rural,8,Bhokraha,भोक्राहा,6003
+11305,Sunsari,Ramdhuni,रामधुनी नगरपालिका,mun,9,,,6012
+11306,Sunsari,Itahari,ईटहरी उपमहानगरपालिका,sub,20,,,6010
+11307,Sunsari,Duhabi,दुहवी नगरपालिका,mun,12,,,6006
+11308,Sunsari,Gadhi,गढी गाउँपालिका,rural,6,,,6007
+11309,Sunsari,Inaruwa,इनरुवा नगरपालिका,mun,10,,,6009
+11310,Sunsari,Harinagara,हरिनगर गाउँपालिका,rural,7,,,6008
+11311,Sunsari,Dewangunj,देवानगन्ज गाउँपालिका,rural,7,,,6004
+11312,Sunsari,Barju,बर्जु गाउँपालिका,rural,6,,,6002
+11401,Udayapur,Belaka,वेलका नगरपालिका,mun,9,,,14001
+11402,Udayapur,Chaudandigadhi,चौदण्डीगढी नगरपालिका,mun,10,,,14002
+11403,Udayapur,Triyuga,त्रियुगा नगरपालिका,mun,16,,,14007
+11404,Udayapur,Rautamai,रौतामाई गाउँपालिका,rural,8,,,14004
+11405,Udayapur,Limchunbung,लिम्चुङ्बुङ गाउँपालिका,rural,5,Sunkoshi,सुनकोशी,14005
+11406,Udayapur,Tapli,ताप्ली गाउँपालिका,rural,5,,,14006
+11407,Udayapur,Katari,कटारी नगरपालिका,mun,14,,,14003
+11408,Udayapur,Udayapurgadhi,उदयपुरगढी गाउँपालिका,rural,8,,,14008
+20101,Saptari,Saptakoshi,सप्तकोशी नगरपालिका,mun,11,,,15013
+20102,Saptari,Kanchanrup,कञ्चनरुप नगरपालिका,mun,12,,,15007
+20103,Saptari,Agnisair Krishna Sabaran,अग्नीसाइर कृष्णासवरन गाउँपालिका,rural,6,,,15009
+20104,Saptari,Rupani,रुपनी गाउँपालिका,rural,6,,,15012
+20105,Saptari,Shambhunath,शम्भुनाथ नगरपालिका,mun,12,,,15014
+20106,Saptari,Khadak,खडक नगरपालिका,mun,11,,,15008
+20107,Saptari,Surunga,सुरुङ्गा नगरपालिका,mun,11,,,15015
+20108,Saptari,Balan-Bihul,वलान-विहुल गाउँपालिका,rural,6,,,
+20109,Saptari,BodeBarsain,बोदे बरसाइन नगरपालिका,mun,10,,,15003
+20110,Saptari,Dakneshwori,डाक्नेश्वरी नगरपालिका,mun,10,,,15005
+20111,Saptari,Rajgadh,राजगढ गाउँपालिका,rural,6,Belhi Chapena,बेल्ही चपेना,15001
+20112,Saptari,Bishnupur,विष्णुपुर गाउँपालिका,rural,7,,,15002
+20113,Saptari,Rajbiraj,राजविराज नगरपालिका,mun,16,,,15011
+20114,Saptari,Mahadewa,महादेवा गाउँपालिका,rural,6,,,15010
+20115,Saptari,Tirahut,तिरहुत गाउँपालिका,rural,5,,,15017
+20116,Saptari,Hanumannagar Kankalini,हनुमाननगर कङ्कालिनी नगरपालिका,mun,14,,,15006
+20117,Saptari,Tilathi Koiladi,तिलाठी कोईलाडी गाउँपालिका,rural,8,,,15016
+20118,Saptari,Chhinnamasta,छिन्नमस्ता गाउँपालिका,rural,7,,,15004
+20201,Siraha,Lahan,लहान नगरपालिका,mun,24,,,16010
+20202,Siraha,Dhangadhimai,धनगढीमाई नगरपालिका,mun,14,,,16006
+20203,Siraha,Golbazar,गोलबजार नगरपालिका,mun,13,,,16007
+20204,Siraha,Mirchaiya,मिर्चैया नगरपालिका,mun,12,,,16012
+20205,Siraha,Karjanha,कर्जन्हा नगरपालिका,mun,11,,,16009
+20206,Siraha,Kalyanpur,कल्याणपुर नगरपालिका,mun,12,,,16008
+20207,Siraha,Naraha,नरहा गाउँपालिका,rural,5,,,16013
+20208,Siraha,Bishnupur,विष्णुपुर गाउँपालिका,rural,5,,,16005
+20209,Siraha,Arnama,अर्नमा गाउँपालिका,rural,5,,,16001
+20210,Siraha,Sukhipur,सुखीपुर नगरपालिका,mun,10,,,16017
+20211,Siraha,Laxmipur Patari,लक्ष्मीपुर पतारी गाउँपालिका,rural,6,,,16011
+20212,Siraha,Sakhuwa Nankarkatti,सखुवानान्कारकट्टी गाउँपालिका,rural,5,,,16015
+20213,Siraha,Bhagawanpur,भगवानपुर गाउँपालिका,rural,5,,,16004
+20214,Siraha,Nawarajpur,नवराजपुर गाउँपालिका,rural,5,,,16014
+20215,Siraha,Bariyarpatti,बरियारपट्टी गाउँपालिका,rural,5,,,16003
+20216,Siraha,Aurahi,औरही गाउँपालिका,rural,5,,,16002
+20217,Siraha,Siraha,सिराहा नगरपालिका,mun,22,,,16016
+20301,Dhanusha,Ganeshman Charnath,गणेशमान चारनाथ नगरपालिका,mun,11,,,17006
+20302,Dhanusha,Dhanushadham,धनुषाधाम नगरपालिका,mun,9,,,17005
+20303,Dhanusha,Mithila,मिथिला नगरपालिका,mun,11,,,17012
+20304,Dhanusha,Bateshwor,बटेश्वर गाउँपालिका,rural,5,,,17002
+20305,Dhanusha,Chhireshwornath,क्षिरेश्वरनाथ नगरपालिका,mun,10,,,17004
+20306,Dhanusha,Laxminiya,लक्ष्मीनिया गाउँपालिका,rural,7,,,17011
+20307,Dhanusha,Mithila Bihari,मिथिला बिहारी नगरपालिका,mun,10,,,17013
+20308,Dhanusha,Hansapur,हंसपुर नगरपालिका,mun,9,,,17007
+20309,Dhanusha,Sabaila,सबैला नगरपालिका,mun,13,,,17016
+20310,Dhanusha,Shahidnagar,शहीदनगर नगरपालिका,mun,9,,,17017
+20311,Dhanusha,Kamala,कमला नगरपालिका,mun,9,,,17010
+20312,Dhanusha,Janak Nandini,जनकनन्दिनी गाउँपालिका,rural,6,,,17008
+20313,Dhanusha,Bideha,विदेह नगरपालिका,mun,9,,,17003
+20314,Dhanusha,Aurahi,औरही गाउँपालिका,rural,6,,,17001
+20315,Dhanusha,Janakpurdham,जनकपुरधाम उपमहानगरपालिका,sub,25,Janakpur,जनकपुर,17009
+20316,Dhanusha,Dhanauji,धनौजी गाउँपालिका,rural,5,,,
+20317,Dhanusha,Nagarain,नगराइन नगरपालिका,mun,9,,,17015
+20318,Dhanusha,Mukhiyapatti Musaharmiya,मुखियापट्टी मुसहरमिया गाउँपालिका,rural,6,,,17014
+20401,Mahottari,Bardibas,बर्दिबास नगरपालिका,mun,14,,,18003
+20402,Mahottari,Gaushala,गौशाला नगरपालिका,mun,12,,,18006
+20403,Mahottari,Sonama,सोनमा गाउँपालिका,rural,8,,,18015
+20404,Mahottari,Aurahi,औरही नगरपालिका,mun,9,,,18001
+20405,Mahottari,Bhangaha,भँगाहा नगरपालिका,mun,9,,,18004
+20406,Mahottari,Loharpatti,लोहरपट्टी नगरपालिका,mun,9,,,18008
+20407,Mahottari,Balawa,बलवा नगरपालिका,mun,11,,,18002
+20408,Mahottari,Ram Gopalpur,रामगोपालपुर नगरपालिका,mun,9,,,18013
+20409,Mahottari,Samsi,साम्सी गाउँपालिका,rural,7,,,18014
+20410,Mahottari,Manara Shisawa,मनरा शिसवा नगरपालिका,mun,10,,,18010
+20411,Mahottari,Ekadara,एकडारा गाउँपालिका,rural,6,,,18005
+20412,Mahottari,Mahottari,महोत्तरी गाउँपालिका,rural,6,,,18009
+20413,Mahottari,Pipara,पिपरा गाउँपालिका,rural,7,,,18012
+20414,Mahottari,Matihani,मटिहानी नगरपालिका,mun,9,,,18011
+20415,Mahottari,Jaleshwor,जलेश्वर नगरपालिका,mun,12,,,18007
+20501,Sarlahi,Lalbandi,लालबन्दी नगरपालिका,mun,17,,,19015
+20502,Sarlahi,Hariwan,हरिवन नगरपालिका,mun,11,,,19012
+20503,Sarlahi,Bagmati,बागमती नगरपालिका,mun,12,,,19001
+20504,Sarlahi,Barahathawa,बरहथवा नगरपालिका,mun,18,,,19003
+20505,Sarlahi,Haripur,हरिपुर नगरपालिका,mun,9,,,19010
+20506,Sarlahi,Ishworpur,ईश्वरपुर नगरपालिका,mun,15,,,19013
+20507,Sarlahi,Haripurwa,हरिपुर्वा नगरपालिका,mun,9,,,19011
+20508,Sarlahi,Parsa,पर्सा गाउँपालिका,rural,6,,,
+20509,Sarlahi,Brahmapuri,ब्रह्मपुरी गाउँपालिका,rural,7,,,19005
+20510,Sarlahi,Chandranagar,चन्द्रनगर गाउँपालिका,rural,7,,,19007
+20511,Sarlahi,Kabilashi,कविलासी नगरपालिका,mun,10,,,19014
+20512,Sarlahi,Chakraghatta,चक्रघट्टा गाउँपालिका,rural,9,,,19006
+20513,Sarlahi,Basbariya,बसबरिया गाउँपालिका,rural,6,,,
+20514,Sarlahi,Dhanakaul,धनकौल गाउँपालिका,rural,7,,,19008
+20515,Sarlahi,Ramnagar,रामनगर गाउँपालिका,rural,7,,,19017
+20516,Sarlahi,Balara,बलरा नगरपालिका,mun,11,,,19002
+20517,Sarlahi,Godaita,गोडैटा नगरपालिका,mun,12,,,19009
+20518,Sarlahi,Bishnu,विष्णु गाउँपालिका,rural,8,,,19004
+20519,Sarlahi,Kaudena,कौडेना गाउँपालिका,rural,7,,,
+20520,Sarlahi,Malangawa,मलंगवा नगरपालिका,mun,12,,,19016
+20601,Rautahat,Chandrapur,चन्द्रपुर नगरपालिका,mun,10,,,32003
+20602,Rautahat,Gujara,गुजरा नगरपालिका,mun,9,,,32009
+20603,Rautahat,Phatuwa Bijayapur,फतुवा बिजयपुर नगरपालिका,mun,11,,,32015
+20604,Rautahat,Katahariya,कटहरिया नगरपालिका,mun,9,,,32011
+20605,Rautahat,Brindaban,वृन्दावन नगरपालिका,mun,9,,,32002
+20606,Rautahat,Gadhimai,गढीमाई नगरपालिका,mun,9,,,32006
+20607,Rautahat,Madhav Narayan,माधव नारायण नगरपालिका,mun,9,,,32012
+20608,Rautahat,Garuda,गरुडा नगरपालिका,mun,9,,,32007
+20609,Rautahat,Dewahi Gonahi,देवाही गोनाही नगरपालिका,mun,9,,,32004
+20610,Rautahat,Maulapur,मौलापुर नगरपालिका,mun,9,,,32013
+20611,Rautahat,Boudhimai,बौधीमाई नगरपालिका,mun,9,,,32001
+20612,Rautahat,Paroha,परोहा नगरपालिका,mun,9,,,32014
+20613,Rautahat,Rajpur,राजपुर नगरपालिका,mun,9,,,32016
+20614,Rautahat,Yamunamai,यमुनामाई गाउँपालिका,rural,5,,,
+20615,Rautahat,Durga Bhagawati,दुर्गा भगवती गाउँपालिका,rural,5,,,32005
+20616,Rautahat,Rajdevi,राजदेवी नगरपालिका,mun,9,,,
+20617,Rautahat,Gaur,गौर नगरपालिका,mun,9,,,32008
+20618,Rautahat,Ishanath,ईशनाथ नगरपालिका,mun,9,,,32010
+20701,Bara,Nijagadh,निजगढ नगरपालिका,mun,13,,,33009
+20702,Bara,Kolhabi,कोल्हवी नगरपालिका,mun,11,,,33007
+20703,Bara,Jitpur Simara,जीतपुरसिमरा उपमहानगरपालिका,sub,24,,,33004
+20704,Bara,Parawanipur,परवानीपुर गाउँपालिका,rural,5,,,33011
+20705,Bara,Prasauni,प्रसौनी गाउँपालिका,rural,7,,,33013
+20706,Bara,Bishrampur,विश्रामपुर गाउँपालिका,rural,5,,,
+20707,Bara,Pheta,फेटा गाउँपालिका,rural,7,,,33012
+20708,Bara,Kalaiya,कलैया उपमहानगरपालिका,sub,27,,,33005
+20709,Bara,Karaiyamai,करैयामाई गाउँपालिका,rural,8,,,33006
+20710,Bara,Baragadhi,बारागढी गाउँपालिका,rural,6,,,33002
+20711,Bara,Aadarsha Kotwal,आदर्श कोटवाल गाउँपालिका,rural,8,,,33001
+20712,Bara,Simroungadh,सिम्रौनगढ नगरपालिका,mun,11,,,33014
+20713,Bara,Pacharauta,पचरौता नगरपालिका,mun,9,,,33010
+20714,Bara,Mahagadhimai,महागढीमाई नगरपालिका,mun,11,,,33008
+20715,Bara,Devtal,देवताल गाउँपालिका,rural,7,,,33003
+20716,Bara,Subarna,सुवर्ण गाउँपालिका,rural,8,,,33015
+20801,Parsa,Thori,ठोरी गाउँपालिका,rural,5,,,
+20802,Parsa,Jirabhawani,जिराभवानी गाउँपालिका,rural,5,,,
+20803,Parsa,Jagarnathpur,जगरनाथपुर गाउँपालिका,rural,6,,,34007
+20804,Parsa,Paterwa Sugauli,पटेर्वा सुगौली गाउँपालिका,rural,5,,,34010
+20805,Parsa,Sakhuwa Prasauni,सखुवा प्रसौनी गाउँपालिका,rural,6,,,34012
+20806,Parsa,Parsagadhi,पर्सागढी नगरपालिका,mun,9,,,34009
+20807,Parsa,Birgunj,वीरगञ्ज महानगरपालिका,metro,32,,,34004
+20808,Parsa,Bahudarmai,बहुदरमाई नगरपालिका,mun,9,,,34001
+20809,Parsa,Pokhariya,पोखरिया नगरपालिका,mun,10,,,34011
+20810,Parsa,Kalikamai,कालिकामाई गाउँपालिका,rural,5,,,
+20811,Parsa,Dhobini,धोबीनी गाउँपालिका,rural,5,,,34006
+20812,Parsa,Chhipaharmai,छिपहरमाई गाउँपालिका,rural,5,,,34005
+20813,Parsa,Pakaha Mainpur,पकाहा मैनपुर गाउँपालिका,rural,5,,,34008
+20814,Parsa,Bindabasini,बिन्दबासिनी गाउँपालिका,rural,5,,,34003
+30101,Dolakha,Gaurishankar,गौरिशंकर गाउँपालिका,rural,9,,,22004
+30102,Dolakha,Bigu,विगु गाउँपालिका,rural,8,,,22003
+30103,Dolakha,Kalinchowk,कालिन्चोक गाउँपालिका,rural,9,,,22006
+30104,Dolakha,Baiteshwor,वैतेश्वर गाउँपालिका,rural,8,,,22001
+30105,Dolakha,Jiri,जिरी नगरपालिका,mun,9,,,22005
+30106,Dolakha,Tamakoshi,तामाकोशी गाउँपालिका,rural,7,,,22009
+30107,Dolakha,Melung,मेलुङ गाउँपालिका,rural,7,,,22007
+30108,Dolakha,Shailung,शैलुङ गाउँपालिका,rural,8,,,22008
+30109,Dolakha,Bhimeshwor,भिमेश्वर नगरपालिका,mun,9,,,22002
+30201,Sindhupalchowk,Bhotekoshi,भोटेकोशी गाउँपालिका,rural,5,,,23003
+30202,Sindhupalchowk,Jugal,जुगल गाउँपालिका,rural,7,,,23007
+30203,Sindhupalchowk,Panchpokhari Thangpal,पाँचपोखरी थाङपाल गाउँपालिका,rural,8,,,23010
+30204,Sindhupalchowk,Helambu,हेलम्बु गाउँपालिका,rural,7,,,23005
+30205,Sindhupalchowk,Melamchi,मेलम्ची नगरपालिका,mun,13,,,23009
+30206,Sindhupalchowk,Indrawoti,ईन्द्रावती गाउँपालिका,rural,12,,,23006
+30207,Sindhupalchowk,Choutara Sangachowkgadhi,चौतारा साँगाचोकगढी नगरपालिका,mun,14,,,23004
+30208,Sindhupalchowk,Balephi,बलेफी गाउँपालिका,rural,8,,,23001
+30209,Sindhupalchowk,Bahrabise,वाह्रविसे नगरपालिका,mun,9,,,23002
+30210,Sindhupalchowk,Tripurasundari,त्रिपुरासुन्दरी गाउँपालिका,rural,6,,,23012
+30211,Sindhupalchowk,Lisankhu Pakhar,लिसंखु पाखर गाउँपालिका,rural,7,,,23008
+30212,Sindhupalchowk,Sunkoshi,सुनकोशी गाउँपालिका,rural,7,,,23011
+30301,Rasuwa,Gosaikunda,गोसाईकुण्ड गाउँपालिका,rural,6,,,29001
+30302,Rasuwa,Aamachhodingmo,आमाछोदिङमो गाउँपालिका,rural,5,Parbatikunda,पार्वतीकुण्ड,29004
+30303,Rasuwa,Uttargaya,उत्तरगया गाउँपालिका,rural,5,,,29005
+30304,Rasuwa,Kalika,कालिका गाउँपालिका,rural,5,,,29002
+30305,Rasuwa,Naukunda,नौकुण्ड गाउँपालिका,rural,6,,,29003
+30401,Dhading,Rubi Valley,रुवी भ्याली गाउँपालिका,rural,6,,,30010
+30402,Dhading,Khaniyabas,खनियाबास गाउँपालिका,rural,5,,,30007
+30403,Dhading,Ganga Jamuna,गङ्गाजमुना गाउँपालिका,rural,7,,,30005
+30404,Dhading,Tripurasundari,त्रिपुरासुन्दरी गाउँपालिका,rural,7,,,30013
+30405,Dhading,Netrawati Dabjong,नेत्रावती डबजोङ गाउँपालिका,rural,5,Netrawati,नेत्रावती,30008
+30406,Dhading,Nilkhantha,निलकण्ठ नगरपालिका,mun,14,,,30009
+30407,Dhading,Jwalamukhi,ज्वालामूखी गाउँपालिका,rural,7,,,30006
+30408,Dhading,Siddhalek,सिद्धलेक गाउँपालिका,rural,7,,,30011
+30409,Dhading,Benighat Rorang,बेनीघाट रोराङ्ग गाउँपालिका,rural,10,,,30001
+30410,Dhading,Gajuri,गजुरी गाउँपालिका,rural,8,,,30003
+30411,Dhading,Galchhi,गल्छी गाउँपालिका,rural,8,,,30004
+30412,Dhading,Thakre,थाक्रे गाउँपालिका,rural,11,,,30012
+30413,Dhading,Dhunibenshi,धुनीबेंशी नगरपालिका,mun,9,,,30002
+30501,Nuwakot,Dupcheshwor,दुप्चेश्वर गाउँपालिका,rural,7,,,28003
+30502,Nuwakot,Tadi,तादी गाउँपालिका,rural,6,,,28011
+30503,Nuwakot,Suryagadhi,सुर्यगढी गाउँपालिका,rural,5,,,28010
+30504,Nuwakot,Bidur,विदुर नगरपालिका,mun,13,,,28002
+30505,Nuwakot,Kispang,किस्पाङ गाउँपालिका,rural,5,,,28005
+30506,Nuwakot,Myagang,म्यागङ गाउँपालिका,rural,6,Meghang,मेघाङ्ग,28007
+30507,Nuwakot,Tarakeshwor,तारकेश्वर गाउँपालिका,rural,6,,,28012
+30508,Nuwakot,Belkotgadhi,बेलकोटगढी नगरपालिका,mun,13,,,28001
+30509,Nuwakot,Likhu,लिखु गाउँपालिका,rural,6,,,28006
+30510,Nuwakot,Panchakanya,पञ्चकन्या गाउँपालिका,rural,5,,,28008
+30511,Nuwakot,Shivapuri,शिवपुरी गाउँपालिका,rural,8,,,28009
+30512,Nuwakot,Kakani,ककनी गाउँपालिका,rural,8,,,28004
+30601,Kathmandu,Shankharapur,शङ्खरापुर नगरपालिका,mun,9,,,27009
+30602,Kathmandu,Kageshwori Manahara,कागेश्वरी मनोहरा नगरपालिका,mun,9,,,27005
+30603,Kathmandu,Gokarneshwor,गोकर्णेश्वर नगरपालिका,mun,9,,,27004
+30604,Kathmandu,Budhanilkantha,बुढानिलकण्ठ नगरपालिका,mun,13,,,27001
+30605,Kathmandu,Tokha,टोखा नगरपालिका,mun,11,,,27011
+30606,Kathmandu,Tarakeshwor,तारकेश्वर नगरपालिका,mun,11,,,27010
+30607,Kathmandu,Nagarjun,नागार्जुन नगरपालिका,mun,10,,,27008
+30608,Kathmandu,Kathmandu,काठमाण्डौ महानगरपालिका,metro,32,,,27006
+30609,Kathmandu,Kirtipur,किर्तिपुर नगरपालिका,mun,10,,,27007
+30610,Kathmandu,Chandragiri,चन्द्रागिरी नगरपालिका,mun,15,,,27002
+30611,Kathmandu,Dakshinkali,दक्षिणकाली नगरपालिका,mun,9,,,27003
+30701,Bhaktapur,Changunarayan,चाँगुनारायण नगरपालिका,mun,9,,,26002
+30702,Bhaktapur,Bhaktapur,भक्तपुर नगरपालिका,mun,10,,,26001
+30703,Bhaktapur,Madhyapur Thimi,मध्यपुर थिमी नगरपालिका,mun,9,,,26003
+30704,Bhaktapur,Suryabinayak,सूर्यविनायक नगरपालिका,mun,10,,,26004
+30801,Lalitpur,Mahalaxmi,महालक्ष्मी नगरपालिका,mun,10,,,25005
+30802,Lalitpur,Lalitpur,ललितपुर महानगरपालिका,metro,29,,,25004
+30803,Lalitpur,Godawari,गोदावरी नगरपालिका,mun,14,,,25002
+30804,Lalitpur,Konjyosom,कोन्ज्योसोम गाउँपालिका,rural,5,,,25003
+30805,Lalitpur,Mahankal,महाङ्काल गाउँपालिका,rural,6,,,25006
+30806,Lalitpur,Bagmati,बाग्मती गाउँपालिका,rural,7,,,25001
+30901,Kavrepalanchowk,Chauri Deurali,चौंरीदेउराली गाउँपालिका,rural,9,,,24004
+30902,Kavrepalanchowk,Bhumlu,भुम्लु गाउँपालिका,rural,10,,,24003
+30903,Kavrepalanchowk,Mandan Deupur,मण्डनदेउपुर नगरपालिका,mun,12,,,24008
+30904,Kavrepalanchowk,Banepa,बनेपा नगरपालिका,mun,14,,,24001
+30905,Kavrepalanchowk,Dhulikhel,धुलिखेल नगरपालिका,mun,12,,,24005
+30906,Kavrepalanchowk,Panchkhal,पाँचखाल नगरपालिका,mun,13,,,24011
+30907,Kavrepalanchowk,Temal,तेमाल गाउँपालिका,rural,9,,,24013
+30908,Kavrepalanchowk,Namobuddha,नमोबुद्ध नगरपालिका,mun,11,,,24009
+30909,Kavrepalanchowk,Panauti,पनौती नगरपालिका,mun,12,,,24010
+30910,Kavrepalanchowk,Bethanchowk,बेथानचोक गाउँपालिका,rural,6,,,24002
+30911,Kavrepalanchowk,Roshi,रोशी गाउँपालिका,rural,12,,,24012
+30912,Kavrepalanchowk,Mahabharat,महाभारत गाउँपालिका,rural,8,,,24007
+30913,Kavrepalanchowk,Khanikhola,खानीखोला गाउँपालिका,rural,7,,,24006
+31001,Ramechhap,Umakunda,उमाकुण्ड गाउँपालिका,rural,7,,,21008
+31002,Ramechhap,Gokulganga,गोकुलगङ्गा गाउँपालिका,rural,6,,,21002
+31003,Ramechhap,Likhu Tamakoshi,लिखु तामाकोशी गाउँपालिका,rural,7,Likhu,लिखु,21004
+31004,Ramechhap,Ramechhap,रामेछाप नगरपालिका,mun,9,,,21006
+31005,Ramechhap,Manthali,मन्थली नगरपालिका,mun,14,,,21005
+31006,Ramechhap,Khandadevi,खाँडादेवी गाउँपालिका,rural,9,,,21003
+31007,Ramechhap,Doramba Shailung,दोरम्बा शैलुङ गाउँपालिका,rural,7,Doramba,दोरम्बा,21001
+31008,Ramechhap,Sunapati,सुनापती गाउँपालिका,rural,5,,,21007
+31101,Sindhuli,Dudhouli,दुधौली नगरपालिका,mun,14,,,20001
+31102,Sindhuli,Phikkal,फिक्कल गाउँपालिका,rural,6,,,20007
+31103,Sindhuli,Tinpatan,तिनपाटन गाउँपालिका,rural,11,,,20009
+31104,Sindhuli,Golanjor,गोलन्जोर गाउँपालिका,rural,7,,,20003
+31105,Sindhuli,Kamalamai,कमलामाई नगरपालिका,mun,14,,,20005
+31106,Sindhuli,Sunkoshi,सुनकोशी गाउँपालिका,rural,7,,,20008
+31107,Sindhuli,Ghyanglekha,घ्याङलेख गाउँपालिका,rural,5,,,20002
+31108,Sindhuli,Marin,मरिण गाउँपालिका,rural,7,,,20006
+31109,Sindhuli,Hariharpurgaghi,हरिहरपुरगढी गाउँपालिका,rural,8,,,20004
+31201,Makwanpur,Indrasarowar,ईन्द्र सरोवर गाउँपालिका,rural,5,,,31005
+31202,Makwanpur,Thaha,थाहा नगरपालिका,mun,12,,,31010
+31203,Makwanpur,Kailash,कैलाश गाउँपालिका,rural,10,,,31006
+31204,Makwanpur,Raksirang,राक्सिराङ्ग गाउँपालिका,rural,9,,,31009
+31205,Makwanpur,Manahari,मनहरी गाउँपालिका,rural,9,,,31008
+31206,Makwanpur,Hetauda,हेटौडा उपमहानगरपालिका,sub,19,,,31004
+31207,Makwanpur,Bhimphedi,भीमफेदी गाउँपालिका,rural,9,,,31003
+31208,Makwanpur,Makawanpurgadhi,मकवानपुरगढी गाउँपालिका,rural,8,,,31007
+31209,Makwanpur,Bakaiya,बकैया गाउँपालिका,rural,12,,,31002
+31210,Makwanpur,Bagmati,बाग्मती गाउँपालिका,rural,9,,,31001
+31301,Chitwan,Rapti,राप्ती नगरपालिका,mun,13,,,35006
+31302,Chitwan,Kalika,कालिका नगरपालिका,mun,11,,,35003
+31303,Chitwan,Ichchha Kamana,इच्छाकामना गाउँपालिका,rural,7,,,35002
+31304,Chitwan,Bharatpur,भरतपुर महानगरपालिका,metro,29,,,35001
+31305,Chitwan,Ratnanagar,रत्ननगर नगरपालिका,mun,16,,,35007
+31306,Chitwan,Khairahani,खैरहनी नगरपालिका,mun,13,,,35004
+31307,Chitwan,Madi,माडी नगरपालिका,mun,9,,,35005
+40101,Gorkha,Chumanubri,चुम नुव्री गाउँपालिका,rural,7,,,36004
+40102,Gorkha,Ajirkot,अजिरकोट गाउँपालिका,rural,5,,,36002
+40103,Gorkha,Barpak Sulikot,बारपाक सुलीकोट गाउँपालिका,rural,8,Sulikot,सुलीकोट,36011
+40104,Gorkha,Dharche,धार्चे गाउँपालिका,rural,7,,,36005
+40105,Gorkha,Aarughat,आरूघाट गाउँपालिका,rural,10,,,36001
+40106,Gorkha,Bhimsenthapa,भिमसेनथापा गाउँपालिका,rural,8,Bhimsen,भिमसेन,36003
+40107,Gorkha,Siranchowk,सिरानचोक गाउँपालिका,rural,8,,,36010
+40108,Gorkha,Palungtar,पालुङटार नगरपालिका,mun,10,,,36008
+40109,Gorkha,Gorkha,गोरखा नगरपालिका,mun,14,,,36007
+40110,Gorkha,Shahid Lakhan,शहिद लखन गाउँपालिका,rural,9,,,36009
+40111,Gorkha,Gandaki,गण्डकी गाउँपालिका,rural,8,,,36006
+40201,Manang,Narpa Bhumi,नार्पा भूमि गाउँपालिका,rural,5,Naraphu,नारफु,41002
+40202,Manang,Ngisyang,मनाङ ङिस्याङ गाउँपालिका,rural,9,Neshang,नेस्याङ,41004
+40203,Manang,Chame,चामे गाउँपालिका,rural,5,,,41001
+40204,Manang,Nashong,नासोँ गाउँपालिका,rural,9,,,41003
+40301,Mustang,Lo Ghekar Damodarkunda,लो-घेकर दामोदरकुण्ड गाउँपालिका,rural,5,Dalome,दालोमे,42001
+40302,Mustang,Gharpajhong,घरपझोङ गाउँपालिका,rural,5,,,42002
+40303,Mustang,Baragung Muktichhetra,वारागुङ मुक्तिक्षेत्र गाउँपालिका,rural,5,Bahragaun Muktikshetra,बाह्रगाउँ मुक्तिक्षेत्र,42004
+40304,Mustang,Lomanthang,लोमन्थाङ गाउँपालिका,rural,5,,,42003
+40305,Mustang,Thasang,थासाङ गाउँपालिका,rural,5,,,42005
+40401,Myagdi,Annapurna,अन्नपूर्ण गाउँपालिका,rural,8,,,43001
+40402,Myagdi,Raghuganga,रघुगंगा गाउँपालिका,rural,8,,,43006
+40403,Myagdi,Dhawalagiri,धवलागिरी गाउँपालिका,rural,7,,,43003
+40404,Myagdi,Malika,मालिका गाउँपालिका,rural,7,,,43004
+40405,Myagdi,Mangala,मंगला गाउँपालिका,rural,5,,,43005
+40406,Myagdi,Beni,बेनी नगरपालिका,mun,10,,,43002
+40501,Kaski,Madi,मादी गाउँपालिका,rural,12,,,40003
+40502,Kaski,Machhapuchchhre,माछापुछ्रे गाउँपालिका,rural,9,,,40002
+40503,Kaski,Annapurna,अन्नपुर्ण गाउँपालिका,rural,11,,,40001
+40504,Kaski,Pokhara,पोखरा महानगरपालिका,metro,33,Pokhara Lekhnath,पोखरा लेखनाथ,40004
+40505,Kaski,Rupa,रूपा गाउँपालिका,rural,7,,,40005
+40601,Lamjung,Dordi,दोर्दी गाउँपालिका,rural,9,,,37002
+40602,Lamjung,Marshyangdi,मर्स्याङदी गाउँपालिका,rural,9,,,37006
+40603,Lamjung,Kwhola Sothar,क्व्होलासोथार गाउँपालिका,rural,9,,,37004
+40604,Lamjung,Madhya Nepal,मध्यनेपाल नगरपालिका,mun,10,,,37005
+40605,Lamjung,Besisahar,बेसीशहर नगरपालिका,mun,11,,,37001
+40606,Lamjung,Sundarbazar,सुन्दरबजार नगरपालिका,mun,11,,,37008
+40607,Lamjung,Rainas,राईनास नगरपालिका,mun,10,,,37007
+40608,Lamjung,Dudhapokhari,दूधपोखरी गाउँपालिका,rural,6,,,37003
+40701,Tanahun,Bhanu,भानु नगरपालिका,mun,13,,,38003
+40702,Tanahun,Byas,व्यास नगरपालिका,mun,14,,,38005
+40703,Tanahun,Myagde,म्याग्दे गाउँपालिका,rural,7,,,38008
+40704,Tanahun,Shuklagandaki,शुक्लागण्डकी नगरपालिका,mun,12,,,38010
+40705,Tanahun,Bhimad,भिमाद नगरपालिका,mun,9,,,38004
+40706,Tanahun,Ghiring,घिरिङ गाउँपालिका,rural,5,,,38007
+40707,Tanahun,Rhishing,ऋषिङ्ग गाउँपालिका,rural,8,,,38009
+40708,Tanahun,Devghat,देवघाट गाउँपालिका,rural,5,,,38006
+40709,Tanahun,Bandipur,बन्दिपुर गाउँपालिका,rural,6,,,38002
+40710,Tanahun,Aanbu Khaireni,आँबुखैरेनी गाउँपालिका,rural,6,,,38001
+40801,Nawalparasi East,Gaidakot,गैडाकोट नगरपालिका,mun,18,,,48006
+40802,Nawalparasi East,Bulingtar,बुलिङटार गाउँपालिका,rural,6,,,48003
+40803,Nawalparasi East,Baudikali,बौदीकाली गाउँपालिका,rural,6,Bungdikali,बुङ्दीकाली,48004
+40804,Nawalparasi East,Hupsekot,हुप्सेकोट गाउँपालिका,rural,6,,,48007
+40805,Nawalparasi East,Devchuli,देवचुली नगरपालिका,mun,17,,,48005
+40806,Nawalparasi East,Kawasoti,कावासोती नगरपालिका,mun,17,,,48008
+40807,Nawalparasi East,Madhya Bindu,मध्यविन्दु नगरपालिका,mun,15,,,48009
+40808,Nawalparasi East,Binayi Tribeni,विनयी त्रिवेणी गाउँपालिका,rural,7,,,48002
+40901,Syangja,Putalibazar,पुतलीबजार नगरपालिका,mun,14,,,39010
+40902,Syangja,Phedikhola,फेदीखोला गाउँपालिका,rural,5,,,39009
+40903,Syangja,Aandhikhola,आँधीखोला गाउँपालिका,rural,6,,,39001
+40904,Syangja,Arjun Choupari,अर्जुन चौपारी गाउँपालिका,rural,6,,,39002
+40905,Syangja,Bhirkot,भिरकोट नगरपालिका,mun,9,,,39003
+40906,Syangja,Biruwa,विरुवा गाउँपालिका,rural,8,,,39004
+40907,Syangja,Harinas,हरीनास गाउँपालिका,rural,7,,,39007
+40908,Syangja,Chapakot,चापाकोट नगरपालिका,mun,10,,,39005
+40909,Syangja,Walling,वालिङ नगरपालिका,mun,14,,,39011
+40910,Syangja,Galyang,गल्याङ नगरपालिका,mun,11,,,39006
+40911,Syangja,Kaligandaki,कालीगण्डकी गाउँपालिका,rural,7,,,39008
+41001,Parbat,Modi,मोदी गाउँपालिका,rural,8,,,44005
+41002,Parbat,Jaljala,जलजला गाउँपालिका,rural,9,,,44002
+41003,Parbat,Kushma,कुश्मा नगरपालिका,mun,14,,,44003
+41004,Parbat,Phalebas,फलेवास नगरपालिका,mun,11,,,44007
+41005,Parbat,Mahashila,महाशिला गाउँपालिका,rural,6,,,44004
+41006,Parbat,Bihadi,विहादी गाउँपालिका,rural,6,,,44001
+41007,Parbat,Paiyu,पैयूं गाउँपालिका,rural,7,,,44006
+41101,Baglung,Baglung,बागलुङ नगरपालिका,mun,14,,,45002
+41102,Baglung,Kathekhola,काठेखोला गाउँपालिका,rural,8,,,45007
+41103,Baglung,Tarakhola,ताराखोला गाउँपालिका,rural,5,,,45010
+41104,Baglung,Tamankhola,तमानखोला गाउँपालिका,rural,6,,,45009
+41105,Baglung,Dhorpatan,ढोरपाटन नगरपालिका,mun,9,,,45004
+41106,Baglung,Nisikhola,निसीखोला गाउँपालिका,rural,7,,,45008
+41107,Baglung,Badigad,वडिगाड गाउँपालिका,rural,10,,,45001
+41108,Baglung,Galkot,गल्कोट नगरपालिका,mun,11,,,45005
+41109,Baglung,Bareng,वरेङ गाउँपालिका,rural,5,,,45003
+41110,Baglung,Jaimuni,जैमुनी नगरपालिका,mun,10,,,45006
+50101,Rukum East,Putha Uttanganga,पुथा उत्तरगंगा गाउँपालिका,rural,14,,,54006
+50102,Rukum East,Sisne,सिस्ने गाउँपालिका,rural,8,,,54008
+50103,Rukum East,Bhoome,भूमे गाउँपालिका,rural,9,,,54003
+50201,Rolpa,Sunchhahari,सुनछहरी गाउँपालिका,rural,7,,,53007
+50202,Rolpa,Thawang,थवाङ गाउँपालिका,rural,5,,,53009
+50203,Rolpa,Pariwartan,परिवर्तन गाउँपालिका,rural,6,Duikholi,दुईखोली,53001
+50204,Rolpa,Sukidaha,सुकिदह गाउँपालिका,rural,7,Gangadev,गंगादेव,53006
+50205,Rolpa,Madi,माडी गाउँपालिका,rural,6,,,53003
+50206,Rolpa,Tribeni,त्रिवेणी गाउँपालिका,rural,7,,,53010
+50207,Rolpa,Rolpa,रोल्पा नगरपालिका,mun,10,,,53004
+50208,Rolpa,Runtigadhi,रुन्टीगढी गाउँपालिका,rural,9,,,53005
+50209,Rolpa,Sunil Smriti,सुनिल स्मृति गाउँपालिका,rural,8,Subarnabati,सुवर्णावती,53008
+50210,Rolpa,Lungri,लुङग्री गाउँपालिका,rural,7,,,53002
+50301,Pyuthan,Gaumukhi,गौमुखी गाउँपालिका,rural,7,,,52002
+50302,Pyuthan,Naubahini,नौवहिनी गाउँपालिका,rural,8,,,52006
+50303,Pyuthan,Jhimaruk,झिमरुक गाउँपालिका,rural,8,,,52003
+50304,Pyuthan,Pyuthan,प्यूठान नगरपालिका,mun,10,,,52007
+50305,Pyuthan,Sworgadwari,स्वर्गद्वारी नगरपालिका,mun,9,,,52009
+50306,Pyuthan,Mandavi,माण्डवी गाउँपालिका,rural,5,,,52005
+50307,Pyuthan,Mallarani,मल्लरानी गाउँपालिका,rural,5,,,52004
+50308,Pyuthan,Aairawati,ऐरावती गाउँपालिका,rural,6,,,52001
+50309,Pyuthan,Sarumarani,सरुमारानी गाउँपालिका,rural,6,,,52008
+50401,Gulmi,Kali Gandaki,कालीगण्डकी गाउँपालिका,rural,7,,,46006
+50402,Gulmi,Satyawoti,सत्यवती गाउँपालिका,rural,8,,,46012
+50403,Gulmi,Chandrakot,चन्द्रकोट गाउँपालिका,rural,8,,,46001
+50404,Gulmi,Musikot,मुसिकोट नगरपालिका,mun,9,,,46009
+50405,Gulmi,Isma,ईस्मा गाउँपालिका,rural,6,,,46005
+50406,Gulmi,Malika,मालिका गाउँपालिका,rural,8,,,46008
+50407,Gulmi,Madane,मदाने गाउँपालिका,rural,7,,,46007
+50408,Gulmi,Dhurkot,धुर्कोट गाउँपालिका,rural,7,,,46003
+50409,Gulmi,Resunga,रेसुङ्गा नगरपालिका,mun,14,,,46010
+50410,Gulmi,Gulmi Durbar,गुल्मीदरवार गाउँपालिका,rural,7,,,46004
+50411,Gulmi,Chhatrakot,छत्रकोट गाउँपालिका,rural,6,,,46002
+50412,Gulmi,Rurukshetra,रुरुक्षेत्र गाउँपालिका,rural,6,Ruru,रूरू,46011
+50501,Arghakhanchi,Chhatradev,छत्रदेव गाउँपालिका,rural,8,,,51002
+50502,Arghakhanchi,Malarani,मालारानी गाउँपालिका,rural,9,,,51003
+50503,Arghakhanchi,Bhumikasthan,भूमिकास्थान नगरपालिका,mun,10,,,51001
+50504,Arghakhanchi,Sandhikharka,सन्धिखर्क नगरपालिका,mun,12,,,51005
+50505,Arghakhanchi,Panini,पाणिनी गाउँपालिका,rural,8,,,51004
+50506,Arghakhanchi,Shitaganga,सितगंगा नगरपालिका,mun,14,,,51006
+50601,Palpa,Rampur,रामपुर नगरपालिका,mun,10,,,47007
+50602,Palpa,Purbakhola,पूर्वखोला गाउँपालिका,rural,6,,,47004
+50603,Palpa,Rambha,रम्भा गाउँपालिका,rural,5,,,47006
+50604,Palpa,Baganaskali,बगनासकाली गाउँपालिका,rural,9,,,47001
+50605,Palpa,Tansen,तानसेन नगरपालिका,mun,14,,,47009
+50606,Palpa,Ribdikot,रिब्दिकोट गाउँपालिका,rural,8,,,47008
+50607,Palpa,Rainadevi Chhahara,रैनादेवी छहरा गाउँपालिका,rural,8,,,47005
+50608,Palpa,Tinau,तिनाउ गाउँपालिका,rural,6,,,47010
+50609,Palpa,Mathagadhi,माथागढी गाउँपालिका,rural,8,,,47002
+50610,Palpa,Nisdi,निस्दी गाउँपालिका,rural,7,,,47003
+50701,Nawalparasi West,Bardaghat,बर्दघाट नगरपालिका,mun,16,,,48001
+50702,Nawalparasi West,Sunawal,सुनवल नगरपालिका,mun,13,,,48014
+50703,Nawalparasi West,Ramgram,रामग्राम नगरपालिका,mun,18,,,48012
+50704,Nawalparasi West,Palhinandan,पाल्हीनन्दन गाउँपालिका,rural,6,,,48010
+50705,Nawalparasi West,Sarawal,सरावल गाउँपालिका,rural,7,,,48013
+50706,Nawalparasi West,Pratapapur,प्रतापपुर गाउँपालिका,rural,9,,,48011
+50707,Nawalparasi West,Susta,सुस्ता गाउँपालिका,rural,5,,,48015
+50801,Rupandehi,Devdaha,देवदह नगरपालिका,mun,12,,,49002
+50802,Rupandehi,Butwal,बुटवल उपमहानगरपालिका,sub,19,,,49001
+50803,Rupandehi,Sainamaina,सैनामैना नगरपालिका,mun,11,,,49011
+50804,Rupandehi,Kanchan,कञ्चन गाउँपालिका,rural,5,,,49004
+50805,Rupandehi,Gaidahawa,गैडहवा गाउँपालिका,rural,9,,,49003
+50806,Rupandehi,Suddhodhan,शुद्धोधन गाउँपालिका,rural,7,,,49015
+50807,Rupandehi,Siyari,सियारी गाउँपालिका,rural,7,,,49014
+50808,Rupandehi,Tilottama,तिलोत्तमा नगरपालिका,mun,17,,,49016
+50809,Rupandehi,Om Satiya,ओमसतिया गाउँपालिका,rural,6,,,49009
+50810,Rupandehi,Rohini,रोहिणी गाउँपालिका,rural,7,,,49010
+50811,Rupandehi,Siddharthanagar,सिद्धार्थनगर नगरपालिका,mun,13,,,49013
+50812,Rupandehi,Mayadevi,मायादेवी गाउँपालिका,rural,8,,,49008
+50813,Rupandehi,Lumbini Sanskritik,लुम्बिनी सांस्कृतिक नगरपालिका,mun,13,,,49006
+50814,Rupandehi,Kotahimai,कोटहीमाई गाउँपालिका,rural,7,,,49005
+50815,Rupandehi,Sammarimai,सम्मरीमाई गाउँपालिका,rural,7,,,49012
+50816,Rupandehi,Marchawari,मर्चवारी गाउँपालिका,rural,7,,,49007
+50901,Kapilvastu,Banganga,बाणगंगा नगरपालिका,mun,11,,,50001
+50902,Kapilvastu,Buddhabhumi,बुद्धभूमी नगरपालिका,mun,10,,,50003
+50903,Kapilvastu,Shivaraj,शिवराज नगरपालिका,mun,11,,,50008
+50904,Kapilvastu,Bijayanagar,विजयनगर गाउँपालिका,rural,7,,,50002
+50905,Kapilvastu,Krishnanagar,कृष्णनगर नगरपालिका,mun,12,,,50005
+50906,Kapilvastu,Maharajganj,महाराजगंज नगरपालिका,mun,11,,,50006
+50907,Kapilvastu,Kapilbastu,कपिलवस्तु नगरपालिका,mun,12,,,50004
+50908,Kapilvastu,Yasodhara,यसोधरा गाउँपालिका,rural,8,,,50010
+50909,Kapilvastu,Mayadevi,मायादेवी गाउँपालिका,rural,8,,,50007
+50910,Kapilvastu,Shuddhodhan,शुद्धोधन गाउँपालिका,rural,6,,,50009
+51001,Dang,Bangalachuli,बंगलाचुली गाउँपालिका,rural,8,,,56002
+51002,Dang,Ghorahi,घोराही उपमहानगरपालिका,sub,19,,,56005
+51003,Dang,Tulsipur,तुल्सिपुर उपमहानगरपालिका,sub,19,,,56010
+51004,Dang,Shantinagar,शान्तिनगर गाउँपालिका,rural,7,,,56009
+51005,Dang,Babai,बबई गाउँपालिका,rural,7,,,56001
+51006,Dang,Dangisharan,दंगीशरण गाउँपालिका,rural,7,,,56003
+51007,Dang,Lamahi,लमही नगरपालिका,mun,9,,,56006
+51008,Dang,Rapti,राप्ती गाउँपालिका,rural,9,,,56008
+51009,Dang,Gadhawa,गढवा गाउँपालिका,rural,8,,,56004
+51010,Dang,Rajpur,राजपुर गाउँपालिका,rural,7,,,56007
+51101,Banke,Rapti Sonari,राप्ती सोनारी गाउँपालिका,rural,9,,,57008
+51102,Banke,Kohalpur,कोहलपुर नगरपालिका,mun,15,,,57005
+51103,Banke,Baijanath,बैजनाथ गाउँपालिका,rural,8,,,57001
+51104,Banke,Khajura,खजुरा गाउँपालिका,rural,8,,,57004
+51105,Banke,Janaki,जानकी गाउँपालिका,rural,6,,,57003
+51106,Banke,Nepalganj,नेपालगंज उपमहानगरपालिका,sub,23,,,57007
+51107,Banke,Duduwa,डुडुवा गाउँपालिका,rural,6,,,57002
+51108,Banke,Narainapur,नरैनापुर गाउँपालिका,rural,6,,,57006
+51201,Bardiya,Bansgadhi,बासगढी नगरपालिका,mun,9,,,58002
+51202,Bardiya,Barbardiya,बारबर्दिया नगरपालिका,mun,11,,,58003
+51203,Bardiya,Thakurbaba,ठाकुरबाबा नगरपालिका,mun,9,,,58008
+51204,Bardiya,Geruwa,गेरुवा गाउँपालिका,rural,6,,,58004
+51205,Bardiya,Rajapur,राजापुर नगरपालिका,mun,10,,,58007
+51206,Bardiya,Madhuwan,मधुवन नगरपालिका,mun,9,,,58006
+51207,Bardiya,Gulariya,गुलरिया नगरपालिका,mun,12,,,58005
+51208,Bardiya,Badhaiyatal,बढैयाताल गाउँपालिका,rural,9,,,58001
+60101,Dolpa,Dolpo Buddha,डोल्पो बुद्ध गाउँपालिका,rural,6,,,62002
+60102,Dolpa,Shey Phoksundo,शे फोक्सुन्डो गाउँपालिका,rural,9,,,62006
+60103,Dolpa,Jagadulla,जगदुल्ला गाउँपालिका,rural,6,,,62003
+60104,Dolpa,Mudkechula,मुड्केचुला गाउँपालिका,rural,9,,,62005
+60105,Dolpa,Tripurasundari,त्रिपुरासुन्दरी नगरपालिका,mun,11,,,62008
+60106,Dolpa,Thulibheri,ठूली भेरी नगरपालिका,mun,11,,,62007
+60107,Dolpa,Kaike,काईके गाउँपालिका,rural,7,,,62004
+60108,Dolpa,Chharka Tangsong,छार्का ताङसोङ गाउँपालिका,rural,6,,,62001
+60201,Mugu,Mugumakarmarog,मुगुम कार्मारोंग गाउँपालिका,rural,9,,,65003
+60202,Mugu,Chhayanath Rara,छायाँनाथ रारा नगरपालिका,mun,14,,,65001
+60203,Mugu,Soru,सोरु गाउँपालिका,rural,11,,,65004
+60204,Mugu,Khatyad,खत्याड गाउँपालिका,rural,11,,,65002
+60301,Humla,Chankheli,चंखेली गाउँपालिका,rural,6,,,66002
+60302,Humla,Kharpunath,खार्पुनाथ गाउँपालिका,rural,5,,,66003
+60303,Humla,Simkot,सिमकोट गाउँपालिका,rural,8,,,66006
+60304,Humla,Namkha,नाम्खा गाउँपालिका,rural,6,,,66004
+60305,Humla,Sarkegad,सर्केगाड गाउँपालिका,rural,8,,,66005
+60306,Humla,Adanchuli,अदानचुली गाउँपालिका,rural,6,,,66001
+60307,Humla,Tanjakot,ताँजाकोट गाउँपालिका,rural,5,,,66007
+60401,Jumla,Patarasi,पातारासी गाउँपालिका,rural,7,,,63005
+60402,Jumla,Kanaka Sundari,कनकासुन्दरी गाउँपालिका,rural,8,,,63004
+60403,Jumla,Sinja,सिंजा गाउँपालिका,rural,6,,,63006
+60404,Jumla,Chandannath,चन्दननाथ नगरपालिका,mun,10,,,63001
+60405,Jumla,Guthichaur,गुठिचौर गाउँपालिका,rural,5,,,63002
+60406,Jumla,Tatopani,तातोपानी गाउँपालिका,rural,8,,,63007
+60407,Jumla,Tila,तिला गाउँपालिका,rural,9,,,63008
+60408,Jumla,Hima,हिमा गाउँपालिका,rural,7,,,63003
+60501,Kalikot,Palata,पलाता गाउँपालिका,rural,9,,,64006
+60502,Kalikot,Pachal Jharana,पचालझरना गाउँपालिका,rural,9,,,64005
+60503,Kalikot,Raskot,रास्कोट नगरपालिका,mun,9,,,64007
+60504,Kalikot,Sanni Tribeni,सान्नी त्रिवेणी गाउँपालिका,rural,9,,,64008
+60505,Kalikot,Naraharinath,नरहरिनाथ गाउँपालिका,rural,9,,,64004
+60506,Kalikot,Khandachakra,खाँडाचक्र नगरपालिका,mun,11,,,64002
+60507,Kalikot,Tilagupha,तिलागुफा नगरपालिका,mun,11,,,64009
+60508,Kalikot,Mahawai,महावै गाउँपालिका,rural,7,,,64003
+60509,Kalikot,Shuva Kalika,शुभ कालीका गाउँपालिका,rural,8,Kalika,कालिका,64001
+60601,Dailekh,Naumule,नौमुले गाउँपालिका,rural,8,,,60010
+60602,Dailekh,Mahabu,महावु गाउँपालिका,rural,6,,,60008
+60603,Dailekh,Bhairabi,भैरवी गाउँपालिका,rural,7,,,60003
+60604,Dailekh,Thantikandh,ठाँटीकाँध गाउँपालिका,rural,6,,,60011
+60605,Dailekh,Aathbis,आठबीस नगरपालिका,mun,9,,,60001
+60606,Dailekh,Chamunda Bindrasaini,चामुण्डा विन्द्रासैनी नगरपालिका,mun,9,,,60004
+60607,Dailekh,Dullu,दुल्लु नगरपालिका,mun,13,,,60005
+60608,Dailekh,Narayan,नारायण नगरपालिका,mun,11,,,60009
+60609,Dailekh,Bhagawatimai,भगवतीमाई गाउँपालिका,rural,7,,,60002
+60610,Dailekh,Dungeshwor,डुंगेश्वर गाउँपालिका,rural,6,,,60006
+60611,Dailekh,Gurans,गुराँस गाउँपालिका,rural,8,,,60007
+60701,Jajarkot,Barekot,बारेकोट गाउँपालिका,rural,9,,,61001
+60702,Jajarkot,Kuse,कुसे गाउँपालिका,rural,9,,,61005
+60703,Jajarkot,Junichande,जुनीचाँदे गाउँपालिका,rural,11,,,61004
+60704,Jajarkot,Chhedagad,छेडागाड नगरपालिका,mun,13,,,61003
+60705,Jajarkot,Shivalaya,शिवालय गाउँपालिका,rural,9,,,61006
+60706,Jajarkot,Bheri,भेरी नगरपालिका,mun,13,Bheri Malika,भेरीमालिका,61002
+60707,Jajarkot,Nalgad,नलगाड नगरपालिका,mun,13,Tribeni Nalagad,त्रिवेणी नलगाड,61007
+60801,Rukum West,Aathabisakot,आठबिसकोट नगरपालिका,mun,14,,,54001
+60802,Rukum West,Sanibheri,सानीभेरी गाउँपालिका,rural,11,,,54007
+60803,Rukum West,Banphikot,बाँफिकोट गाउँपालिका,rural,10,,,54002
+60804,Rukum West,Musikot,मुसिकोट नगरपालिका,mun,14,,,54005
+60805,Rukum West,Tribeni,त्रिवेणी गाउँपालिका,rural,10,,,54009
+60806,Rukum West,Chaurjahari,चौरजहारी नगरपालिका,mun,14,,,54004
+60901,Salyan,Darma,दार्मा गाउँपालिका,rural,6,,,55004
+60902,Salyan,Kumakh,कुमाख गाउँपालिका,rural,7,Kumakh Malika,कुमाख मालिका,55008
+60903,Salyan,Banagad Kupinde,बनगाड कुपिण्डे नगरपालिका,mun,12,,,55002
+60904,Salyan,Siddha Kumakh,सिद्ध कुमाख गाउँपालिका,rural,5,Dhorchaur,ढोरचौर,55005
+60905,Salyan,Bagachour,बागचौर नगरपालिका,mun,12,,,55001
+60906,Salyan,Chhatreshwori,छत्रेश्वरी गाउँपालिका,rural,7,,,55003
+60907,Salyan,Sharada,शारदा नगरपालिका,mun,15,,,55009
+60908,Salyan,Kalimati,कालीमाटी गाउँपालिका,rural,7,,,55006
+60909,Salyan,Tribeni,त्रिवेणी गाउँपालिका,rural,6,,,55010
+60910,Salyan,Kapurkot,कपुरकोट गाउँपालिका,rural,6,,,55007
+61001,Surkhet,Simta,सिम्ता गाउँपालिका,rural,9,,,59009
+61002,Surkhet,Chingad,चिङ्गाड गाउँपालिका,rural,6,,,59005
+61003,Surkhet,Lekabeshi,लेकबेशी नगरपालिका,mun,10,,,59007
+61004,Surkhet,Gurbhakot,गुर्भाकोट नगरपालिका,mun,14,,,59006
+61005,Surkhet,Bheriganga,भेरीगंगा नगरपालिका,mun,13,,,59002
+61006,Surkhet,Birendranagar,बीरेन्द्रनगर नगरपालिका,mun,16,,,59003
+61007,Surkhet,Barahatal,बराहताल गाउँपालिका,rural,10,,,59001
+61008,Surkhet,Panchapuri,पञ्चपुरी नगरपालिका,mun,11,,,59008
+61009,Surkhet,Chaukune,चौकुने गाउँपालिका,rural,10,,,59004
+70101,Bajura,Himali,हिमाली गाउँपालिका,rural,7,,,67006
+70102,Bajura,Gaumul,गौमुल गाउँपालिका,rural,6,,,67005
+70103,Bajura,Budhinanda,बुढीनन्दा नगरपालिका,mun,10,,,67003
+70104,Bajura,Swamikartik Khapar,स्वामीकार्तिक खापर गाउँपालिका,rural,5,Swami Kartik,स्वामी कार्तिक,67008
+70105,Bajura,Jagannath,जगन्नाथ गाउँपालिका,rural,6,Pandab Gufa,पाण्डव गुफा,67007
+70106,Bajura,Badimalika,बडीमालिका नगरपालिका,mun,9,,,67001
+70107,Bajura,Khaptad Chhededaha,खप्तड छेडेदह गाउँपालिका,rural,7,Chhededaha,छेडेदह,67004
+70108,Bajura,Budhiganga,बुढीगंगा नगरपालिका,mun,10,,,67002
+70109,Bajura,Tribeni,त्रिवेणी नगरपालिका,mun,9,,,67009
+70201,Bajhang,Saipal,साइपाल गाउँपालिका,rural,5,Kanda,काँडा,68006
+70202,Bajhang,Bungal,बुंगल नगरपालिका,mun,11,,,68002
+70203,Bajhang,Surma,सूर्मा गाउँपालिका,rural,5,,,68010
+70204,Bajhang,Talkot,तलकोट गाउँपालिका,rural,7,,,68011
+70205,Bajhang,Masta,मष्टा गाउँपालिका,rural,7,,,68009
+70206,Bajhang,Jayaprithvi,जयपृथ्वी नगरपालिका,mun,11,,,68005
+70207,Bajhang,Chhabis Pathibhara,छबिसपाथिभेरा गाउँपालिका,rural,7,,,68003
+70208,Bajhang,Durgathali,दुर्गाथली गाउँपालिका,rural,7,,,68004
+70209,Bajhang,Kedarsyun,केदारस्युँ गाउँपालिका,rural,9,,,68007
+70210,Bajhang,Bitthadchir,वित्थडचिर गाउँपालिका,rural,9,,,68001
+70211,Bajhang,Thalara,थलारा गाउँपालिका,rural,9,,,68012
+70212,Bajhang,Khaptad Chhanna,खप्तडछान्ना गाउँपालिका,rural,7,,,68008
+70301,Darchula,Byas,ब्यास गाउँपालिका,rural,6,,,75002
+70302,Darchula,Duhun,दुहुँ गाउँपालिका,rural,5,,,75003
+70303,Darchula,Mahakali,महाकाली नगरपालिका,mun,9,,,75005
+70304,Darchula,Naugad,नौगाड गाउँपालिका,rural,6,,,75008
+70305,Darchula,Apihimal,अपिहिमाल गाउँपालिका,rural,6,,,75001
+70306,Darchula,Marma,मार्मा गाउँपालिका,rural,6,,,75007
+70307,Darchula,Shailyashikhar,शैल्यशिखर नगरपालिका,mun,9,,,75009
+70308,Darchula,Malikarjun,मालिकार्जुन गाउँपालिका,rural,8,,,75006
+70309,Darchula,Lekam,लेकम गाउँपालिका,rural,6,,,75004
+70401,Baitadi,Dilasaini,डीलासैनी गाउँपालिका,rural,7,,,74002
+70402,Baitadi,Dogada Kedar,दोगडाकेदार गाउँपालिका,rural,8,,,74003
+70403,Baitadi,Puchaundi,पुर्चौडी नगरपालिका,mun,10,,,74007
+70404,Baitadi,Surnaya,सुर्नया गाउँपालिका,rural,8,,,74010
+70405,Baitadi,Dasharathchand,दशरथचन्द नगरपालिका,mun,11,,,74001
+70406,Baitadi,Pancheshwor,पन्चेश्वर गाउँपालिका,rural,6,,,74005
+70407,Baitadi,Shivanath,शिवनाथ गाउँपालिका,rural,6,,,74008
+70408,Baitadi,Melauli,मेलौली नगरपालिका,mun,9,,,74004
+70409,Baitadi,Patan,पाटन नगरपालिका,mun,10,,,74006
+70410,Baitadi,Sigas,सिगास गाउँपालिका,rural,9,,,74009
+70501,Dadeldhura,Nawadurga,नवदुर्गा गाउँपालिका,rural,5,,,73006
+70502,Dadeldhura,Amargadhi,अमरगढी नगरपालिका,mun,11,,,73003
+70503,Dadeldhura,Ajayameru,अजयमेरु गाउँपालिका,rural,6,,,73001
+70504,Dadeldhura,Bhageshwor,भागेश्वर गाउँपालिका,rural,5,,,73004
+70505,Dadeldhura,Parashuram,परशुराम नगरपालिका,mun,12,,,73007
+70506,Dadeldhura,Aalital,आलिताल गाउँपालिका,rural,8,,,73002
+70507,Dadeldhura,Ganyapdhura,गन्यापधुरा गाउँपालिका,rural,5,,,73005
+70601,Doti,Purbichouki,पूर्वीचौकी गाउँपालिका,rural,7,,,70007
+70602,Doti,Sayal,सायल गाउँपालिका,rural,6,,,70008
+70603,Doti,Aadarsha,आदर्श गाउँपालिका,rural,7,,,70001
+70604,Doti,Shikhar,शिखर नगरपालिका,mun,11,,,70009
+70605,Doti,Dipayal Silgadhi,दिपायल सिलगढी नगरपालिका,mun,9,,,70004
+70606,Doti,K.I. Singh,के.आई.सिं. गाउँपालिका,rural,7,,,70006
+70607,Doti,Bogatan Phudsil,बोगटान फुड्सिल गाउँपालिका,rural,7,Bogatan,बोगटान,70003
+70608,Doti,Badi Kedar,बडीकेदार गाउँपालिका,rural,5,,,70002
+70609,Doti,Jorayal,जोरायल गाउँपालिका,rural,6,,,70005
+70701,Achham,Panchdebal Binayak,पञ्चदेवल विनायक नगरपालिका,mun,9,,,69007
+70702,Achham,Ramaroshan,रामारोशन गाउँपालिका,rural,7,,,69008
+70703,Achham,Mellekh,मेल्लेख गाउँपालिका,rural,8,,,69006
+70704,Achham,Sanphebagar,साफेबगर नगरपालिका,mun,14,,,69009
+70705,Achham,Chaurpati,चौरपाटी गाउँपालिका,rural,7,,,69002
+70706,Achham,Mangalsen,मंगलसेन नगरपालिका,mun,14,,,69005
+70707,Achham,Bannigadhi Jayagadh,बान्नीगढी जयगढ गाउँपालिका,rural,6,,,69001
+70708,Achham,Kamal Bazar,कमलबजार नगरपालिका,mun,10,,,69004
+70709,Achham,Dhakari,ढकारी गाउँपालिका,rural,8,,,69003
+70710,Achham,Turmakhand,तुर्माखाँद गाउँपालिका,rural,8,,,69010
+70801,Kailali,Mohanyal,मोहन्याल गाउँपालिका,rural,7,,,71012
+70802,Kailali,Chure,चुरे गाउँपालिका,rural,6,,,71003
+70803,Kailali,Godawari,गोदावरी नगरपालिका,mun,12,,,71007
+70804,Kailali,Gauriganga,गौरीगंगा नगरपालिका,mun,11,,,71005
+70805,Kailali,Ghodaghodi,घोडाघोडी नगरपालिका,mun,12,,,71006
+70806,Kailali,Bardagoriya,बर्दगोरीया गाउँपालिका,rural,6,,,71001
+70807,Kailali,Lamki Chuha,लम्की चुहा नगरपालिका,mun,10,,,71011
+70808,Kailali,Janaki,जानकी गाउँपालिका,rural,9,,,71008
+70809,Kailali,Joshipur,जोशीपुर गाउँपालिका,rural,7,,,71009
+70810,Kailali,Tikapur,टिकापुर नगरपालिका,mun,9,,,71013
+70811,Kailali,Bhajani,भजनी नगरपालिका,mun,9,,,71002
+70812,Kailali,Kailari,कैलारी गाउँपालिका,rural,9,,,71010
+70813,Kailali,Dhangadhi,धनगढी उपमहानगरपालिका,sub,19,,,71004
+70901,Kanchanpur,Krishnapur,कृष्णपुर नगरपालिका,mun,9,,,72005
+70902,Kanchanpur,Shuklaphanta,सुक्लाफाँटा नगरपालिका,mun,12,,,72009
+70903,Kanchanpur,Bedkot,वेदकोट नगरपालिका,mun,10,,,72001
+70904,Kanchanpur,Bhimdatta,भीमदत्त नगरपालिका,mun,19,,,72004
+70905,Kanchanpur,Dodhara Chandani,दोधारा चाँदनी नगरपालिका,mun,10,Mahakali,माहाकाली,72007
+70906,Kanchanpur,Laljhadi,लालझाँडी गाउँपालिका,rural,6,,,72006
+70907,Kanchanpur,Punarbas,पुनर्वास नगरपालिका,mun,11,,,72008
+70908,Kanchanpur,Belouri,बेलौरी नगरपालिका,mun,10,,,72002
+70909,Kanchanpur,Beldandi,बेलडाडी गाउँपालिका,rural,5,,,72003

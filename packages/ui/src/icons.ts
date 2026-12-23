@@ -64,6 +64,7 @@ export {
   Workflow as BoardIcon,
   FilePenLine as LetterIcon,
   Landmark as OfficeIcon,
+  MapPin as AddressIcon,
   Palette as ColourIcon,
   ArrowLeftRight as TurnRoundIcon,
   Shapes as ShapeIcon,

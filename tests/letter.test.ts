@@ -25,7 +25,7 @@ describe('what a sentence says about the letter', () => {
 });
 
 describe('the letters', () => {
-  const full = Object.fromEntries(['name', 'phone', 'district', 'palika', 'ward', 'office', 'place', 'reason', 'from', 'days', 'since', 'purpose', 'other', 'relation', 'item', 'post', 'education', 'experience', 'year', 'level', 'subject', 'body'].map((f) => [f, `<${f}>`]));
+  const full = Object.fromEntries(['name', 'phone', 'district', 'palika', 'ward', 'office', 'place', 'reason', 'from', 'days', 'since', 'purpose', 'other', 'relation', 'item', 'post', 'education', 'experience', 'year', 'level', 'subject', 'body', 'old'].map((f) => [f, `<${f}>`]));
   it('write a whole leave letter', () => {
     const l = compose(kind('leave'), { ...read('bholi dekhi 3 din ko bida, birami').filled, name: 'राम थापा', office: 'श्री जनता माध्यमिक विद्यालय', place: 'ललितपुर', palika: 'गोदावरी नगरपालिका', ward: '5', district: 'ललितपुर' }, 'ne', '2083/09/08');
     expect(l.body).toEqual(['उपर्युक्त विषयमा स्वास्थ्य ठीक नभएकोले मिति २०८३/०९/०९ देखि ३ दिन उपस्थित हुन नसक्ने व्यहोरा अनुरोध छ। उक्त अवधिको बिदा स्वीकृत गरिदिनुहुन विनम्र अनुरोध गर्दछु।']);

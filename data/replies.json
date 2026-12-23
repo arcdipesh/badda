@@ -694,5 +694,59 @@
     "casual": { "en": "Hoina, yo sarkari thegana haina. Hos gara!", "ne": "होइन, यो सरकारी ठेगाना होइन। होस गर!" },
     "friendly": { "en": "No, this is not a government address.", "ne": "होइन, यो सरकारी ठेगाना होइन।" },
     "formal": { "en": "No, this is not a government address.", "ne": "होइन, यो सरकारी ठेगाना होइन।" }
+  },
+  "address-start": {
+    "mood": "explaining",
+    "casual": { "en": "Purano gabisa ra wada bhana, naya thegana ma bhanchhu.", "ne": "पुरानो गाविस र वडा भन, नयाँ ठेगाना म भन्छु।" },
+    "friendly": { "en": "Tell me the old VDC and ward, and I will find the address of today.", "ne": "पुरानो गाविस र वडा भन, म हालको ठेगाना खोज्छु।" },
+    "formal": { "en": "Please tell me the old VDC and ward.", "ne": "साविक गाविस र वडा भन्नुहोस्।" }
+  },
+  "address-found": {
+    "mood": "done",
+    "casual": { "en": "Aba {name} ho.", "ne": "अब {name} हो।" },
+    "friendly": { "en": "Today it is {name}.", "ne": "अहिले यो {name} हो।" },
+    "formal": { "en": "The present address is {name}.", "ne": "हालको ठेगाना {name} हो।" }
+  },
+  "address-unsure": {
+    "mood": "thinking",
+    "casual": { "en": "{name} ho, tara wada ma pakka chhaina.", "ne": "{name} हो, तर वडामा म पक्का छैन।" },
+    "friendly": { "en": "It is in {name}, but I am not sure of the ward.", "ne": "{name} हो, तर वडा पक्का छैन।" },
+    "formal": { "en": "It is in {name}. Please confirm the ward at the ward office.", "ne": "{name} हो। वडा नम्बर वडा कार्यालयमा बुझ्नुहोस्।" }
+  },
+  "address-ward": {
+    "mood": "explaining",
+    "casual": { "en": "{name} ko kun wada?", "ne": "{name} को कुन वडा?" },
+    "friendly": { "en": "Which ward of {name}?", "ne": "{name} को कुन वडा?" },
+    "formal": { "en": "Which ward of {name} was it?", "ne": "{name} को कुन वडा थियो?" }
+  },
+  "address-no-ward": {
+    "mood": "thinking",
+    "casual": { "en": "{name} ma {wards} wota matra wada thiye.", "ne": "{name} मा {wards} वटा मात्र वडा थिए।" },
+    "friendly": { "en": "{name} had only {wards} wards.", "ne": "{name} मा {wards} वटा मात्र वडा थिए।" },
+    "formal": { "en": "{name} had only {wards} wards. Please check the number.", "ne": "{name} मा {wards} वटा मात्र वडा थिए। नम्बर हेर्नुहोस्।" }
+  },
+  "address-which": {
+    "mood": "explaining",
+    "casual": { "en": "Yo naam dherai thau ma chha. Kun chai?", "ne": "यो नाम धेरै ठाउँमा छ। कुन चाहिँ?" },
+    "friendly": { "en": "More than one place has this name. Which one?", "ne": "यो नामका धेरै ठाउँ छन्। कुन हो?" },
+    "formal": { "en": "More than one place has this name. Which one do you mean?", "ne": "यो नामका धेरै ठाउँ छन्। कुन हो, छान्नुहोस्।" }
+  },
+  "address-close": {
+    "mood": "thinking",
+    "casual": { "en": "Thyakkai tyo naam ta bhetina. Yi madhye ho?", "ne": "ठ्याक्कै त्यो नाम त भेटिनँ। यीमध्ये हो?" },
+    "friendly": { "en": "I do not know that exact name. Is it one of these?", "ne": "ठ्याक्कै त्यो नाम भेटिनँ। यीमध्ये कुनै हो?" },
+    "formal": { "en": "That exact name was not found. Is it one of these?", "ne": "ठ्याक्कै त्यो नाम भेटिएन। यीमध्ये कुनै हो?" }
+  },
+  "address-none": {
+    "mood": "sorry",
+    "casual": { "en": "Yo naam bhetina. Jilla pani bhana na.", "ne": "यो नाम भेटिनँ। जिल्ला पनि भन न।" },
+    "friendly": { "en": "I could not find this place. Try another spelling, or add the district.", "ne": "यो ठाउँ भेटिनँ। अर्को हिज्जे वा जिल्ला पनि लेख।" },
+    "formal": { "en": "This place was not found. Please try another spelling or add the district.", "ne": "यो ठाउँ भेटिएन। अर्को हिज्जे वा जिल्ला पनि लेख्नुहोस्।" }
+  },
+  "address-back": {
+    "mood": "explaining",
+    "casual": { "en": "{name} ma pahila yi thiye.", "ne": "{name} मा पहिला यी थिए।" },
+    "friendly": { "en": "These old places are now in {name}.", "ne": "यी साविक ठाउँ अहिले {name} मा छन्।" },
+    "formal": { "en": "These old places are now in {name}.", "ne": "यी साविक ठाउँ हाल {name} मा पर्छन्।" }
   }
 }

@@ -3,9 +3,10 @@ import { adToBs, bsToAd, plainDigits, type CalendarDate, type Lang } from '@badd
 import type { Filled } from './letters';
 
 const LETTER = /(?<![\p{L}\p{M}])(ni[vbw]h?edh?an|nibedhan|निवेदन|application letter|leave application|leave letter|application for leave|formal letter|request letter|cover letter|job application|official letter|letter to (?:the )?(?:ward|bank|school|college|office|principal|manager|cdo))/iu;
-const RECOMMEND = /(?<![\p{L}\p{M}])(sifaris|sipharis|sifarish|सिफारिस|nata pramanit|नाता प्रमाणित)/iu;
+const RECOMMEND = /(?<![\p{L}\p{M}])(sifaris|sipharis|sifarish|thega+na+ pramanit|ठेगाना प्रमाणित|सिफारिस|nata pramanit|नाता प्रमाणित)/iu;
 /** The first that matches decides, so the narrow ones stand first. */
 const KIND: [string, RegExp][] = [
+  ['address', /thega+na+ pramanit|ठेगाना प्रमाणित|address (?:verif|certif)/iu],
   ['citizenship-copy', /(nagari[kt]ta|citizenship|नागरिकता).*(copy|pratilipi|harayo|haraye?ko|lost|chya?tiy|प्रतिलिपि|हरा)|(copy|pratilipi|lost|harayeko|प्रतिलिपि).*(nagari[kt]ta|citizenship|नागरिकता)/iu],
   ['citizenship', /nagari[kt]ta|citizenship|नागरिकता/iu],
   ['relationship', /(?<!\p{L})nata(?!\p{L})|relationship|नाता/iu],
@@ -54,6 +55,9 @@ export function readLetter(raw: string, now: Date): Read {
   // "Mero naam Ram Thapa ho", up to the next clause.
   const name = /(?:mero na+m|my name is|i am called|मेरो नाम)\s+(.+?)(?=\s+(?:ho|hu|हो)(?![\p{L}\p{M}])|[,.।]|\s+(?:and|ani|ra|र)\s|$)/iu.exec(raw)?.[1];
   if (name) filled.name = name.trim().split(/\s+/).slice(0, 4).join(' ');
+  // The address tool hands over both addresses: "साविक …, … हाल …, वडा नं. 2, …".
+  const both = kind === 'address' && /साविक (.+?) हाल (.+?), वडा नं\. (\d{1,2}), (.+)$/u.exec(text);
+  if (both) [filled.old, filled.palika, filled.ward, filled.district] = [both[1]!, both[2]!, both[3]!, both[4]!.trim()];
   const phone = /(?<!\d)(9\d{9})(?!\d)/.exec(text)?.[1];
   if (phone) filled.phone = phone;
   if (!filled.reason) delete filled.reason;

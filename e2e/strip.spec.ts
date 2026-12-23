@@ -19,10 +19,16 @@ test("today's Nepali date and a ticking clock open the calendar", async ({ page 
 
 test('the date is at the top and the box is in the middle of the screen', async ({ page }) => {
   await page.goto('/');
-  const [strip, form] = [(await page.locator('.strip').boundingBox())!, (await page.locator('.box form').boundingBox())!], { height } = page.viewportSize()!;
-  expect(strip.y).toBeLessThan(40);
-  expect(strip.y + strip.height).toBeLessThan((await page.locator('.hello .mascot').boundingBox())!.y);
-  const middle = (form.y + form.height / 2) / height;
+  await expect(page.locator('.hello .mascot')).toBeVisible();
+  // All in one moment, once the letters are there: they move the page a little when they arrive.
+  const { strip, form, mascot, height } = await page.evaluate(async () => {
+    await document.fonts.ready;
+    const [strip, form, mascot] = ['.strip', '.box form', '.hello .mascot'].map((s) => { const { top, bottom } = document.querySelector(s)!.getBoundingClientRect(); return { top, bottom }; });
+    return { strip: strip!, form: form!, mascot: mascot!, height: innerHeight };
+  });
+  expect(strip.top).toBeLessThan(40);
+  expect(strip.bottom).toBeLessThanOrEqual(mascot.top);
+  const middle = (form.top + form.bottom) / 2 / height;
   expect(middle).toBeGreaterThan(0.38);
   expect(middle).toBeLessThan(0.62);
 });

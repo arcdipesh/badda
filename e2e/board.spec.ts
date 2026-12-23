@@ -87,7 +87,9 @@ test('by hand: move, connect, write, delete and take back', async ({ page, isMob
   const was = await middle(page, 'permit');
   await drag(page, was, { x: was.x + 30, y: was.y + 40 });
   const now = await middle(page, 'permit');
-  expect([Math.round(now.x - was.x), Math.round(now.y - was.y)]).toEqual([30, 40]);
+  // It follows the finger. Browsers round half pixels differently.
+  expect(Math.abs(now.x - was.x - 30)).toBeLessThanOrEqual(1);
+  expect(Math.abs(now.y - was.y - 40)).toBeLessThanOrEqual(1);
   // Connect with the button: this one, then that one.
   await page.getByRole('button', { name: 'Connect', exact: true }).click();
   const survey = await middle(page, 'survey');

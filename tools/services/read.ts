@@ -30,7 +30,7 @@ export interface Checked { host: string; official: boolean }
  * Names ending in .gov.np are given out to government offices only.
  */
 export function checkAddress(raw: string): Checked | null {
-  const found = ADDRESS.exec(raw)?.[0].replace(/^[(<\["'“‘]+|[)>\]"'”’,;!?।]+$/gu, '');
+  const found = ADDRESS.exec(raw)?.[0].replace(/^[(<["'“‘]+|[)>\]"'”’,;!?।]+$/gu, '');
   if (!found) return null;
   try {
     // The browser's own rules decide what the name is, including "https://nepal.gov.np@bad.com".

@@ -70,6 +70,13 @@
     {"say": "twenty five times four", "tool": "calculator"}
   ],
   "open": [
+    {"say": "kharidar ko syllabus dekhau", "tool": "loksewa"},
+    {"say": "nayab subba ko form kahile samma", "tool": "loksewa"},
+    {"say": "samvidhan ko prashna sodha", "tool": "loksewa"},
+    {"say": "gk quiz", "tool": "loksewa"},
+    {"say": "लोक सेवाको तयारी", "tool": "loksewa"},
+    {"say": "section officer pass marks", "tool": "loksewa"},
+    {"say": "lok sewa mock test", "tool": "loksewa"},
     {"say": "Imadol 5 hal ko thegana", "tool": "address"},
     {"say": "साविक इमाडोल गाविस वडा नं ५", "tool": "address"},
     {"say": "purano thegana lubhu 3 lalitpur", "tool": "address"},
@@ -87,7 +94,7 @@
     {"say": "police report online", "tool": "services"},
     {"say": "nagarik app", "tool": "services"},
     {"say": "rastriya parichaya patra", "tool": "services"},
-    {"say": "lok sewa ko syllabus", "tool": "services"},
+    {"say": "lok sewa ko syllabus", "tool": "loksewa"},
     {"say": "merokitta khola", "tool": "services"},
     {"say": "nagarikta harayo ke garne", "tool": "services"},
     {"say": "company darta kasari garne", "tool": "services"},

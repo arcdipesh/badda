@@ -34,7 +34,7 @@ Badda is a free place to get everyday things done in Nepal. The first builds cov
 | Letters (nibedan) | 14 letters built (N1) | A native reader checks the wording; a Word file |
 | Government services (sarkari sewa) | 17 services built (N2) | Compare four entries with the offices; more services; fees |
 | Old and new addresses | Built (N3): 4,156 old places, 753 palikas | Ward numbers of 14 palikas; people who know their old ward to check it |
-| Study and jobs (Lok Sewa) | Only research papers | **N4** Official syllabuses and notices, practice questions |
+| Study and jobs (Lok Sewa) | Built (N4): five exams, 127 written questions, 23 kinds Badda makes | A teacher reads the questions; English, Nepali grammar and current affairs; the Commission's own syllabus files |
 | Games | Three local ones | Chess, four in a row and checkers, two people on one phone first |
 | Donations | Not built | A page that shows what running Badda costs and what came in |
 

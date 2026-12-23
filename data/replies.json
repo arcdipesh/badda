@@ -748,5 +748,89 @@
     "casual": { "en": "{name} ma pahila yi thiye.", "ne": "{name} मा पहिला यी थिए।" },
     "friendly": { "en": "These old places are now in {name}.", "ne": "यी साविक ठाउँ अहिले {name} मा छन्।" },
     "formal": { "en": "These old places are now in {name}.", "ne": "यी साविक ठाउँ हाल {name} मा पर्छन्।" }
+  },
+  "loksewa-start": {
+    "mood": "explaining",
+    "casual": { "en": "Tayari suru garau. Prashna sodhu?", "ne": "तयारी सुरु गरौँ। प्रश्न सोधूँ?" },
+    "friendly": { "en": "Let us prepare for Lok Sewa. Shall I ask you some questions?", "ne": "लोक सेवाको तयारी गरौँ। प्रश्न सोधूँ?" },
+    "formal": { "en": "This is for your Lok Sewa preparation.", "ne": "यो तपाईंको लोक सेवा तयारीका लागि हो।" }
+  },
+  "loksewa-exam": {
+    "mood": "explaining",
+    "casual": { "en": "{name} ma yo sodhinchha.", "ne": "{name} मा यो सोधिन्छ।" },
+    "friendly": { "en": "{name}: this is what the exam asks.", "ne": "{name}: परीक्षामा यो सोधिन्छ।" },
+    "formal": { "en": "{name}: these are the papers and marks.", "ne": "{name}: पत्र र अङ्क यस्ता छन्।" }
+  },
+  "loksewa-go": {
+    "mood": "explaining",
+    "casual": { "en": "{number} prashna. Suru garau!", "ne": "{number} प्रश्न। सुरु गरौँ!" },
+    "friendly": { "en": "{number} questions. Here is the first.", "ne": "{number} प्रश्न। यो पहिलो।" },
+    "formal": { "en": "{number} questions. Please begin.", "ne": "{number} प्रश्न छन्। सुरु गर्नुहोस्।" }
+  },
+  "loksewa-paper": {
+    "mood": "explaining",
+    "casual": { "en": "{number} prashna, 45 minute. Samay suru bhayo!", "ne": "{number} प्रश्न, ४५ मिनेट। समय सुरु भयो!" },
+    "friendly": { "en": "{number} questions in 45 minutes. Your time starts now.", "ne": "{number} प्रश्न, ४५ मिनेट। समय अहिले सुरु भयो।" },
+    "formal": { "en": "{number} questions in 45 minutes. The time has started.", "ne": "{number} प्रश्न, ४५ मिनेट। समय सुरु भएको छ।" }
+  },
+  "loksewa-next": {
+    "mood": "explaining",
+    "casual": { "en": "Number {number}.", "ne": "{number} नम्बर।" },
+    "friendly": { "en": "Question {number}.", "ne": "{number} नम्बर प्रश्न।" },
+    "formal": { "en": "Question {number}.", "ne": "प्रश्न नम्बर {number}।" }
+  },
+  "loksewa-right": {
+    "mood": "done",
+    "casual": { "en": "Ekdam thik!", "ne": "एकदम ठीक!" },
+    "friendly": { "en": "Yes, that is right.", "ne": "हो, मिल्यो।" },
+    "formal": { "en": "That is correct.", "ne": "तपाईंको उत्तर मिल्यो।" }
+  },
+  "loksewa-wrong": {
+    "mood": "thinking",
+    "casual": { "en": "Milena. {name} ho.", "ne": "मिलेन। {name} हो।" },
+    "friendly": { "en": "Not quite. It is {name}.", "ne": "मिलेन। सही उत्तर {name} हो।" },
+    "formal": { "en": "That is not correct. The answer is {name}.", "ne": "उत्तर मिलेन। सही उत्तर {name} हो।" }
+  },
+  "loksewa-well": {
+    "mood": "done",
+    "casual": { "en": "{all} ma {right} milyo. Dami!", "ne": "{all} मा {right} मिल्यो। दामी!" },
+    "friendly": { "en": "{right} of {all} right. Well done.", "ne": "{all} मा {right} मिल्यो। राम्रो।" },
+    "formal": { "en": "{right} of {all} are correct. Well done.", "ne": "{all} मध्ये {right} मिल्यो। राम्रो भयो।" }
+  },
+  "loksewa-keep-on": {
+    "mood": "explaining",
+    "casual": { "en": "{all} ma {right} milyo. Feri garau.", "ne": "{all} मा {right} मिल्यो। फेरि गरौँ।" },
+    "friendly": { "en": "{right} of {all} right. Look at the others, then try again.", "ne": "{all} मा {right} मिल्यो। अरू हेर, अनि फेरि गर।" },
+    "formal": { "en": "{right} of {all} are correct. Please look at the others and try again.", "ne": "{all} मध्ये {right} मिल्यो। अरू हेरेर फेरि प्रयास गर्नुहोस्।" }
+  },
+  "loksewa-passed": {
+    "mood": "done",
+    "casual": { "en": "{marks} anka! 45 chahiyeko thiyo.", "ne": "{marks} अङ्क! ४५ चाहिएको थियो।" },
+    "friendly": { "en": "{marks} marks. The first paper needs 45.", "ne": "{marks} अङ्क आयो। पहिलो पत्रमा ४५ चाहिन्छ।" },
+    "formal": { "en": "You have {marks} marks. The first paper needs 45.", "ne": "तपाईंको {marks} अङ्क आयो। पहिलो पत्रमा ४५ चाहिन्छ।" }
+  },
+  "loksewa-not-passed": {
+    "mood": "explaining",
+    "casual": { "en": "{marks} anka. 45 pugna ali baki chha.", "ne": "{marks} अङ्क। ४५ पुग्न अलि बाँकी छ।" },
+    "friendly": { "en": "{marks} marks. The first paper needs 45, so keep going.", "ne": "{marks} अङ्क आयो। पहिलो पत्रमा ४५ चाहिन्छ, गर्दै जाऊ।" },
+    "formal": { "en": "You have {marks} marks. The first paper needs 45.", "ne": "तपाईंको {marks} अङ्क आयो। पहिलो पत्रमा ४५ चाहिन्छ।" }
+  },
+  "loksewa-none-missed": {
+    "mood": "done",
+    "casual": { "en": "Chhuteko prashna kehi chhaina.", "ne": "छुटेको प्रश्न केही छैन।" },
+    "friendly": { "en": "There are no missed questions.", "ne": "छुटेको प्रश्न छैन।" },
+    "formal": { "en": "You have no missed questions.", "ne": "तपाईंको छुटेको कुनै प्रश्न छैन।" }
+  },
+  "loksewa-date": {
+    "mood": "explaining",
+    "casual": { "en": "{name}: {what} {date}.", "ne": "{name}: {what} {date}।" },
+    "friendly": { "en": "{name}: {what}, {date}.", "ne": "{name}: {what} {date}।" },
+    "formal": { "en": "{name}: {what}, {date}.", "ne": "{name}: {what} {date}।" }
+  },
+  "loksewa-no-date": {
+    "mood": "thinking",
+    "casual": { "en": "Yo miti malai thaha chhaina. Aayog ko suchana hera.", "ne": "यो मिति मलाई थाहा छैन। आयोगको सूचना हेर।" },
+    "friendly": { "en": "I do not know of a date now. Look at the notices of the Commission.", "ne": "अहिले मिति मलाई थाहा छैन। आयोगको सूचना हेर।" },
+    "formal": { "en": "No date is known here. Please see the notices of the Commission.", "ne": "मिति यहाँ छैन। आयोगको सूचना हेर्नुहोस्।" }
   }
 }

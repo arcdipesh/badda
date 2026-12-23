@@ -125,6 +125,7 @@ export const SERVICES: Service[] = [
     id: 'loksewa', label: { en: 'Lok Sewa', ne: 'लोक सेवा' }, office: { en: 'Public Service Commission', ne: 'लोक सेवा आयोग' },
     how: { en: 'Notices, syllabuses and results are on the Commission’s site. You apply for a post on a second address.', ne: 'विज्ञापन, पाठ्यक्रम र नतिजा आयोगको साइटमा हुन्छन्। दरखास्त अर्को ठेगानामा दिइन्छ।' },
     links: [{ label: { en: 'Notices and syllabuses', ne: 'सूचना र पाठ्यक्रम' }, url: 'https://psc.gov.np/' }, { label: { en: 'Apply for a post', ne: 'दरखास्त देऊ' }, url: 'https://psconline1.psc.gov.np/' }],
+    next: [{ label: { en: 'Practise with Badda', ne: 'Badda सँग अभ्यास गर' }, say: 'lok sewa ko tayari' }],
     note: { en: 'Provinces have their own commissions, with their own sites.', ne: 'प्रदेशका आफ्नै लोक सेवा आयोग र आफ्नै साइट छन्।' },
     source: { name: { en: 'Bulletin of the Commission, 27 Saun 2083', ne: 'आयोगको सूचनापत्र, २०८३ साउन २७' }, url: 'https://psc.gov.np/site_uploads/files/2083-4-27--2076634938.pdf', official: true }, checked: DAY,
   },

@@ -185,6 +185,7 @@ async function hear(request: Request, store: Store, now: number): Promise<Respon
 export const TOOLS: Record<string, string> = {
   address: 'From an old VDC and ward to today’s municipality and ward',
   algebra: 'Equations, derivatives, integrals, limits and matrices, with the steps',
+  loksewa: 'Practice questions, and what each exam asks',
   'bagh-chal': 'Tigers and goats, against Badda',
   services: 'Which office, its real website, and what to take with you',
   letter: 'Letters for the ward, office, school and bank, in Nepali or English, ready to print',

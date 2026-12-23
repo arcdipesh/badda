@@ -16,4 +16,4 @@
 
 **`ask` in the contracts:** a tool can offer a ready sentence for another tool, such as the nibedan for a copy of citizenship. Only after a press.
 
-**Not done:** an automatic check that all addresses still answer. It would have to be run from outside, regularly, against government sites, and that is the owner's decision.
+**Once a month** the "Official links" workflow opens each government address that stands in `services.ts`, once, one after another (`scripts/check-links.mjs`; the owner agreed on 23 Dec 2026). It fails when a name or page is gone, or leads away from the government. An office that does not answer GitHub's computer is only reported, since some do not answer abroad. It does not replace reading the sources again, and it does not try addresses that are not in the list.

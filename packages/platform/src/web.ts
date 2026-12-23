@@ -1,5 +1,6 @@
 import type { Capability, DeviceInfo, Platform } from '@badda/core';
 import { watchOpened } from './opened';
+import { copy } from './copy';
 import { createShelf } from './shelf';
 import { createListen } from './speech';
 
@@ -86,7 +87,7 @@ export function createWebPlatform({ server = false, helper = false }: { server?:
     },
     server: server ? { origin: location.origin, helper, send: (path, init) => fetch(`/api${path}`, init) } : undefined,
     onOpened: watchOpened,
-    copy: (text) => navigator.clipboard.writeText(text),
+    copy,
     share: canShare ? (files) => sharing({ files }) : undefined,
     shareText: typeof navigator.share === 'function' ? (text) => sharing(/^https?:\S+$/.test(text) ? { url: text } : { text }) : undefined,
     listen: createListen(),

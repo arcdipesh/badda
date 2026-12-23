@@ -61,3 +61,12 @@ test('the form, the languages and the person’s own words', async ({ page }) =>
   await page.getByRole('button', { name: 'Leave', exact: true }).click();
   await expect(page.getByLabel('Your name')).toHaveValue('सीता गुरुङ');
 });
+
+test('copying works where the browser refuses the new way', async ({ page }) => {
+  await page.evaluate(() => { navigator.clipboard.writeText = () => Promise.reject(new Error('refused')); });
+  await say(page, 'bida ko nibedan');
+  await page.evaluate(() => document.addEventListener('copy', () => (document.title = String(getSelection() || (document.activeElement as HTMLTextAreaElement).value).slice(0, 5))));
+  await page.getByRole('button', { name: 'Copy the words' }).click();
+  await expect(page.getByRole('button', { name: 'Copied' })).toBeVisible();
+  await expect(page).toHaveTitle('मिति:');
+});

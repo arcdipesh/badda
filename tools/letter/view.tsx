@@ -161,7 +161,7 @@ export function View({ slots, hear, made, ctx, lang, say }: ToolViewProps) {
       </article>
       <div class="actions">
         <button class="main" disabled={busy.value} onClick={() => void pdf().then((file) => file && platform.files.save(file))}><DownloadIcon />{TEXT.pdf[lang]}</button>
-        <button onClick={() => void platform.copy(plain(letter, written.value)).then(() => (copied.value = true))}>{copied.value ? <DoneIcon /> : <CopyIcon />}{TEXT[copied.value ? 'copied' : 'copy'][lang]}</button>
+        <button onClick={() => void platform.copy(plain(letter, written.value)).then(() => (copied.value = true), () => say('copy-failed'))}>{copied.value ? <DoneIcon /> : <CopyIcon />}{TEXT[copied.value ? 'copied' : 'copy'][lang]}</button>
         {platform.share && <button disabled={busy.value} onClick={() => void pdf().then((file) => file && platform.share!([file]))}><ShareIcon />{TEXT.share[lang]}</button>}
         <button onClick={() => (own.value = own.value === null ? letter.body.join('\n\n') : null)}><EditIcon />{TEXT[own.value === null ? 'change' : 'back'][lang]}</button>
       </div>

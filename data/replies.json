@@ -670,5 +670,29 @@
     "casual": { "en": "PDF banyo. Chhapera sahi gara.", "ne": "PDF बन्यो। छापेर सही गर।" },
     "friendly": { "en": "The PDF is ready. Print it and sign it.", "ne": "PDF तयार छ। छापेर सही गर।" },
     "formal": { "en": "The PDF is ready. Please print it and sign it.", "ne": "PDF तयार छ। छापेर सही गर्नुहोस्।" }
+  },
+  "service-which": {
+    "mood": "explaining",
+    "casual": { "en": "Kun sarkari kaam ho? Bhana na.", "ne": "कुन सरकारी काम हो? भन न।" },
+    "friendly": { "en": "Which service do you need?", "ne": "कुन सेवा चाहियो?" },
+    "formal": { "en": "Which service do you need?", "ne": "तपाईंलाई कुन सेवा चाहियो?" }
+  },
+  "service-found": {
+    "mood": "explaining",
+    "casual": { "en": "{name} ko lagi yeta jau.", "ne": "{name} को लागि यता जाऊ।" },
+    "friendly": { "en": "{name}: here is where to go.", "ne": "{name}: यहाँ जाऊ।" },
+    "formal": { "en": "{name}: here is where to go.", "ne": "{name}: यहाँ जानुहोस्।" }
+  },
+  "service-official": {
+    "mood": "done",
+    "casual": { "en": "Ho, yo sarkari thegana ho.", "ne": "हो, यो सरकारी ठेगाना हो।" },
+    "friendly": { "en": "Yes, this is a government address.", "ne": "हो, यो सरकारी ठेगाना हो।" },
+    "formal": { "en": "Yes, this is a government address.", "ne": "हो, यो सरकारी ठेगाना हो।" }
+  },
+  "service-not-official": {
+    "mood": "not-sure",
+    "casual": { "en": "Hoina, yo sarkari thegana haina. Hos gara!", "ne": "होइन, यो सरकारी ठेगाना होइन। होस गर!" },
+    "friendly": { "en": "No, this is not a government address.", "ne": "होइन, यो सरकारी ठेगाना होइन।" },
+    "formal": { "en": "No, this is not a government address.", "ne": "होइन, यो सरकारी ठेगाना होइन।" }
   }
 }

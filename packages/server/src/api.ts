@@ -185,6 +185,7 @@ async function hear(request: Request, store: Store, now: number): Promise<Respon
 export const TOOLS: Record<string, string> = {
   algebra: 'Equations, derivatives, integrals, limits and matrices, with the steps',
   'bagh-chal': 'Tigers and goats, against Badda',
+  services: 'Which office, its real website, and what to take with you',
   letter: 'Letters for the ward, office, school and bank, in Nepali or English, ready to print',
   board: 'Mind maps, flowcharts and notes, joined by pipes that mean something',
   calculator: 'Exact sums, percentages, lakh and crore',

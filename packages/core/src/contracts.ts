@@ -120,6 +120,8 @@ export interface ToolViewProps {
    * Answer false when a sentence is not about this tool, and Badda handles it as usual.
    */
   hear?: (listener: Hearing | null) => void;
+  /** Says a ready sentence for the person, as if it was typed. For a next step that another tool does. Only after a press. */
+  ask?: (raw: string) => void;
   /** Ask Badda to say a line from data/replies.json. */
   say: (key: string, values?: Record<string, string>) => void;
 }

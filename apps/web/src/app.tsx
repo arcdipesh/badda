@@ -137,7 +137,7 @@ function ToolPage({ tool, link }: { tool: ToolManifest; link: string }) {
       {View && (
         <View
           key={app.request.value} slots={link ? { link } : app.slots.value} lang={app.lang.value} say={app.say}
-          opened={app.opened.value} made={app.made} hear={app.hear} ctx={{ engines: app.engines, platform: app.platform }}
+          opened={app.opened.value} made={app.made} hear={app.hear} ask={(raw) => void app.submit(raw)} ctx={{ engines: app.engines, platform: app.platform }}
         />
       )}
       {View && app.asked.value && <p class="quiet missed"><button type="button" onClick={() => app.openFeedback(tool.id)}><FeedbackIcon size={20} />{t(T.notThis)}</button></p>}

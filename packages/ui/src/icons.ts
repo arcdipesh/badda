@@ -63,6 +63,7 @@ export {
   Cable as ConnectIcon,
   Workflow as BoardIcon,
   FilePenLine as LetterIcon,
+  Landmark as OfficeIcon,
   Palette as ColourIcon,
   ArrowLeftRight as TurnRoundIcon,
   Shapes as ShapeIcon,

@@ -56,6 +56,7 @@ test('the form, the languages and the person’s own words', async ({ page }) =>
   await expect(page.getByLabel('Your name')).toHaveValue('');
   await page.getByLabel('Your name').fill('Sita Gurung');
   await page.getByLabel('Remember my details on this device').check();
+  await expect(page.getByLabel('Your name')).toHaveValue('सीता गुरुङ');
   await page.reload();
   await page.getByRole('button', { name: 'Leave', exact: true }).click();
   await expect(page.getByLabel('Your name')).toHaveValue('सीता गुरुङ');

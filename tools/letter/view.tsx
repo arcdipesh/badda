@@ -78,6 +78,8 @@ export function View({ slots, hear, made, ctx, lang, say }: ToolViewProps) {
       if (filled.value[field] === text) offer(value.map((p) => (typeof p === 'string' ? p : nepaliName(p.typed) ?? p.choices[0]!)).join(''));
     } catch { /* The letter works in English letters too. */ }
   }
+  /** The offer moves the page a little. It waits until the press that left the field is over, or that press would miss. */
+  const later = (field: Field) => void setTimeout(() => { if (!job.current.signal.aborted) void spell(field); }, 300);
   const spellAll = (said: Filled) => { for (const f of Object.keys(said) as Field[]) void spell(f); };
 
   async function pdf(): Promise<File | null> {
@@ -136,8 +138,8 @@ export function View({ slots, hear, made, ctx, lang, say }: ToolViewProps) {
     return (
       <div key={f} class={`field${long || choices ? ' wide' : ''}`}>
         <label class="field"><span>{LABELS[f][lang]}</span>
-          {long ? <textarea rows={3} value={f === 'attached' ? value || (filled.value.attached ?? kind?.attached?.[written.value] ?? '') : value} onInput={(e) => set({ [f]: e.currentTarget.value })} onBlur={() => void spell(f)} />
-            : <input type="text" inputMode={f === 'phone' || f === 'days' || f === 'ward' ? 'numeric' : 'text'} autocomplete="off" list={f === 'district' ? 'letter-districts' : undefined} value={value} placeholder={hint} onInput={(e) => set({ [f]: e.currentTarget.value })} onBlur={() => void spell(f)} />}
+          {long ? <textarea rows={3} value={f === 'attached' ? value || (filled.value.attached ?? kind?.attached?.[written.value] ?? '') : value} onInput={(e) => set({ [f]: e.currentTarget.value })} onBlur={() => later(f)} />
+            : <input type="text" inputMode={f === 'phone' || f === 'days' || f === 'ward' ? 'numeric' : 'text'} autocomplete="off" list={f === 'district' ? 'letter-districts' : undefined} value={value} placeholder={hint} onInput={(e) => set({ [f]: e.currentTarget.value })} onBlur={() => later(f)} />}
         </label>
         {spelling.value[f] && <button type="button" class="spell" lang="ne" onClick={() => { set({ [f]: spelling.value[f]! }); spelling.value = { ...spelling.value, [f]: undefined }; }}>{spelling.value[f]}?</button>}
         {choices && <div class="answers">{choices.map((c) => <button key={c.en} type="button" aria-pressed={value === c[written.value]} onClick={() => { set({ [f]: c[written.value] }); spelling.value = { ...spelling.value, [f]: undefined }; }}>{c[written.value]}</button>)}</div>}

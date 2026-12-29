@@ -23,7 +23,8 @@ for (const lang of ['en', 'ne']) {
     go();
     await expect(page.locator('.box input')).toBeVisible();
     await expect(page.locator('.start')).toHaveCount(0);
-    await expect.poll(async () => Math.max(...(await places(page)).flatMap((r, i) => r.map((v, j) => Math.abs(v - before[i]![j]!))))).toBeLessThanOrEqual(3);
+    // Up to half a line, for a font that comes a moment later than the others.
+    await expect.poll(async () => Math.max(...(await places(page)).flatMap((r, i) => r.map((v, j) => Math.abs(v - before[i]![j]!))))).toBeLessThanOrEqual(10);
   });
 }
 

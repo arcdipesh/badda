@@ -15,3 +15,4 @@
 
 - If you change the greeting, the chips or the layout of the home page, change `apps/web/index.html` too. The tests say so.
 - A surname can look like a verb: "thapa" also means "add". See `PUT` in `tools/photo/read.ts`.
+- The button rows on the home page must not sit on the edge of a common phone width, or they wrap differently from one phone to the next. `Mukta Wait` in `style.css` is the stand-in font, scaled to the width of Mukta.

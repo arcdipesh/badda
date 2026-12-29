@@ -47,6 +47,12 @@
     "friendly": { "en": "Your photo is open. Tell me what to change, or use the controls.", "ne": "फोटो खुल्यो। के मिलाउने भन, वा आफैँ मिलाऊ।" },
     "formal": { "en": "Your photo is open. Please tell me what to change, or use the controls.", "ne": "तपाईंको फोटो खुल्यो। के मिलाउने भन्नुहोस्, वा आफैँ मिलाउनुहोस्।" }
   },
+  "photo-name": {
+    "mood": "explaining",
+    "casual": { "en": "Ke lekhne? Naam ra miti yaha hala.", "ne": "के लेख्ने? नाम र मिति यहाँ हाल।" },
+    "friendly": { "en": "Write the name and date, and they go on the photo.", "ne": "नाम र मिति लेख, फोटोमा आउँछ।" },
+    "formal": { "en": "Please write the name and date, and they go on the photo.", "ne": "नाम र मिति लेख्नुहोस्, फोटोमा आउँछ।" }
+  },
   "photo-crop": {
     "mood": "explaining",
     "casual": { "en": "Kuna taanera chahine bhaag matra rakha.", "ne": "कुना तानेर चाहिने भाग मात्र राख।" },

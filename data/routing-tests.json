@@ -70,6 +70,9 @@
     {"say": "twenty five times four", "tool": "calculator"}
   ],
   "open": [
+    {"say": "photo ma naam Ram ra miti 2083-09-14 lekhideu", "tool": "photo"},
+    {"say": "45000 ko 13% vat", "tool": "calculator"}, {"say": "5000 ma vat jod", "tool": "calculator"}, {"say": "mero umer kati bhayo 2055/3/12", "tool": "dates"}, {"say": "age calculate garna", "tool": "dates"},
+    {"say": "bihe darta garna ke ke chahincha", "tool": "services"}, {"say": "bijuli ko naya meter jodna ke chahinchha", "tool": "services"}, {"say": "lisence trial", "tool": "services"}, {"say": "naksha pass garna", "tool": "services"}, {"say": "घरजग्गा कर कहाँ तिर्ने", "tool": "services"},
     {"say": "kharidar ko syllabus dekhau", "tool": "loksewa"},
     {"say": "nayab subba ko form kahile samma", "tool": "loksewa"},
     {"say": "samvidhan ko prashna sodha", "tool": "loksewa"},
@@ -204,6 +207,7 @@
     {"say": "12 x 5 + 3", "tool": "calculator"}
   ],
   "withFile": [
+    {"say": "naam Ram Thapa miti 2083-09-14 lekhideu", "file": "photo", "tool": "photo"},
     {"say": "crop gara", "file": "photo", "tool": "photo"},
     {"say": "ali ujyalo gardeu", "file": "photo", "tool": "photo"},
     {"say": "black and white ma badla", "file": "photo", "tool": "photo"},

@@ -2,6 +2,7 @@ import type { EngineAdapter, Paper, PaperQuery, PaperResults } from '@badda/core
 import { merge } from './clean';
 import { crossrefUrl, fromCrossref, isNepal, type Item } from './crossref';
 import { PER_PAGE, fromOpenAlex, openAlexUrl, type Work } from './openalex';
+import { INFO } from '../info';
 
 class Busy extends Error {}
 const PATIENCE = 20_000;
@@ -81,7 +82,7 @@ export async function findPapers(q: PaperQuery, signal?: AbortSignal): Promise<P
 /** Asks open catalogues of research and joins what they say. The only engine that needs the internet every time. */
 export const paperCatalogues: EngineAdapter<'papers'> = {
   slot: 'papers',
-  info: { id: 'catalogues', version: '1', name: 'OpenAlex and Crossref', licence: 'Apache-2.0', downloadBytes: 0 },
+  info: INFO.paperCatalogues,
   supports: () => true,
   load: async () => ({ run: findPapers }),
 };

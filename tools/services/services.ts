@@ -7,6 +7,7 @@
 import type { Localized } from '@badda/core';
 
 export interface Link { label: Localized; url: string }
+export interface Source { name: Localized; url: string; official: boolean }
 export interface Service {
   id: string;
   label: Localized;
@@ -18,11 +19,15 @@ export interface Service {
   provinces?: Link[];
   need?: Localized[];
   fee?: Localized;
+  /** Where the fee was read, when `source` does not say it. */
+  feeSource?: Source;
+  /** Offers the site of each District Administration Office. */
+  districts?: boolean;
   /** What people should know before they go. */
   note?: Localized;
   /** Something Badda can do for it, as a ready sentence. */
   next?: { label: Localized; say: string }[];
-  source: { name: Localized; url: string; official: boolean };
+  source: Source;
   checked: string;
 }
 export const STALE = 180;
@@ -30,6 +35,11 @@ export const STALE = 180;
 const SITE: Localized = { en: 'Official site', ne: 'आधिकारिक साइट' }, APPLY: Localized = { en: 'Apply online', ne: 'अनलाइन फारम' }, DAY = '2026-12-23';
 const NIBEDAN = (say: string) => [{ label: { en: 'Write the nibedan', ne: 'निवेदन लेख' }, say }];
 const NUWAKOT = { name: { en: 'Citizen charter, District Administration Office Nuwakot, 30 Asar 2083', ne: 'नागरिक वडापत्र, जिल्ला प्रशासन कार्यालय नुवाकोट, २०८३ असार ३०' }, url: 'https://daonuwakot.moha.gov.np', official: true };
+
+const FROM_DONIDCR = { name: { en: 'Department of National ID and Civil Registration, questions and answers', ne: 'राष्ट्रिय परिचयपत्र तथा पञ्जीकरण विभाग, प्रश्नोत्तर' }, url: 'https://donidcr.gov.np/pages/about-frequently-asked-questions--registration-5/', official: true };
+const WARD_FORM: Link = { label: { en: 'Fill in the form online', ne: 'अनलाइन फारम भर' }, url: 'https://public.donidcr.gov.np/' };
+const EVENT_FEE: Localized = { en: 'Free within 35 days. After that there is a late fee, set by the municipality.', ne: '३५ दिनभित्र निःशुल्क। त्यसपछि पालिकाले तोकेको विलम्ब शुल्क लाग्छ।' };
+const NOW = '2026-12-29', WARD: Localized = { en: 'Your ward office', ne: 'आफ्नो वडा कार्यालय' };
 
 export const SERVICES: Service[] = [
   {
@@ -41,6 +51,8 @@ export const SERVICES: Service[] = [
       { en: 'Your old passport, if you have had one', ne: 'पुरानो राहदानी (भएमा)' }, { en: 'National identity card, or its number', ne: 'राष्ट्रिय परिचयपत्र, वा त्यसको नम्बर' }, { en: 'Receipt for the fee', ne: 'दस्तुर तिरेको रसिद' },
     ],
     note: { en: 'Under 16, a parent’s citizenship is needed too. Scans must be 300 KB or smaller each: Badda can make them smaller.', ne: '१६ वर्षमुनिकालाई अभिभावकको नागरिकता पनि चाहिन्छ। स्क्यान ३०० KB भन्दा सानो हुनुपर्छ: Badda ले सानो बनाइदिन्छ।' },
+    fee: { en: 'Rs 5,000 for 34 pages at a district office, Rs 2,500 for a child under 10, and double if the old one is lost or damaged. The two-day service at the Department in Kathmandu is Rs 7,000 more.', ne: 'जिल्लाबाट ३४ पृष्ठको रु ५,०००, १० वर्षमुनिकालाई रु २,५००। हराएको वा बिग्रेको भए दोब्बर। काठमाडौँमा विभागको दुई दिने सेवामा थप रु ७,०००।' },
+    feeSource: { name: { en: 'District Administration Office Baitadi, 8 Poush 2083', ne: 'जिल्ला प्रशासन कार्यालय बैतडी, २०८३ पुस ८' }, url: 'https://daobaitadi.moha.gov.np/page/passport-12', official: true }, districts: true,
     next: [{ label: { en: 'Make a scan smaller', ne: 'स्क्यान सानो बनाऊ' }, say: 'photo compress 300 kb' }],
     source: { name: { en: 'Department of Passports', ne: 'राहदानी विभाग' }, url: 'https://nepalpassport.gov.np/en/process/process-23', official: true }, checked: DAY,
   },
@@ -64,6 +76,7 @@ export const SERVICES: Service[] = [
       { en: 'Original citizenship certificate', ne: 'सक्कल नागरिकता' }, { en: 'The printed form (not if your citizenship is from Baisakh 2083 or later)', ne: 'छापिएको फारम (२०८३ वैशाखपछि नागरिकता लिएकालाई चाहिँदैन)' },
       { en: 'Migration certificate, if you have moved since', ne: 'बसाइसराइ प्रमाणपत्र (सरेको भए)' }, { en: 'Marriage registration, if your husband or wife is not on your citizenship', ne: 'विवाह दर्ता (नागरिकतामा पति वा पत्नीको नाम नभए)' },
     ],
+    districts: true,
     note: { en: 'For Nepali citizens aged 16 or older.', ne: '१६ वर्ष पुगेका नेपाली नागरिकका लागि।' },
     source: { name: { en: 'District Administration Office Kaski', ne: 'जिल्ला प्रशासन कार्यालय कास्की' }, url: 'https://daokaski.moha.gov.np/assets/8/faq_nin.pdf/file', official: true }, checked: DAY,
   },
@@ -76,6 +89,8 @@ export const SERVICES: Service[] = [
       { en: 'Your birth registration, original and copy', ne: 'जन्मदर्ता, सक्कल र प्रतिलिपि' }, { en: 'SEE marksheet and character certificate, if passed', ne: 'एसईई उत्तीर्ण भए लब्धाङ्कपत्र र चारित्रिक प्रमाणपत्र' }, { en: 'Two recent passport size photos', ne: 'हालै खिचेको पासपोर्ट साइजको फोटो २ प्रति' },
     ],
     note: { en: 'This is the list of one district, for citizenship by descent through the father. Other offices and cases can ask for other papers.', ne: 'यो एउटा जिल्लाको, बाबुको नाताबाट वंशजको नागरिकताको सूची हो। अरू कार्यालय वा अवस्थामा अरू कागज लाग्न सक्छ।' },
+    fee: { en: 'Free. Some offices ask for a revenue stamp of about Rs 10.', ne: 'निःशुल्क। कतै करिब रु १० को टिकट लाग्छ।' },
+    feeSource: { name: { en: 'District Administration Office Parsa, 2 Mangsir 2083', ne: 'जिल्ला प्रशासन कार्यालय पर्सा, २०८३ मङ्सिर २' }, url: 'https://daoparsa.moha.gov.np/page/sa-va-ma-l-ga-na-thasa-ta-ra', official: true }, districts: true,
     next: NIBEDAN('nagarikta sifaris ko nibedan'), source: NUWAKOT, checked: DAY,
   },
   {
@@ -87,6 +102,8 @@ export const SERVICES: Service[] = [
       { en: 'Migration certificate, if you have moved', ne: 'बसाइसराइ प्रमाणपत्र (सरेको भए)' }, { en: 'For married women: husband’s citizenship and the marriage certificate', ne: 'विवाहित महिलाको हकमा: पतिको नागरिकता र विवाह दर्ता' },
     ],
     note: { en: 'This is the list of one district. Other offices can ask for other papers.', ne: 'यो एउटा जिल्लाको सूची हो। अरू कार्यालयले अरू कागज माग्न सक्छन्।' },
+    fee: { en: 'Free. Some offices ask for a revenue stamp of about Rs 10.', ne: 'निःशुल्क। कतै करिब रु १० को टिकट लाग्छ।' },
+    feeSource: { name: { en: 'District Administration Office Parsa, 2 Mangsir 2083', ne: 'जिल्ला प्रशासन कार्यालय पर्सा, २०८३ मङ्सिर २' }, url: 'https://daoparsa.moha.gov.np/page/sa-va-ma-l-ga-na-thasa-ta-ra', official: true }, districts: true,
     next: NIBEDAN('nagarikta harayo, pratilipi ko nibedan'), source: NUWAKOT, checked: DAY,
   },
   {
@@ -146,6 +163,114 @@ export const SERVICES: Service[] = [
     how: { en: 'Start a registration or a correction online. Ask the Commission whether registration is open at the moment.', ne: 'नयाँ दर्ता वा सच्याउने काम अनलाइन सुरु गर। अहिले दर्ता खुला छ कि छैन, आयोगलाई सोध।' },
     links: [{ label: APPLY, url: 'https://applyvr.election.gov.np/' }, { label: SITE, url: 'https://election.gov.np/' }],
     source: { name: { en: 'ShareSansar on the Commission’s notice, 15 December 2026', ne: 'आयोगको सूचनाबारे ShareSansar, २०८३ मंसिर २९' }, url: 'https://www.sharesansar.com/newsdetail/election-commission-urges-eligible-citizens-to-register-and-update-voter-details-before-election-date-announcement-2026-12-15', official: false }, checked: DAY,
+  },
+  {
+    id: 'birth', label: { en: 'Birth registration', ne: 'जन्म दर्ता' }, office: WARD,
+    how: { en: 'Fill in the form online and keep the token number, or fill it in at the ward. The father or mother goes. If neither can, someone of the family aged 18 or over.', ne: 'अनलाइन फारम भरेर टोकन नम्बर राख, वा वडामै भर। बाबु वा आमा जाने। दुवै नभए परिवारको १८ वर्ष पुगेको मान्छे।' },
+    links: [WARD_FORM], fee: EVENT_FEE,
+    need: [
+      { en: 'Citizenship of the mother or father, copy', ne: 'आमा वा बाबुको नागरिकताको प्रतिलिपि' },
+      { en: 'Citizenship of the person who goes, copy', ne: 'सूचना दिने मान्छेको नागरिकताको प्रतिलिपि' },
+      { en: 'Birth report from the hospital or health post, if born there', ne: 'अस्पताल वा स्वास्थ्य संस्थामा जन्मिएको भए त्यहाँको जन्म प्रतिवेदन' },
+      { en: 'Vaccination card, if born at home', ne: 'घरमा जन्मिएको भए खोप कार्ड' },
+    ],
+    note: { en: 'The parents’ marriage registration is not required for this.', ne: 'बाबुआमाको विवाह दर्ता अनिवार्य छैन।' },
+    source: FROM_DONIDCR, checked: NOW,
+  },
+  {
+    id: 'death', label: { en: 'Death registration', ne: 'मृत्यु दर्ता' }, office: WARD,
+    how: { en: 'Fill in the form online and keep the token number, or fill it in at the ward. A parent, husband, wife, son or daughter goes. Otherwise someone of the family aged 18 or over.', ne: 'अनलाइन फारम भरेर टोकन नम्बर राख, वा वडामै भर। बाबु, आमा, पति, पत्नी, छोरा वा छोरी जाने। नभए परिवारको १८ वर्ष पुगेको मान्छे।' },
+    links: [WARD_FORM], fee: EVENT_FEE,
+    need: [
+      { en: 'Citizenship of the person who died, or another paper that shows who they were', ne: 'मृतकको नागरिकता, नभए परिचय खुल्ने कागज' },
+      { en: 'Citizenship of the person who goes', ne: 'सूचना दिने मान्छेको नागरिकता' },
+      { en: 'Death report from the hospital, if it happened there', ne: 'अस्पतालमा मृत्यु भएको भए त्यहाँको मृत्यु प्रतिवेदन' },
+    ],
+    source: FROM_DONIDCR, checked: NOW,
+  },
+  {
+    id: 'marriage', label: { en: 'Marriage registration', ne: 'विवाह दर्ता' }, office: WARD,
+    how: { en: 'Fill in the form online and keep the token number, or fill it in at the ward. Husband and wife both go.', ne: 'अनलाइन फारम भरेर टोकन नम्बर राख, वा वडामै भर। पति र पत्नी दुवै जानुपर्छ।' },
+    links: [WARD_FORM], fee: EVENT_FEE,
+    need: [
+      { en: 'Citizenship of both, or a paper that shows nationality', ne: 'दुवैको नागरिकता, वा राष्ट्रियता खुल्ने कागज' },
+      { en: 'Two recent auto size photos of each', ne: 'दुवैको हालै खिचेको अटो साइजको फोटो २/२ प्रति' },
+      { en: 'If one is abroad: a power of attorney attested by the Nepali embassy there', ne: 'एक जना विदेशमा भए: त्यहाँको नेपाली दूतावासबाट प्रमाणित वारेसनामा' },
+    ],
+    source: FROM_DONIDCR, checked: NOW,
+  },
+  {
+    id: 'migration', label: { en: 'Migration (basai sarai)', ne: 'बसाइँ सराइ' }, office: WARD,
+    how: { en: 'Register at the ward you leave and take the transfer form to the new ward, which registers you there. All births and marriages in the family must be registered first.', ne: 'छोड्ने वडामा दर्ता गरेर लगत हस्तान्तरण फाराम लेऊ, अनि नयाँ वडामा गएर दर्ता गर। परिवारका सबैको व्यक्तिगत घटना पहिले दर्ता भएको हुनुपर्छ।' },
+    links: [WARD_FORM], fee: EVENT_FEE,
+    need: [
+      { en: 'Leaving: citizenship of the person who goes', ne: 'जाँदा: सूचना दिने मान्छेको नागरिकता' },
+      { en: 'Leaving: citizenship of everyone aged 16 or over, and birth registration of the younger ones', ne: 'जाँदा: १६ वर्ष पुगेका सबैको नागरिकता, र सानाको जन्म दर्ता' },
+      { en: 'Arriving: the original transfer form', ne: 'आउँदा: लगत हस्तान्तरण फारामको सक्कल' },
+      { en: 'Arriving: citizenship of the head of the family or the person who goes', ne: 'आउँदा: घरमुली वा सूचना दिने मान्छेको नागरिकता' },
+    ],
+    source: FROM_DONIDCR, checked: NOW,
+  },
+  {
+    id: 'divorce', label: { en: 'Divorce registration', ne: 'सम्बन्ध विच्छेद दर्ता' }, office: WARD,
+    how: { en: 'After the court has decided, either of the two registers it.', ne: 'अदालतको फैसलापछि दुईमध्ये कुनै एक जनाले दर्ता गराउने।' },
+    links: [WARD_FORM], fee: EVENT_FEE,
+    need: [
+      { en: 'Citizenship of the person who goes', ne: 'सूचना दिने मान्छेको नागरिकता' },
+      { en: 'The court’s decision', ne: 'अदालतको फैसला' },
+      { en: 'If it was abroad: proof attested by the Department of Consular Services', ne: 'विदेशमा भएको भए: कन्सुलर सेवा विभागबाट प्रमाणित कागज' },
+    ],
+    source: FROM_DONIDCR, checked: NOW,
+  },
+  {
+    id: 'electricity', label: { en: 'Electricity meter', ne: 'बिजुलीको मिटर' }, office: { en: 'Nepal Electricity Authority, distribution centre of your area', ne: 'नेपाल विद्युत् प्राधिकरण, आफ्नो क्षेत्रको वितरण केन्द्र' },
+    how: { en: 'Take the filled-in form to the distribution centre before any line is drawn. They check the wiring first, and the first check is free.', ne: 'लाइन तान्नुअघि नै भरेको फारम वितरण केन्द्रमा बुझाऊ। पहिला वायरिङ जाँचिन्छ, पहिलो जाँच निःशुल्क हो।' },
+    links: [{ label: { en: 'Form and rules', ne: 'फारम र नियम' }, url: 'https://nea.org.np/en/pages/new-customer-application-form' }, { label: { en: 'Three-phase: apply online', ne: 'थ्री फेज: अनलाइन फारम' }, url: 'https://crm.nea.org.np/new-connection' }],
+    need: [
+      { en: 'Citizenship certificate', ne: 'नागरिकता' },
+      { en: 'Land ownership certificate (lalpurja)', ne: 'जग्गाधनी प्रमाणपुर्जा (लालपुर्जा)' },
+      { en: 'Building permit certificate', ne: 'घर नक्सा पासको प्रमाणपत्र' },
+      { en: 'Recommendation of the ward', ne: 'वडाको सिफारिस' },
+      { en: 'A photo', ne: 'फोटो' },
+    ],
+    note: { en: 'The meter is given in the name of the legal owner only. The cost depends on the line, and the office tells you.', ne: 'मिटर कानुनी घरधनीको नाममा मात्र दिइन्छ। खर्च लाइनअनुसार फरक पर्छ, कार्यालयले भन्छ।' },
+    next: NIBEDAN('bijuli meter ko nibedan'),
+    source: { name: { en: 'Nepal Electricity Authority', ne: 'नेपाल विद्युत् प्राधिकरण' }, url: 'https://nea.org.np/en/pages/new-customer-application-form', official: true }, checked: NOW,
+  },
+  {
+    id: 'naksa', label: { en: 'Building permit (naksa pass)', ne: 'घर नक्सा पास' }, office: { en: 'Your municipality', ne: 'आफ्नो नगरपालिका वा गाउँपालिका' },
+    how: { en: 'Have the plans drawn by a consultant on the municipality’s list, then apply there. A notice for the neighbours stays up for 15 days, and a technician comes to look at the land.', ne: 'पालिकामा सूचीकृत कन्सल्टेन्टबाट नक्सा बनाएर त्यहीँ निवेदन देऊ। सँधियारका लागि १५ दिने सूचना टाँसिन्छ, र प्राविधिक जग्गा हेर्न आउँछ।' },
+    links: [],
+    need: [
+      { en: 'The municipality’s application booklet', ne: 'पालिकाको निवेदनसहितको पुस्तिका' },
+      { en: 'Two sets of the house plans, by a listed consultant', ne: 'सूचीकृत कन्सल्टेन्टबाट घरको नक्सा २ प्रति' },
+      { en: 'Copies of the lalpurja and citizenship of the land owner', ne: 'जग्गाधनीको लालपुर्जा र नागरिकताको प्रतिलिपि' },
+      { en: 'Blueprint map of the land, one copy', ne: 'जग्गाको ब्लुप्रिन्ट नक्सा १ प्रति' },
+    ],
+    note: { en: 'This is the list of one municipality. Yours can ask for more, such as a tax receipt or a road recommendation, and sets its own fee.', ne: 'यो एउटा नगरपालिकाको सूची हो। तिम्रो पालिकाले कर तिरेको रसिद वा बाटोको सिफारिस जस्ता थप कागज माग्न सक्छ, र दस्तुर आफैँ तोक्छ।' },
+    source: { name: { en: 'Madhya Nepal Municipality, Lamjung', ne: 'मध्यनेपाल नगरपालिका, लमजुङ' }, url: 'https://madhyanepalmun.gov.np/ne/content/%E0%A4%A8%E0%A4%AF%E0%A4%BE%E0%A4%81-%E0%A4%98%E0%A4%B0-%E0%A4%A8%E0%A4%95%E0%A5%8D%E0%A4%B8%E0%A4%BE-%E0%A4%AA%E0%A4%BE%E0%A4%B8-%E0%A4%97%E0%A4%B0%E0%A5%8D%E0%A4%A6%E0%A4%BE-%E0%A4%86%E0%A4%B5%E0%A4%B6%E0%A5%8D%E0%A4%AF%E0%A4%95-%E0%A4%AA%E0%A4%B0%E0%A5%8D%E0%A4%A8%E0%A5%87-%E0%A4%95%E0%A4%BE%E0%A4%97%E0%A4%9C%E0%A4%BE%E0%A4%A4%E0%A4%B9%E0%A4%B0%E0%A5%81-%E0%A4%95%E0%A5%87-%E0%A4%95%E0%A5%87-%E0%A4%B9%E0%A5%81%E0%A4%A8%E0%A5%8D', official: true }, checked: NOW,
+  },
+  {
+    id: 'house-tax', label: { en: 'House and land tax', ne: 'घरजग्गा कर' }, office: { en: 'Your ward office or municipality', ne: 'आफ्नो वडा कार्यालय वा पालिका' },
+    how: { en: 'The first time, the office works out the tax from your papers. After that, take last year’s receipt.', ne: 'पहिलो पटक कागज हेरेर कर निर्धारण हुन्छ। त्यसपछि अघिल्लो वर्षको रसिद लिएर जाऊ।' },
+    links: [],
+    need: [
+      { en: 'Application', ne: 'निवेदन' },
+      { en: 'Copy of the lalpurja', ne: 'जग्गाधनी प्रमाणपुर्जाको प्रतिलिपि' },
+      { en: 'Building permit certificate and a copy of the plan', ne: 'नक्सा पास प्रमाणपत्र र नक्साको प्रतिलिपि' },
+      { en: 'If you bought it: a copy of the deed passed at the land revenue office', ne: 'किनेको भए: मालपोतबाट पारित लिखतको प्रतिलिपि' },
+      { en: 'Receipt for the land tax', ne: 'मालपोत तिरेको रसिद' },
+    ],
+    note: { en: 'This is the list of one city. Each municipality sets its own rates.', ne: 'यो एउटा सहरको सूची हो। दर हरेक पालिकाले आफैँ तोक्छ।' },
+    source: { name: { en: 'Nepalgunj Sub-Metropolitan City', ne: 'नेपालगञ्ज उपमहानगरपालिका' }, url: 'https://nepalgunjmun.gov.np/ne/content/%E0%A4%8F%E0%A4%95%E0%A4%BF%E0%A4%95%E0%A5%83%E0%A4%A4-%E0%A4%B8%E0%A4%AE%E0%A5%8D%E0%A4%AA%E0%A4%A4%E0%A5%8D%E0%A4%A4%E0%A4%BF%E0%A4%95%E0%A4%B0-%E0%A4%98%E0%A4%B0-%E0%A4%9C%E0%A4%97%E0%A5%8D%E0%A4%97%E0%A4%BE-%E0%A4%95%E0%A4%B0-%E0%A4%A4%E0%A4%BF%E0%A4%B0%E0%A5%8D%E0%A4%A8%E0%A4%95%E0%A4%BE-%E0%A4%B2%E0%A4%BE%E0%A4%97%E0%A4%BF-%E0%A4%9A%E0%A4%BE%E0%A4%B9%E0%A4%BF%E0%A4%A8%E0%A5%87-%E0%A4%95%E0%A4%BE%E0%A4%97%E0%A4%9C%E0%A4%BE%E0%A4%A4-%E0%A4%95%E0%A5%87-%E0%A4%95%E0%A5%87-%E0%A4%B9%E0%A5%81%E0%A4%A8%E0%A5%8D', official: true }, checked: NOW,
+  },
+  {
+    id: 'dao', label: { en: 'District Administration Office', ne: 'जिल्ला प्रशासन कार्यालय' }, office: { en: 'The Chief District Officer’s office, one in each of the 77 districts', ne: 'प्रमुख जिल्ला अधिकारीको कार्यालय, ७७ जिल्लामै' },
+    how: { en: 'Citizenship, passports and the national identity card go through it. Choose your district for its own site, with the citizen charter and phone numbers.', ne: 'नागरिकता, राहदानी र राष्ट्रिय परिचयपत्र यहीँबाट हुन्छ। जिल्ला छानेर त्यहाँको साइट खोल: नागरिक वडापत्र र फोन नम्बर त्यहीँ छ।' },
+    links: [],
+    note: { en: 'Papers differ a little from one office to another. The charter on its own site decides.', ne: 'कार्यालयपिच्छे कागज अलि फरक हुन्छ। त्यहीँको वडापत्र हेर।' },
+    districts: true,
+    source: { name: { en: 'Ministry of Home Affairs, offices', ne: 'गृह मन्त्रालय, कार्यालयहरू' }, url: 'https://www.moha.gov.np/offices', official: true }, checked: NOW,
   },
   {
     id: 'ward', label: { en: 'Ward office papers', ne: 'वडा कार्यालयका सिफारिस' }, office: { en: 'Your own ward office', ne: 'आफ्नै वडा कार्यालय' },

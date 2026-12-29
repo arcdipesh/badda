@@ -7,11 +7,24 @@
     <meta name="description" content="Handy tools for Nepal that work offline: photos, land units and more. Ask in English or Nepali." />
     <meta name="theme-color" content="#f3f4f6" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#1d2026" media="(prefers-color-scheme: dark)" />
+    <!-- Language and dark mode, before anything is drawn. Its fingerprint is in public/_headers; tests/start.test.ts compares them. -->
+    <script>(function(r){function g(k){try{return localStorage.getItem('badda.'+k)}catch(e){}}var t=g('theme');r.lang=/^ne/.test(g('lang')||navigator.language)?'ne':'en';if(t=='light'||t=='dark')r.dataset.theme=t;if(location.hash.length>2)r.dataset.at='page'})(document.documentElement)</script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   </head>
   <body>
-    <div id="app"></div>
+    <!-- The home page as it will look, shown until the app has arrived. e2e/start.spec.ts checks that nothing jumps. -->
+    <div id="app"><div class="shell start" aria-hidden="true"><main><div class="home">
+      <div class="top"><span class="strip"></span><span class="switch"></span><span class="switch"></span></div>
+      <header class="hello"><!--mascot-->
+        <h1><span class="en">Namaste! How can I help?</span><span class="ne">नमस्ते! के गरिदिऊँ?</span></h1>
+        <div class="box"><form><span class="ghost"></span><b></b></form>
+          <p class="takes"><span class="en">Photos, PDF, Excel, CSV or text. Add, drop or paste them.</span><span class="ne">फोटो, PDF, Excel, CSV वा टेक्स्ट। यहाँ थप, तान वा पेस्ट गर।</span></p>
+          <div class="chips en"><button><i></i>Under 200 KB</button><button><i></i>Remove background</button><button><i></i>Clean up as a scan</button><button><i></i>Make a PDF</button><button>bida ko nibedan</button><button>mind map banau</button></div><div class="chips ne"><button><i></i>२०० KB भित्र</button><button><i></i>ब्याकग्राउन्ड हटाऊ</button><button><i></i>स्क्यान बनाऊ</button><button><i></i>PDF बनाऊ</button><button>bida ko nibedan</button><button>mind map banau</button></div>
+        </div>
+      </header>
+      <div class="all"><p></p></div>
+    </div></main><nav class="tabs"></nav></div></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

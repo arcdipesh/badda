@@ -1,4 +1,5 @@
 import type { ArithmeticAnswer, EngineAdapter } from '@badda/core';
+import { INFO } from '../info';
 
 type Reason = Extract<ArithmeticAnswer, { ok: false }>['reason'];
 class Stop extends Error {
@@ -140,7 +141,7 @@ function present(a: Num): ArithmeticAnswer {
 /** Badda's own calculator. Works in whole-number fractions, so nothing is lost to rounding on the way. */
 export const exactArithmetic: EngineAdapter<'arithmetic'> = {
   slot: 'arithmetic',
-  info: { id: 'exact', version: '1', name: 'Exact fractions', licence: 'Apache-2.0', downloadBytes: 0 },
+  info: INFO.exactArithmetic,
   supports: () => true,
   load: async () => ({
     async run({ expression }) {

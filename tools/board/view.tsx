@@ -1,6 +1,6 @@
 import { useComputed, useSignal } from '@preact/signals';
 import { useEffect, useLayoutEffect, useRef } from 'preact/hooks';
-import { fileKind, openPhoto, type ToolViewProps } from '@badda/core';
+import { fileKind, openPhoto, openTable, type ToolViewProps } from '@badda/core';
 import { AddIcon, CloseIcon, ColourIcon, ConnectIcon, DeleteIcon, DownloadIcon, EditIcon, OutlineIcon, RedoIcon, ShapeIcon, TurnRoundIcon, UndoIcon, WholeIcon } from '@badda/ui';
 import { act, bare, cells, fromList, fromTable, laid, sentences, type Outcome } from './act';
 import { read } from './ask';
@@ -153,7 +153,9 @@ export function View({ slots, opened, made, hear, ctx, lang, say }: ToolViewProp
         } catch { say('photo-failed'); }
       } else if (kind === 'table' || kind === 'text') {
         fresh(platform);
-        const content = await file.text(), table = kind === 'table' ? fromTable(board.value!, cells(content), name) : { board: fromList(board.value!, content, name), left: 0 };
+        const read = await openTable(file);
+        if (typeof read === 'string') { say('files-unknown'); continue; }
+        const content = read[0]!.text, table = kind === 'table' ? fromTable(board.value!, cells(content), name) : { board: fromList(board.value!, content, name), left: 0 };
         extra.value = table.left ? TEXT.more[lang].replace('{count}', String(table.left)) : '';
         show({ board: table.board, say: table.board.things.length ? 'board-made' : 'board-empty', values: { count: String(table.board.things.length) }, look: 'all', picked: [] });
       }

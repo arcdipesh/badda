@@ -1,4 +1,5 @@
 import type { EngineAdapter } from '@badda/core';
+import { INFO } from '../info';
 
 /** A small, repeatable source of chance (mulberry32): the same seed deals the same guesses on every phone. */
 export function dice(seed: number): () => number {
@@ -17,7 +18,7 @@ export function dice(seed: number): () => number {
  */
 export const sampling: EngineAdapter<'card-ai'> = {
   slot: 'card-ai',
-  info: { id: 'sampling', version: '1', name: 'Card guesser', licence: 'Apache-2.0', downloadBytes: 0 },
+  info: INFO.sampling,
   supports: () => true,
   load: async () => ({
     async run({ rules, state, tries, seed }, signal) {

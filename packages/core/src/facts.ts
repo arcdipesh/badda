@@ -1,5 +1,6 @@
 import type { FileFacts, QuickAction, ToolManifest } from './contracts';
 import { fileKind } from './photo';
+import { isExcel, openTable } from './table-file';
 
 const LOOK = 320;
 /**
@@ -34,6 +35,10 @@ export async function lookAt(files: File[], after?: string): Promise<FileFacts |
   const facts = outside(files, after), file = files[0]!;
   if (!facts) return null;
   try {
+    if (isExcel(file.name)) {
+      const read = file.size < 5_000_000 ? await openTable(file) : 'unread';
+      return typeof read === 'string' ? facts : { ...facts, text: read[0]!.text.slice(0, 4000) };
+    }
     if (facts.kind === 'text' || facts.kind === 'table') return { ...facts, text: await file.slice(0, 4000).text() };
     if (facts.kind !== 'photo') return facts;
     const photo = await createImageBitmap(file), { width, height } = photo, scale = Math.min(1, LOOK / Math.max(width, height)), canvas = document.createElement('canvas');

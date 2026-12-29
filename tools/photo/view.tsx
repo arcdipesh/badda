@@ -1,7 +1,8 @@
 import { useSignal } from '@preact/signals';
 import { useEffect, useLayoutEffect, useRef } from 'preact/hooks';
-import { PHOTO_TYPES, openPhoto, type ImageFormat, type Localized, type Slots, type ToolViewProps } from '@badda/core';
-import { AutoIcon, BeforeIcon, CropIcon, DownloadIcon, FlipIcon, LightIcon, PhotoIcon, RedoIcon, ResetIcon, ResizeIcon, RotateIcon, ShareIcon, UndoIcon } from '@badda/ui';
+import { PHOTO_TYPES, adToBs, openPhoto, type ImageFormat, type Localized, type Slots, type ToolViewProps } from '@badda/core';
+import { AutoIcon, BeforeIcon, CropIcon, DownloadIcon, FlipIcon, LightIcon, NameIcon, PhotoIcon, RedoIcon, ResetIcon, ResizeIcon, RotateIcon, ShareIcon, UndoIcon } from '@badda/ui';
+import { BLANK, linesOf, write, type Caption } from './caption';
 import { DIALS, NONE, WHOLE, adjust, flip, improve, shaped, turn, turned, untouched, type Edit } from './edit';
 import { Frame } from './frame';
 import { PASSPORT, readBack, readLook } from './read';
@@ -11,6 +12,15 @@ const TEXT = {
   look: { en: 'Light', ne: 'उज्यालो' },
   crop: { en: 'Crop', ne: 'काट' },
   size: { en: 'Size', ne: 'साइज' },
+  name: { en: 'Name', ne: 'नाम' },
+  who: { en: 'Name on the photo', ne: 'फोटोमा लेख्ने नाम' },
+  when: { en: 'Date on the photo', ne: 'फोटोमा लेख्ने मिति' },
+  bs: { en: 'Today, BS', ne: 'आज, वि.सं.' },
+  ad: { en: 'Today, AD', ne: 'आज, ई.सं.' },
+  strip: { en: 'White strip', ne: 'सेतो पट्टी' },
+  over: { en: 'On the photo', ne: 'फोटोमाथि' },
+  letters: { en: 'Letter size', ne: 'अक्षरको साइज' },
+  check: { en: 'Write them the way the form asks. The strip covers the bottom of the photo.', ne: 'फाराममा मागेजस्तै लेख। पट्टीले फोटोको तलको भाग ढाक्छ।' },
   parts: { en: 'What to change', ne: 'के मिलाउने' },
   auto: { en: 'Improve it', ne: 'राम्रो बनाऊ' },
   grey: { en: 'Black and white', ne: 'कालो र सेतो' },
@@ -56,7 +66,7 @@ const SHAPES: [label: Localized, ratio: number | null][] = [
 /** Long side of the copy on the screen. The saved photo is made from the original. */
 const PREVIEW = 1100;
 
-type Part = 'look' | 'crop' | 'size';
+type Part = 'look' | 'crop' | 'size' | 'name';
 /** All of it goes back with one undo. */
 interface State { edit: Edit; limit: string; width: string; height: string; format: ImageFormat }
 
@@ -71,6 +81,11 @@ const read = (text: string, min: number, max: number) => {
 /** 200 KB is what most forms ask for. "Make this smaller" about a photo that is already under it means a step further down. */
 const smaller = (file?: File) => [200, 100, 50, 20, 10].find((kb) => !file || file.size > kb * 1024 * 1.2) ?? 5;
 const formatOf = (file?: File) => (file && file.type in FORMATS ? (file.type as ImageFormat) : 'image/jpeg');
+/** Numbers only, as forms write them: 2083-09-14. */
+function today(calendar: 'bs' | 'ad'): string {
+  const now = new Date(), ad = { year: now.getFullYear(), month: now.getMonth() + 1, day: now.getDate() }, { year, month, day } = calendar === 'ad' ? ad : adToBs(ad)!;
+  return [year, month, day].map((n) => String(n).padStart(2, '0')).join('-');
+}
 const same = (a: State, b: State) => JSON.stringify(a) === JSON.stringify(b);
 
 export function View({ slots, opened, made, hear, ctx, lang, say }: ToolViewProps) {
@@ -96,6 +111,15 @@ export function View({ slots, opened, made, hear, ctx, lang, say }: ToolViewProp
   const first = useRef(true), turnOf = useRef(0);
 
   const { edit, format } = now.value;
+  /** Letters are drawn on the canvas, so their font has to be here first. */
+  const font = useSignal(''), captioned = linesOf(edit.caption).join('\n');
+  useEffect(() => {
+    if (!captioned) return;
+    const family = getComputedStyle(document.body).fontFamily;
+    let gone = false;
+    void document.fonts.load(`600 40px ${family}`, captioned).catch(() => []).then(() => { if (!gone) font.value = family; });
+    return () => { gone = true; };
+  }, [captioned]);
   const kb = read(now.value.limit, 5, 100_000), w = read(now.value.width, 1, 8000), h = read(now.value.height, 1, 8000);
   const ok = ![kb, w, h].some(Number.isNaN);
 
@@ -144,6 +168,11 @@ export function View({ slots, opened, made, hear, ctx, lang, say }: ToolViewProp
   }
   /** What was asked for in words, on top of what is there. */
   function apply(asked: Slots) {
+    if (asked.write) {
+      const old = now.value.edit.caption ?? BLANK, day = asked.date === 'bs' || asked.date === 'ad' ? today(asked.date) : asked.date;
+      change({ edit: { ...now.value.edit, caption: { ...old, name: String(asked.name ?? old.name), date: String(day ?? old.date) } } });
+      part.value = 'name';
+    }
     if (asked.turn) turnBy(Number(asked.turn));
     if (asked.flip) change({ edit: flip(now.value.edit, asked.flip === 'over') });
     const next = { ...now.value.edit };
@@ -177,14 +206,17 @@ export function View({ slots, opened, made, hear, ctx, lang, say }: ToolViewProp
     const image = new ImageData(new Uint8ClampedArray(copy.data), copy.width, copy.height);
     if (!before.value) adjust(image.data, image.width, image.height, edit);
     [canvas.width, canvas.height] = [image.width, image.height];
-    canvas.getContext('2d')!.putImageData(image, 0, 0);
-  }, [photo.value, edit, cropping, before.value]);
+    const pen = canvas.getContext('2d')!;
+    pen.putImageData(image, 0, 0);
+    if (edit.caption && font.value && !cropping) write(pen, image, edit.caption, font.value);
+  }, [photo.value, edit, cropping, before.value, font.value]);
 
   /* ---- making it ---- */
 
   useEffect(() => {
     job.current.abort();
-    if (!photo.value || !ok) return;
+    // The letters are on their way.
+    if (!photo.value || !ok || (captioned && !font.value)) return;
     const { signal } = (job.current = new AbortController()), { file, bitmap } = photo.value;
     busy.value = true;
     // A slider moves many times a second. The file is made when it rests.
@@ -192,7 +224,7 @@ export function View({ slots, opened, made, hear, ctx, lang, say }: ToolViewProp
       try {
         // Nothing to change: the same file, not a copy that lost some quality.
         const asIs = untouched(edit) && !w && !h && file.type === format && !(kb && file.size > kb * 1024);
-        const info = asIs ? null : await processPhoto(bitmap, { format, maxBytes: kb && kb * 1024, width: w, height: h, edit }, ctx.engines, signal);
+        const info = asIs ? null : await processPhoto(bitmap, { format, maxBytes: kb && kb * 1024, width: w, height: h, edit, font: font.value }, ctx.engines, signal);
         if (signal.aborted) return;
         const name = `${file.name.replace(/(-badda)*\.[^.]+$/, '')}-badda.${FORMATS[format][1]}`;
         const result = info ? new File([info.value], name, { type: format }) : file;
@@ -202,7 +234,7 @@ export function View({ slots, opened, made, hear, ctx, lang, say }: ToolViewProp
         if (tell.current) {
           const free = part.value === 'crop' && !kb && !w && (edit.crop === WHOLE || !info);
           // Smaller is only news when it was asked for.
-          say(free ? 'photo-crop' : !info ? (kb ? 'photo-small' : 'photo-open') : kb && result.size < file.size ? 'photo-done' : 'photo-ready', { from: show(file.size), to: show(result.size) });
+          say(free ? 'photo-crop' : part.value === 'name' && !edit.caption?.name ? 'photo-name' : !info ? (kb ? 'photo-small' : 'photo-open') : kb && result.size < file.size ? 'photo-done' : 'photo-ready', { from: show(file.size), to: show(result.size) });
         }
         tell.current = false;
       } catch (error) {
@@ -216,7 +248,7 @@ export function View({ slots, opened, made, hear, ctx, lang, say }: ToolViewProp
       }
     }, tell.current ? 0 : 300);
     return () => { clearTimeout(wait); job.current.abort(); };
-  }, [photo.value, now.value]);
+  }, [photo.value, now.value, captioned ? font.value : '']);
 
   async function take(file: File) {
     const mine = ++turnOf.current;
@@ -255,11 +287,11 @@ export function View({ slots, opened, made, hear, ctx, lang, say }: ToolViewProp
     if (back === 'undo') { if (past.value.length) { tell.current = true; go(past, later); } return true; }
     if (back === 'reset') { tell.current = true; reset(); return true; }
     // Sizes and formats are a new request, about this result.
-    if (!Object.keys(asked).length || /\d\s*[x×*]\s*\d|\b[km]b\b|केबी|jpe?g|png|webp|passport|पासपोर्ट/i.test(raw)) return false;
+    if (!Object.keys(asked).length || !asked.write && /\d\s*[x×*]\s*\d|\b[km]b\b|केबी|jpe?g|png|webp|passport|पासपोर्ट/i.test(raw)) return false;
     tell.current = true;
     const old = now.value;
     apply(asked);
-    if (old === now.value || same(old, now.value)) { tell.current = false; say(asked.crop ? 'photo-crop' : 'photo-open'); }
+    if (old === now.value || same(old, now.value)) { tell.current = false; say(asked.crop ? 'photo-crop' : asked.write ? 'photo-name' : 'photo-open'); }
     return true;
   };
   function reset() {
@@ -318,6 +350,7 @@ export function View({ slots, opened, made, hear, ctx, lang, say }: ToolViewProp
     );
   }
   const result = done.value, onScreen = cropping ? frame() : w && h ? { width: w, height: h } : keptSize(photo.value.bitmap, edit), aspect = onScreen.width / onScreen.height;
+  const caption = edit.caption ?? BLANK, captionTo = (next: Partial<Caption>, keep = true) => change({ edit: { ...now.value.edit, caption: { ...(now.value.edit.caption ?? BLANK), ...next } } }, keep);
   const passport = w === PASSPORT.width && h === PASSPORT.height, shape = w && h ? w / h : ratio.value;
   const tool = (key: keyof typeof TEXT, Icon: typeof UndoIcon, run: () => void, off = false, pressed?: boolean) => (
     <button type="button" aria-label={t(key)} title={t(key)} disabled={off} aria-pressed={pressed} onClick={run}><Icon size={22} /></button>
@@ -349,7 +382,7 @@ export function View({ slots, opened, made, hear, ctx, lang, say }: ToolViewProp
       </div>
       <div class="panel">
         <div class="pair" role="group" aria-label={t('parts')}>
-          {([['look', LightIcon], ['crop', CropIcon], ['size', ResizeIcon]] as const).map(([p, Icon]) => <button key={p} type="button" aria-pressed={part.value === p} onClick={() => (part.value = p)}><Icon size={20} /> {t(p)}</button>)}
+          {([['look', LightIcon], ['crop', CropIcon], ['size', ResizeIcon], ['name', NameIcon]] as const).map(([p, Icon]) => <button key={p} type="button" aria-pressed={part.value === p} onClick={() => (part.value = p)}><Icon size={20} /> {t(p)}</button>)}
         </div>
         {part.value === 'look' && (
           <>
@@ -370,6 +403,20 @@ export function View({ slots, opened, made, hear, ctx, lang, say }: ToolViewProp
           </>
         )}
         {part.value === 'size' && sizePart}
+        {part.value === 'name' && (
+          <>
+            {(['name', 'date'] as const).map((key) => (
+              <label class="field" key={key}>
+                <span>{t(key === 'name' ? 'who' : 'when')}</span>
+                <input type="text" autocomplete="off" maxLength={60} value={caption[key]} onInput={(e) => captionTo({ [key]: e.currentTarget.value }, false)} onChange={settle} />
+              </label>
+            ))}
+            <div class="shapes">{(['bs', 'ad'] as const).map((c) => <button key={c} type="button" onClick={() => captionTo({ date: today(c) })}>{t(c)}</button>)}</div>
+            <div class="shapes" role="group">{([false, true]).map((over) => <button key={String(over)} type="button" aria-pressed={caption.over === over} onClick={() => captionTo({ over })}>{t(over ? 'over' : 'strip')}</button>)}</div>
+            {slider('letters', caption.size, 50, 200, (size) => ({ ...now.value.edit, caption: { ...caption, size } }))}
+            <p class="note">{t('check')}</p>
+          </>
+        )}
         <div class="actions">
           <button class="main" disabled={busy.value || !result} onClick={() => ctx.platform.files.save(result!.file)}><DownloadIcon />{t('save')}</button>
           {ctx.platform.share && <button disabled={busy.value || !result} onClick={() => ctx.platform.share!([result!.file])}><ShareIcon />{t('share')}</button>}

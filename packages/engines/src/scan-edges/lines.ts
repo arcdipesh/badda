@@ -1,4 +1,5 @@
 import type { Corner, EngineAdapter } from '@badda/core';
+import { INFO } from '../info';
 
 /** Long side of the small copy the search runs on. */
 const SIDE = 360;
@@ -230,7 +231,7 @@ export function findPage(image: ImageData): { corners: Corner[]; confidence: num
 /** Badda's own page finder: long straight lines, joined into the best four-sided shape. */
 export const lineScanEdges: EngineAdapter<'scan-edges'> = {
   slot: 'scan-edges',
-  info: { id: 'lines', version: '1', name: 'Badda edges', licence: 'Apache-2.0', downloadBytes: 0 },
+  info: INFO.lineScanEdges,
   supports: () => true,
   load: async () => ({ run: async ({ image }) => findPage(image) }),
 };

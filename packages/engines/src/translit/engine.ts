@@ -3,6 +3,7 @@ import { inContext } from './context';
 import { OWN, verbForms } from './forms';
 import { guess, read, type Found } from './search';
 import { WordList } from './words';
+import { INFO } from '../info';
 
 /** Six spellings are plenty to choose from on a phone. */
 const SHOWN = 6;
@@ -68,7 +69,7 @@ export function createTransliterator(words: string, chat: string): Transliterato
 /** Finds real Nepali words that a romanized word can be, and puts the common ones first. */
 export const wordListTranslit: EngineAdapter<'translit'> = {
   slot: 'translit',
-  info: { id: 'word-list', version: '1.0.0', name: 'Badda word list', licence: 'Apache-2.0, with a CC BY-SA 4.0 word list', downloadBytes: 390_000 },
+  info: INFO.wordListTranslit,
   supports: () => true,
   load: async () => {
     const file = async (name: string) => {

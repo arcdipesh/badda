@@ -1,8 +1,9 @@
 import { useSignal } from '@preact/signals';
 import { useEffect } from 'preact/hooks';
-import type { Localized, ToolViewProps } from '@badda/core';
+import type { Lang, Localized, ToolViewProps } from '@badda/core';
 import { OpenPageIcon } from '@badda/ui';
 import { asksAddress, checkAddress, topic } from './read';
+import { DISTRICTS, districtIn } from './districts';
 import { SERVICES, STALE, age, type Link, type Service } from './services';
 import './services.css';
 
@@ -11,6 +12,10 @@ const TEXT = {
   other: { en: 'Other services', ne: 'अरू सेवा' },
   province: { en: 'Choose your province', ne: 'आफ्नो प्रदेश छान' },
   need: { en: 'Take with you', ne: 'लैजाने कागज' },
+  fee: { en: 'Fee', ne: 'दस्तुर' },
+  district: { en: 'Choose your district', ne: 'आफ्नो जिल्ला छान' },
+  dao: { en: 'District Administration Office', ne: 'जिल्ला प्रशासन कार्यालय' },
+  state: { en: 'This is the site of the Nepal Electricity Authority, which the state owns. Its name does not end in .gov.np, but Badda knows it.', ne: 'यो सरकारी स्वामित्वको नेपाल विद्युत् प्राधिकरणको साइट हो। नाम .gov.np मा नटुङ्गिए पनि Badda ले चिन्छ।' },
   ask: { en: 'Badda has found no list of papers on a government page. Ask the office before you go.', ne: 'सरकारी पृष्ठमा कागजातको सूची भेटिएन। जानुअघि कार्यालयमै सोध।' },
   from: { en: 'From', ne: 'स्रोत' },
   checked: { en: 'compared on', ne: 'मिलाएको मिति' },
@@ -34,9 +39,9 @@ export function View({ slots, ask, lang, say }: ToolViewProps) {
   return (
     <>
       {link && !service && (
-        <section class="service"><h2>{link.host}</h2><p class={link.official ? undefined : 'careful'}>{t(link.official ? TEXT.yes : TEXT.no)}</p><p class="quiet">{t(TEXT.end)}</p></section>
+        <section class="service"><h2>{link.host}</h2><p class={link.official ? undefined : 'careful'}>{t(link.state ? TEXT.state : link.official ? TEXT.yes : TEXT.no)}</p><p class="quiet">{t(TEXT.end)}</p></section>
       )}
-      {service && <Card s={service} t={t} ask={ask} />}
+      {service && <Card key={service.id} s={service} t={t} ask={ask} lang={lang} asked={asked} />}
       <h2>{t(service || link ? TEXT.other : TEXT.all)}</h2>
       <div class="chips">{SERVICES.filter((s) => s !== service).map((s) => <button key={s.id} type="button" onClick={() => choose(s.id)}>{t(s.label)}</button>)}</div>
       <p class="note">{t(TEXT.mine)}</p>
@@ -47,7 +52,22 @@ export function View({ slots, ask, lang, say }: ToolViewProps) {
 function Go({ links, t }: { links: Link[]; t: (text: Localized) => string }) {
   return <div class={links.length > 3 ? 'go many' : 'go'}>{links.map((l) => <a key={l.url} href={l.url} target="_blank" rel="noopener noreferrer"><b>{t(l.label)}</b><small>{host(l.url)}</small><OpenPageIcon size={20} aria-hidden="true" /></a>)}</div>;
 }
-function Card({ s, t, ask }: { s: Service; t: (text: Localized) => string; ask?: (raw: string) => void }) {
+/** Seventy-seven offices are too many for buttons. */
+function Districts({ asked, lang, t }: { asked: string; lang: Lang; t: (text: Localized) => string }) {
+  const url = useSignal(districtIn(asked)?.url ?? ''), chosen = DISTRICTS.find((d) => d.url === url.value);
+  return (
+    <>
+      <label class="field"><span>{t(TEXT.district)}</span>
+        <select value={url.value} onChange={(e) => (url.value = e.currentTarget.value)}>
+          <option value="">…</option>
+          {[...DISTRICTS].sort((a, b) => a.name[lang].localeCompare(b.name[lang], lang)).map((d) => <option key={d.url} value={d.url}>{t(d.name)}</option>)}
+        </select>
+      </label>
+      {chosen && <Go links={[{ label: { en: `${TEXT.dao.en}, ${chosen.name.en}`, ne: `${TEXT.dao.ne}, ${chosen.name.ne}` }, url: chosen.url }]} t={t} />}
+    </>
+  );
+}
+function Card({ s, t, ask, lang, asked }: { s: Service; t: (text: Localized) => string; ask?: (raw: string) => void; lang: Lang; asked: string }) {
   return (
     <article class="service" aria-label={t(s.label)}>
       <h2>{t(s.label)}</h2>
@@ -56,7 +76,9 @@ function Card({ s, t, ask }: { s: Service; t: (text: Localized) => string; ask?:
       <p>{t(s.how)}</p>
       {s.provinces && <><h3>{t(TEXT.province)}</h3><Go links={s.provinces} t={t} /></>}
       {s.links.length > 0 && <Go links={s.links} t={t} />}
-      {s.need ? <><h3>{t(TEXT.need)}</h3><ul>{s.need.map((n) => <li key={n.en}>{t(n)}</li>)}</ul></> : <p class="quiet">{t(TEXT.ask)}</p>}
+      {s.districts && <Districts asked={asked} lang={lang} t={t} />}
+      {s.need ? <><h3>{t(TEXT.need)}</h3><ul>{s.need.map((n) => <li key={n.en}>{t(n)}</li>)}</ul></> : s.id !== 'dao' && <p class="quiet">{t(TEXT.ask)}</p>}
+      {s.fee && <><h3>{t(TEXT.fee)}</h3><p>{t(s.fee)}{s.feeSource && <> <a href={s.feeSource.url} target="_blank" rel="noopener noreferrer">{t(s.feeSource.name)}</a></>}</p></>}
       {s.note && <p class={s.id === 'police' ? 'careful' : undefined}>{t(s.note)}</p>}
       {ask && s.next && <div class="actions">{s.next.map((n) => <button key={n.say} type="button" onClick={() => ask(n.say)}>{t(n.label)}</button>)}</div>}
       <p class="from">{t(TEXT.from)}: <a href={s.source.url} target="_blank" rel="noopener noreferrer">{t(s.source.name)}</a>, {t(TEXT.checked)} {s.checked}.{!s.source.official && ` ${t(TEXT.news)}`}</p>

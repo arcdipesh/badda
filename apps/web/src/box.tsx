@@ -8,7 +8,7 @@ import { T } from './strings';
 
 const t = (text: Localized) => text[app.lang.value];
 /** What the file picker offers: every kind that some tool here can open. */
-const ACCEPT: Record<FileKind, string> = { photo: 'image/*,.heic,.heif', pdf: '.pdf,application/pdf', table: '.csv,.tsv', text: '.txt', office: '.docx,.xlsx,.pptx' };
+const ACCEPT: Record<FileKind, string> = { photo: 'image/*,.heic,.heif', pdf: '.pdf,application/pdf', table: '.csv,.tsv,.xlsx,.xls', text: '.txt', office: '.docx,.pptx' };
 const accept = [...new Set(app.tools.flatMap((tool) => tool.opens ?? []))].map((kind) => ACCEPT[kind]).join();
 const size = (bytes: number) => (bytes < 1024 * 1024 ? `${Math.max(1, Math.round(bytes / 1024))}\u00a0KB` : `${(bytes / 1024 / 1024).toFixed(1)}\u00a0MB`);
 

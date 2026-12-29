@@ -16,6 +16,7 @@ export const manifest: ToolManifest = {
   ],
   examples: ['photo ma k lekheko chha', 'photo bata text nikala', 'photo ko akshar copy gara', 'qr code scan', 'ocr nepali', 'read text from image', 'yo qr ma k chha', 'फोटोबाट अक्षर निकाल'],
   engines: ['ocr', 'qr', 'heic'],
+  claims: ({ raw }) => (/\bqr\b|क्यूआर/i.test(raw) && /\b(bana\p{L}*|make|create|generate|generator|new)\b|बना/iu.test(raw) ? -1 : 0),
   readSlots: ({ tokens }) => ({ languages: tokens.includes('english') ? 'eng' : undefined }),
   load: async () => import('./view'),
 };

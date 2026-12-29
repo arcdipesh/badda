@@ -42,7 +42,7 @@ export const T = {
   hintFile: { en: 'What shall I do with it?', ne: 'यसलाई के गरौँ?' },
   hintNext: { en: 'What next?', ne: 'अब के गरौँ?' },
   next: { en: 'Next request', ne: 'अर्को अनुरोध' },
-  takes: { en: 'Photos, PDF, CSV or text. Add, drop or paste them here.', ne: 'फोटो, PDF, CSV वा टेक्स्ट। यहाँ थप, तान वा पेस्ट गर।' },
+  takes: { en: 'Photos, PDF, Excel, CSV or text. Add, drop or paste them.', ne: 'फोटो, PDF, Excel, CSV वा टेक्स्ट। यहाँ थप, तान वा पेस्ट गर।' },
   drop: { en: 'Drop it anywhere', ne: 'जहाँ छोडे पनि हुन्छ' },
   tryThis: { en: 'Try one of these', ne: 'यी चलाएर हेर' },
   allTools: { en: 'All tools', ne: 'सबै साधन' },

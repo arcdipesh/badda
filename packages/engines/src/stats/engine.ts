@@ -3,6 +3,7 @@ import { cut, flat, mean, pearson, rToP, ranks, shapiro, sorted, squares, sum, t
 import { logistic, repeated, twoWay } from './design';
 import { regress } from './regress';
 import { chiAbove, fAbove, height, lnGamma, normalAbove, parts, quantile, tBoth, whole } from './special';
+import { INFO } from '../info';
 
 const fail = (reason: Extract<StatsAnswer, { ok: false }>['reason']): StatsAnswer => ({ ok: false, reason });
 const normal = (x: number[], of?: number): StatsCheck[] => {
@@ -263,7 +264,7 @@ export function analyse(task: StatsTask): StatsAnswer {
 /** Badda's own classic statistics, checked number by number against SciPy and statsmodels. */
 export const classicStats: EngineAdapter<'stats'> = {
   slot: 'stats',
-  info: { id: 'classic', version: '1', name: 'Badda statistics', licence: 'Apache-2.0', downloadBytes: 0 },
+  info: INFO.classicStats,
   supports: () => true,
   load: async () => ({ run: async (task) => analyse(task) }),
 };

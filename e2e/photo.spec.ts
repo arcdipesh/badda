@@ -87,6 +87,33 @@ test('sliders change the photo, and one move is one undo', async ({ page }) => {
   await expect(page.getByRole('button', { name: 'Undo' })).toBeDisabled();
 });
 
+test('the name and the date go on the photo, and stay the size that was asked for', async ({ page }) => {
+  await open(page, 'photo ma naam Ram Thapa ra miti 2083-09-14 lekhideu');
+  await expect(page.getByLabel('Name on the photo')).toHaveValue('Ram Thapa');
+  await expect(page.getByLabel('Date on the photo')).toHaveValue('2083-09-14');
+  /** Is the strip there, and has it letters? */
+  const strip = () => page.locator('.photo img').evaluate(async (img: HTMLImageElement) => {
+    await img.decode();
+    const canvas = document.createElement('canvas');
+    [canvas.width, canvas.height] = [img.naturalWidth, img.naturalHeight];
+    const c = canvas.getContext('2d')!;
+    c.drawImage(img, 0, 0);
+    const { data } = c.getImageData(0, canvas.height - 40, canvas.width, 38);
+    let white = 0, black = 0;
+    for (let i = 0; i < data.length; i += 4) { if (data[i]! > 240 && data[i + 2]! > 240) white++; if (data[i]! < 60 && data[i + 2]! < 60) black++; }
+    return [white > data.length / 4 * 0.8, black > 60];
+  });
+  await expect.poll(strip).toEqual([true, true]);
+  await expect(dims(page)).toHaveText('600 × 400');
+  await page.getByRole('button', { name: 'On the photo' }).click();
+  await expect.poll(async () => (await strip())[0]).toBe(false);
+  await page.getByLabel('Name on the photo').fill('');
+  await page.getByLabel('Date on the photo').fill('');
+  await expect.poll(async () => (await dot(page, 0.1))[0]).toBe(160);
+  await page.getByRole('button', { name: 'Today, BS' }).click();
+  await expect(page.getByLabel('Date on the photo')).toHaveValue(/^20\d\d-\d\d-\d\d$/);
+});
+
 test('on a computer nothing stands beside the page, and the way around is at the top', async ({ page, isMobile }) => {
   test.skip(!!isMobile, 'phones keep the tabs at the bottom');
   await page.goto('/');

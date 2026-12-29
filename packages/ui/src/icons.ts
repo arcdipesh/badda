@@ -31,6 +31,7 @@ export {
   RotateCw as RotateIcon,
   FlipHorizontal2 as FlipIcon,
   WandSparkles as AutoIcon,
+  CaseSensitive as NameIcon,
   Eye as BeforeIcon,
   RotateCcw as ResetIcon,
   Eraser as EraseIcon,

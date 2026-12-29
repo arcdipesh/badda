@@ -169,3 +169,9 @@ test('files become boards: a table, a list and a photo', async ({ page }) => {
   await expect(page.locator('.thing.bubble')).toHaveCount(3);
   await expect(page.getByLabel('Your boards').locator('option')).toHaveText(['House']);
 });
+
+test('nothing lies over the buttons under the board', async ({ page }) => {
+  await start(page);
+  const [row, box] = await Promise.all([page.locator('.board-row').first().boundingBox(), page.locator('.box.docked').boundingBox()]);
+  expect(row!.y + row!.height).toBeLessThanOrEqual(box!.y + 14);
+});

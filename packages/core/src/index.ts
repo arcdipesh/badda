@@ -12,6 +12,7 @@ export * from './sync';
 export * from './text/clean';
 export * from './text/talk';
 export * from './facts';
+export * from './table-file';
 export * from './units/land';
 export * from './units/measure';
 export * from './voice';

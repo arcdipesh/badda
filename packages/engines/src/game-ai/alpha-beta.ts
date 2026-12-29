@@ -1,4 +1,5 @@
 import type { EngineAdapter } from '@badda/core';
+import { INFO } from '../info';
 
 /** Small and repeatable: the same seed gives the same number. */
 const pick = (seed: number, size: number) => ((Math.imul(seed + 1, 2654435761) >>> 0) % 997) % size;
@@ -6,7 +7,7 @@ const pick = (seed: number, size: number) => ((Math.imul(seed + 1, 2654435761) >
 /** Looks a fixed number of moves ahead, so a game replays the same way on every phone. */
 export const alphaBeta: EngineAdapter<'game-ai'> = {
   slot: 'game-ai',
-  info: { id: 'alpha-beta', version: '1', name: 'Alpha-beta', licence: 'Apache-2.0', downloadBytes: 0 },
+  info: INFO.alphaBeta,
   supports: () => true,
   load: async () => ({
     async run({ rules, state, depth, margin, seed }, signal) {

@@ -46,6 +46,12 @@ const androidLink: Plugin = {
   },
 };
 
+/** The mascot is drawn into the page itself, so he is there before any script. */
+const firstScreen: Plugin = {
+  name: 'first-screen',
+  transformIndexHtml: (html) => html.replace('<!--mascot-->', () => readFileSync(new URL('../../brand/mascot/ready.svg', import.meta.url), 'utf8').replace(/^[\s\S]*?<svg/, '<svg class="mascot"')),
+};
+
 const namedFiles: Plugin = {
   name: 'named-files',
   configureServer(server) {
@@ -81,13 +87,14 @@ const api: Plugin = (() => {
 })();
 
 /** Files that Android and installed desktop apps may hand to Badda. apps/android repeats the types. */
-const OPENS = { 'image/jpeg': ['.jpg', '.jpeg'], 'image/png': ['.png'], 'image/webp': ['.webp'], 'image/heic': ['.heic', '.heif'], 'application/pdf': ['.pdf'], 'text/csv': ['.csv'] };
+const OPENS = { 'image/jpeg': ['.jpg', '.jpeg'], 'image/png': ['.png'], 'image/webp': ['.webp'], 'image/heic': ['.heic', '.heif'], 'application/pdf': ['.pdf'], 'text/csv': ['.csv'], 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet': ['.xlsx'] };
 
 export default defineConfig({
   preview: { headers },
   define: { __VERSION__: JSON.stringify(root.version), __SERVER__: JSON.stringify(SERVER), __HELPER__: JSON.stringify(HELPER) },
   plugins: [
     preact(),
+    firstScreen,
     namedFiles,
     androidLink,
     api,
@@ -117,7 +124,9 @@ export default defineConfig({
         importScripts: ['/open-with.js'],
         globPatterns: ['**/*.{html,js,mjs,css,wasm,woff2,png,svg}'],
         // Big engines are kept the first time they are used, not on the first visit.
-        globIgnores: ['**/tesseract*', 'assets/worker.min*', '**/pdf.worker*', 'assets/pdf.min*', 'pdfjs/**', 'cutout/**', 'heic/**', 'assets/ort-*', 'assets/u2netp*'],
+        globIgnores: ['**/tesseract*', 'assets/worker.min*', '**/pdf.worker*', 'assets/pdf.min*', 'pdfjs/**', 'cutout/**', 'heic/**', 'assets/ort-*', 'assets/u2netp*',
+          // For old phones, and for letters that English and Nepali do not use.
+          'assets/webp_enc-*', 'assets/*-latin-ext-*', 'assets/*-vietnamese-*'],
         maximumFileSizeToCacheInBytes: 3_000_000,
         clientsClaim: true,
         runtimeCaching: [{
@@ -131,6 +140,8 @@ export default defineConfig({
   resolve: { dedupe: ['preact', '@preact/signals'] },
   // jSquash finds its .wasm next to its own file, which pre-bundling would break.
   optimizeDeps: { exclude: ['@jsquash/jpeg', '@jsquash/webp', 'pdfjs-dist', 'onnxruntime-web'] },
+  // The security rules allow fonts as files only.
+  build: { assetsInlineLimit: (file) => (file.endsWith('.woff2') ? false : undefined) },
   worker: { format: 'es' },
   server: { fs: { allow: ['../..'] } },
 });

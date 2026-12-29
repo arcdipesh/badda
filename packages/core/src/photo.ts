@@ -5,9 +5,9 @@ export function fileKind({ name, type }: Pick<File, 'name' | 'type'>): FileKind 
   const end = /\.([a-z0-9]+)$/i.exec(name)?.[1]?.toLowerCase() ?? '';
   if (type === 'application/pdf' || end === 'pdf') return 'pdf';
   if (/^image\/(jpeg|png|webp|hei[cf])$/.test(type) || /^(jpe?g|png|webp|hei[cf])$/.test(end)) return 'photo';
-  if (/^text\/(csv|tab-separated-values)$/.test(type) || /^(csv|tsv)$/.test(end)) return 'table';
+  if (/^text\/(csv|tab-separated-values)$/.test(type) || /^(csv|tsv|xlsx|xlsm|xls)$/.test(end)) return 'table';
   if (type === 'text/plain' || end === 'txt') return 'text';
-  if (/^(docx|xlsx|pptx)$/.test(end)) return 'office';
+  if (/^(docx|pptx)$/.test(end)) return 'office';
   return null;
 }
 

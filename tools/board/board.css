@@ -77,7 +77,7 @@ main:has(.canvas) .box { max-width: 44rem; margin: .75rem auto 0; }
 .board-row select { max-width: 13rem; text-overflow: ellipsis; }
 .outline { margin: .5rem 0; padding: 0; list-style: none; }
 .outline li { padding: .2rem 0; }
-@media (min-width: 60rem) { .canvas { height: max(22rem, calc(100dvh - 18.5rem)); } }
+@media (min-width: 60rem) { .canvas { height: max(18rem, calc(100dvh - 23.5rem)); } }
 @media (prefers-reduced-motion: reduce) { .pipe .runs { animation: none; } .canvas { --still: 1; } }
 /* In the dark, glass catches less light. */
 :root[data-theme='dark'] .canvas { --shine: rgb(255 255 255 / .2); --pipe-shine: rgb(255 255 255 / .3); }

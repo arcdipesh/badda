@@ -1,12 +1,6 @@
-import type { EngineAdapter } from '@badda/core';
-import { stepsAlgebra } from './algebra/engine';
-import { exactMatrix } from './matrix/engine';
-import { classicStats } from './stats/engine';
-import { paperCatalogues } from './papers/engine';
-import { exactArithmetic } from './arithmetic/exact';
+import type { EngineAdapter, EngineInfo, EngineSlot } from '@badda/core';
+import { INFO } from './info';
 import { u2netpCutout } from './cutout/u2netp';
-import { sampling } from './card-ai/sampling';
-import { alphaBeta } from './game-ai/alpha-beta';
 import { libheifOpener } from './heic/libheif';
 import { canvasCodec } from './image-codec/canvas';
 import { jsquashCodec } from './image-codec/jsquash';
@@ -15,9 +9,19 @@ import { tesseractOcr } from './ocr/tesseract';
 import { pdfLibEdit } from './pdf-edit/pdf-lib';
 import { pdfjsRender } from './pdf-render/pdfjs';
 import { jsqrReader } from './qr/jsqr';
-import { lineScanEdges } from './scan-edges/lines';
 import { preetiFont } from './legacy-font/preeti';
-import { wordListTranslit } from './translit/engine';
+
+/** An engine whose code is fetched the first time it is asked for. The first page stays small, whatever is added here. */
+const later = <S extends EngineSlot>(slot: S, info: EngineInfo, fetch: () => Promise<EngineAdapter<S>>): EngineAdapter<S> => ({ slot, info, supports: () => true, load: async () => (await fetch()).load() });
+const stepsAlgebra = later('algebra', INFO.stepsAlgebra, async () => (await import('./algebra/engine')).stepsAlgebra);
+const exactMatrix = later('matrix', INFO.exactMatrix, async () => (await import('./matrix/engine')).exactMatrix);
+const classicStats = later('stats', INFO.classicStats, async () => (await import('./stats/engine')).classicStats);
+const paperCatalogues = later('papers', INFO.paperCatalogues, async () => (await import('./papers/engine')).paperCatalogues);
+const wordListTranslit = later('translit', INFO.wordListTranslit, async () => (await import('./translit/engine')).wordListTranslit);
+const lineScanEdges = later('scan-edges', INFO.lineScanEdges, async () => (await import('./scan-edges/lines')).lineScanEdges);
+const alphaBeta = later('game-ai', INFO.alphaBeta, async () => (await import('./game-ai/alpha-beta')).alphaBeta);
+const sampling = later('card-ai', INFO.sampling, async () => (await import('./card-ai/sampling')).sampling);
+const exactArithmetic = later('arithmetic', INFO.exactArithmetic, async () => (await import('./arithmetic/exact')).exactArithmetic);
 
 /** Every adapter in the app. Add yours here; engines.config.ts decides which one runs. */
 export const adapters = [

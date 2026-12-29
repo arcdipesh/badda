@@ -2,6 +2,7 @@ import type { EngineAdapter, MathNode, MatrixAnswer, MatrixGrid, MatrixStep, Mat
 import { ONE, ZERO, add, isNum, isOne, isZero, minus, mul, num, over, pow, sym, value, type Expr } from '../algebra/expr';
 import { factorPoly, fromPoly } from '../algebra/poly';
 import { solve } from '../algebra/solve';
+import { INFO } from '../info';
 
 /** Numbers only, always as exact fractions. */
 type M = Expr[][];
@@ -219,7 +220,7 @@ function approx(e: Expr): number | undefined {
 
 export const exactMatrix: EngineAdapter<'matrix'> = {
   slot: 'matrix',
-  info: { id: 'exact', version: '1', name: 'Badda matrices', licence: 'Apache-2.0', downloadBytes: 0 },
+  info: INFO.exactMatrix,
   supports: () => true,
   load: async () => ({ run: async (task) => work(task) }),
 };

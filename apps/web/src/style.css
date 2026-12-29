@@ -71,6 +71,9 @@ main { flex: 1; width: 100%; max-width: 44rem; margin: 0 auto; padding: 0 1.25re
 .top { display: flex; align-items: center; gap: .25rem; }
 .top .strip { flex: 1; min-width: 0; }
 .switch { flex: none; display: grid; place-items: center; width: 46px; height: 48px; padding: 0; border: 0; border-radius: 16px; background: none; color: var(--ink); font: 700 1.0625rem/1 var(--heading); cursor: pointer; }
+/* Six letters of Baloo 2. Without them the English page would fetch 113 KB for one word. */
+@font-face { font-family: 'Nepali Button'; src: url('../../../brand/fonts/nepali-button.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+.switch.word[lang='ne'] { font-family: 'Nepali Button', var(--heading); }
 .switch.word { width: auto; padding: 0 .6rem; }
 @media (max-width: 22rem) { .word span { display: none; } .word::after { content: attr(data-short); } }
 .switch:hover { background: var(--sky); }
@@ -234,7 +237,7 @@ progress:indeterminate::-webkit-progress-bar { background: transparent; }
 .call button { min-height: 48px; border: 1px solid var(--edge); border-radius: 14px; background: var(--card); color: var(--ink); font: 600 1.15rem 'Mukta', sans-serif; cursor: pointer; }
 
 /* Photo work: the picture beside its controls, or above them on a phone. Everything here starts with .studio, because the board and the charts use some of the same names. */
-.studio { --tall: max(12rem, calc(100dvh - 32rem)); display: grid; gap: .75rem; margin-top: .75rem; }
+.studio { --tall: max(12rem, calc(100dvh - 35rem)); display: grid; gap: .75rem; margin-top: .75rem; }
 .studio .stage.photo { display: grid; place-items: center; min-width: 0; margin: 0; padding: .75rem; border-color: var(--rule); border-radius: 22px; background: var(--card); }
 .studio .sight { position: relative; max-width: 100%; }
 .studio .sight :is(canvas, img) { position: absolute; inset: 0; display: block; width: 100%; height: 100%; max-height: none; border-radius: 6px; }
@@ -254,6 +257,7 @@ progress:indeterminate::-webkit-progress-bar { background: transparent; }
 .studio .panel .pair { margin: 0 0 .75rem; }
 .studio .panel .pair button { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; padding: 0 .4rem; }
 .studio .panel .fields { margin: 0 0 .5rem; }
+.studio .panel > .field { margin: 0 0 .75rem; }
 .studio .shapes { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 .75rem; }
 .studio .shapes button { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; padding: .3rem .95rem; border: 1px solid var(--edge); border-radius: 22px; background: var(--card); color: var(--ink); font: 600 .975rem/1.2 'Mukta', sans-serif; cursor: pointer; }
 .studio .shapes [aria-pressed='true'] { border-color: transparent; background: var(--sky); color: var(--sky-strong); }
@@ -318,8 +322,8 @@ main:has(.studio) .desk li { gap: .2rem; padding: .2rem; }
   .all .tools { grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); }
   .box.docked { bottom: 0; z-index: 2; }
   .title { padding-top: 0; }
-  .says { grid-template-columns: 12rem 1fr; }
-  .says .mascot { width: 13rem; }
+  .says { grid-template-columns: 8rem 1fr; margin: 0 0 .5rem; }
+  .says .mascot { width: 9rem; }
   main:has(.studio) { max-width: 80rem; padding-bottom: 0; }
   .studio { --tall: max(15rem, calc(100dvh - 24rem)); grid-template: 'stage panel' auto 'under panel' 1fr / minmax(0, 1fr) 23rem; gap: .5rem 1.25rem; margin-top: 0; }
   .studio .stage { grid-area: stage; position: static; }
@@ -491,3 +495,14 @@ input[type='checkbox'] { flex: none; width: 1.375rem; height: 1.375rem; margin: 
 .grid.matrix td.bar.bar.bar { border-left: 1.5px solid var(--edge); }
 .pairs { align-items: center; }
 .op { display: inline-block; margin-right: 1rem; font-weight: 600; white-space: nowrap; }
+
+/* The first screen, drawn before the app arrives. */
+.start { pointer-events: none; user-select: none; -webkit-user-select: none; }
+[data-at='page'] .start { visibility: hidden; }
+.start .mascot { animation: none; }
+html:lang(en) .start .ne, html:lang(ne) .start .en { display: none; }
+.start .box form b { width: 48px; height: 48px; border-radius: 50%; background: var(--accent); }
+.start .box form .ghost { flex: 1; }
+.start .chips button { border-color: var(--rule); color: transparent; }
+.start .chips i { width: 20px; }
+.start .all p { height: 48px; margin: 0; }

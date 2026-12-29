@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
 
 async function ask(page: Page, text: string) {
@@ -46,15 +47,22 @@ test('every task gives an answer on the example data', async ({ page }) => {
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
 });
 
-test('a CSV file opens, and an Excel file is explained', async ({ page }) => {
+test('CSV and Excel files open, sheet by sheet', async ({ page }) => {
   await ask(page, 't test garnu cha');
-  const open = async (name: string, text: string) => {
+  const open = async (name: string, text: string | Buffer) => {
     const chooser = page.waitForEvent('filechooser');
-    await page.getByRole('button', { name: 'Open a CSV file' }).click();
+    await page.getByRole('button', { name: 'Open an Excel or CSV file' }).click();
     await (await chooser).setFiles({ name, mimeType: 'text/csv', buffer: Buffer.from(text) });
   };
   await open('book.xlsx', 'PK\u0003\u0004 not text');
-  await expect(page.locator('.problem')).toContainText('That is an Excel file');
+  await expect(page.locator('.problem')).toContainText('could not find a table');
+  await open('old.xls', Buffer.from([0xd0, 0xcf, 0x11, 0xe0]));
+  await expect(page.locator('.problem')).toContainText('old Excel file');
+  await open('survey.xlsx', readFileSync('e2e/fixtures/survey.xlsx'));
+  await expect(page.locator('.problem')).toHaveCount(0);
+  await expect(page.locator('.data textarea')).toHaveValue(/^Name\tRole\tVisited\tScore/);
+  await page.getByLabel('Sheet').selectOption({ label: 'Before & after' });
+  await expect(page.locator('.finding')).toContainText('new is higher than old by 4.4 on average');
   await open('two.csv', 'old,new\n10,14\n12,15\n11,17\n13,16\n9,15\n');
   await expect(page.locator('.finding')).toContainText('new is higher than old by 4.4 on average');
   await expect(fact(page, 't')).toHaveText('−5.047');

@@ -26,6 +26,7 @@ for (const engine of adapters.filter((a) => a.slot === 'intent')) {
       const result = await route(say);
       expect(result.kind === 'open' && result.tool.id).toBe(tool);
     });
+    it('does not open the QR reader for making one', async () => { for (const say of ['qr code banau', 'make a qr code', 'QR बनाइदेऊ']) { const r = await route(say); expect(r.kind === 'open' ? r.tool.id : r.kind).not.toBe('read-text'); } });
     // Speech recognisers write Devanagari with joined endings, and numbers in words.
     it.each(heldOut.spoken)('spoken: $say', async ({ say, tool }) => {
       const result = await route(say);

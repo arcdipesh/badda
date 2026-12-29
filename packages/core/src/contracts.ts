@@ -88,6 +88,7 @@ export interface ToolManifest {
   /**
    * How sure the tool is that a phrase is its own, 0 to 1, from its shape and not its words:
    * "25 * 4" or "2081-05-12". Checked before the intent engine.
+   * Below 0 means surely not its own, however much the words look like it: "make a QR code" is not for the tool that reads them.
    */
   claims?: (query: CleanQuery) => number;
   /** Pull values such as sizes and units out of the query. */

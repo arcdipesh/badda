@@ -1,7 +1,7 @@
 import { useSignal } from '@preact/signals';
 import type { ComponentChildren } from 'preact';
 import { useEffect, useMemo } from 'preact/hooks';
-import type { Distribution, StatsAnswer, StatsTask, ToolViewProps } from '@badda/core';
+import { openTable, type Distribution, type StatsAnswer, type StatsTask, type TableProblem, type TableText, type ToolViewProps } from '@badda/core';
 import { AddFileIcon, CopyIcon, DoneIcon, PlayIcon, WarningIcon } from '@badda/ui';
 import { Bars, Curve, Groups, Histogram, Lines, Scatter } from './charts';
 import type { Task } from './read';
@@ -39,7 +39,9 @@ export function View({ slots, opened, ctx, lang }: ToolViewProps) {
   const task = useSignal<Task>(typeof slots.task === 'string' && slots.task in TASKS ? slots.task as Task : 'summary');
   const text = useSignal(String(slots.data ?? ''));
   const named = useSignal<boolean | undefined>(undefined);
-  const wrong = useSignal<'excel' | 'unread' | null>(null);
+  const wrong = useSignal<TableProblem | null>(null);
+  /** An Excel file can have several. */
+  const sheets = useSignal<TableText[]>([]), sheet = useSignal(0);
   /** Columns the person picked, by name. Anything not picked follows the data. */
   const picks = useSignal<Record<string, string | string[]>>({});
   const ranks = useSignal(false), level = useSignal(0.95);
@@ -146,19 +148,17 @@ export function View({ slots, opened, ctx, lang }: ToolViewProps) {
   }, [key]);
 
   async function open() {
-    const [file] = await ctx.platform.files.pick({ accept: '.csv,.tsv,.txt,text/csv,text/plain,text/tab-separated-values' });
+    const [file] = await ctx.platform.files.pick({ accept: '.xlsx,.xls,.csv,.tsv,.txt,text/csv,text/plain,text/tab-separated-values' });
     if (file) await take(file);
   }
   useEffect(() => { if (opened?.[0]) void take(opened[0]); }, []);
 
   async function take(file: File) {
-    const bytes = new Uint8Array(await file.arrayBuffer());
-    // Excel files are zip files, and those start with PK.
-    if ((bytes[0] === 0x50 && bytes[1] === 0x4b) || (bytes[0] === 0xd0 && bytes[1] === 0xcf)) { wrong.value = 'excel'; return; }
-    let read = new TextDecoder(bytes[0] === 0xff && bytes[1] === 0xfe ? 'utf-16le' : 'utf-8').decode(bytes);
-    if (read.includes('\uFFFD')) read = new TextDecoder('windows-1252').decode(bytes);
-    use(read);
-    if (!readTable(read)) wrong.value = 'unread';
+    const read = await openTable(file);
+    if (typeof read === 'string') { wrong.value = read; return; }
+    [sheets.value, sheet.value] = [read, 0];
+    use(read[0]!.text);
+    if (!readTable(read[0]!.text)) wrong.value = 'unread';
   }
   function use(data: string) {
     [wrong.value, named.value, picks.value, text.value] = [null, undefined, {}, data];
@@ -204,10 +204,11 @@ export function View({ slots, opened, ctx, lang }: ToolViewProps) {
             <textarea rows={table ? 4 : 3} spellcheck={false} autocapitalize="off" value={text.value} onInput={(e) => { wrong.value = null; text.value = e.currentTarget.value; }} />
           </label>
           {!text.value && <p class="note">{TEXT.paste[lang]}</p>}
+          {sheets.value.length > 1 && <div class="fields">{list(TEXT.sheet[lang], String(sheet.value), sheets.value.map(({ name }, i) => [String(i), name]), (v) => { sheet.value = Number(v); use(sheets.value[sheet.value]!.text); })}</div>}
           {wrong.value && <p class="problem" role="alert">{TEXT[wrong.value][lang]}</p>}
           <div class="actions">
             <button type="button" onClick={open}><AddFileIcon />{TEXT.open[lang]}</button>
-            {!text.value ? <button type="button" onClick={() => use(EXAMPLE)}><PlayIcon />{TEXT.example[lang]}</button> : <button type="button" onClick={() => use('')}>{TEXT.clear[lang]}</button>}
+            {!text.value ? <button type="button" onClick={() => { sheets.value = []; use(EXAMPLE); }}><PlayIcon />{TEXT.example[lang]}</button> : <button type="button" onClick={() => { sheets.value = []; use(''); }}>{TEXT.clear[lang]}</button>}
           </div>
           {!text.value && <p class="note">{TEXT.private[lang]}</p>}
           {table && (

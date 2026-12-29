@@ -1,3 +1,5 @@
+import { linesOf, type Caption } from './caption';
+
 /** Everything that can be changed about how a photo looks. The photo itself is never touched: each change is worked out again from the original. */
 export interface Rect { x: number; y: number; w: number; h: number }
 export interface Edit {
@@ -17,17 +19,19 @@ export interface Edit {
   /** 0 to 100. */
   sharp: number;
   blur: number;
+  /** Written over everything else, so light and turning do not change it. */
+  caption: Caption | null;
 }
 export type Dial = 'light' | 'contrast' | 'colour' | 'warm' | 'sharp' | 'blur';
 export const DIALS: [Dial, low: number][] = [['light', -100], ['contrast', -100], ['colour', -100], ['warm', -100], ['sharp', 0], ['blur', 0]];
 export const WHOLE: Rect = { x: 0, y: 0, w: 1, h: 1 };
-export const NONE: Edit = { turn: 0, flip: false, tilt: 0, crop: WHOLE, light: 0, contrast: 0, colour: 0, warm: 0, sharp: 0, blur: 0 };
+export const NONE: Edit = { turn: 0, flip: false, tilt: 0, crop: WHOLE, light: 0, contrast: 0, colour: 0, warm: 0, sharp: 0, blur: 0, caption: null };
 
 export interface Size { width: number; height: number }
 /** The photo's size after turning. */
 export const turned = ({ width, height }: Size, turn: number): Size => (turn % 180 ? { width: height, height: width } : { width, height });
 export const isWhole = ({ x, y, w, h }: Rect) => x < 1e-4 && y < 1e-4 && w > 0.9999 && h > 0.9999;
-export const untouched = (e: Edit) => !e.turn && !e.flip && !e.tilt && isWhole(e.crop) && DIALS.every(([dial]) => !e[dial]);
+export const untouched = (e: Edit) => !e.turn && !e.flip && !e.tilt && isWhole(e.crop) && !linesOf(e.caption).length && DIALS.every(([dial]) => !e[dial]);
 
 const right = ({ x, y, w, h }: Rect): Rect => ({ x: 1 - y - h, y: x, w: h, h: w });
 const across = (r: Rect): Rect => ({ ...r, x: 1 - r.x - r.w });

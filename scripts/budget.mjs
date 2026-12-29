@@ -3,7 +3,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
 
 const DIST = 'apps/web/dist';
-const SHELL_KB = 150, CHUNK_KB = 100;
+const SHELL_KB = 115, CHUNK_KB = 100;
 /** Engines that load only when their tool is used, with their own limits. */
 const HEAVY = [[/^tesseract-core/, 2200], [/^pdf\.worker/, 500], [/^pdf\.min/, 200], [/^es-/, 250]];
 const kb = (file) => gzipSync(readFileSync(`${DIST}/${file}`)).length / 1024;

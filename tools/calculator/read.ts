@@ -9,6 +9,7 @@ const WORDS: [RegExp, string][] = [
   [/^(guna|gunaa|times|x|गुणा)$/, '*'], [/^(bhag|bhaag|भाग)$/, '/'],
   [/^(percent|pratishat|pratisat|प्रतिशत)$/, '%'], [/^(root|sqrt|vargamul|वर्गमूल)$/, 'sqrt'],
 ];
+const VAT = /(?<![\p{L}\p{M}])(vat|bhyat|भ्याट)(?![\p{L}\p{M}])/gu;
 const SKIP = /^(oi|badda|kati|ho|hunchha|huncha|hunxa|bhaneko|what|is|equals|calculate|hisab|gara|gar|garde|ta|na|yaar|please|hajur|को|कति|हो|हुन्छ|हिसाब|गर|गरिदेऊ|गरिदेउ|लाई|ओइ|बड्डा)$/;
 
 /**
@@ -18,6 +19,8 @@ const SKIP = /^(oi|badda|kati|ho|hunchha|huncha|hunxa|bhaneko|what|is|equals|cal
 export function toExpression(raw: string, needsOperator = false): string | null {
   const text = numbersFromWords(plainDigits(raw.normalize('NFC').toLowerCase()))
     .replace(/(\d),(?=\d)/g, '$1')
+    // VAT in Nepal is 13%. When the rate is said, the word adds nothing.
+    .replace(VAT, (_, __, _at: number, all: string) => (/%|percent|prati[sh]+at|प्रतिशत/.test(all) ? ' ' : ' 13 % '))
     .replace(/divided by/g, '/').replace(/multiplied by/g, '*').replace(/square root( of)?|√/g, 'sqrt')
     .replace(/[×✕]/g, '*').replace(/÷/g, '/').replace(/[−–]/g, '-').replace(/\*\*/g, '^');
   const words = text.match(/\d+(?:\.\d+)?|\.\d+|[\p{L}\p{M}]+|\S/gu) ?? [];

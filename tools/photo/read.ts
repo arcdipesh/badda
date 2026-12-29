@@ -23,10 +23,28 @@ const WARM = words('warm\\p{L}*|nyano|न्यानो'), COOL = words('cool\\
 const BLUR = words('blur\\p{L}*|dhamilo|धमिलो|ब्लर'), SHARP = words('sharp\\p{L}*|unblur|deblur|clear\\p{L}*|crisp|prasta|safa|प्रस्ट|सफा|क्लियर|सार्प'), BLURRY = /blurr?y|unblur|deblur|(blur|dhamilo|ब्लर|धमिलो)( \p{L}+)? (chh?a|bhayo|aayo|ayo|hata\p{L}*|छ|भयो|हटा[\p{L}\p{M}]*)|(remove|fix|less) (the )?blur/iu;
 const AUTO = words('enhance\\p{L}*|improve|auto\\p{L}*|ramro|sundar|better|beautiful|राम्रो|सुन्दर'), EDIT = words('edit\\p{L}*|filters?|adjust\\p{L}*|straighten|tilt|sidha|sojho|एडिट|फिल्टर|सिधा|सोझो');
 
+const NAME = 'naam|name|नाम', DATE = 'miti|date|मिति', PUT = '(?:lekh|likh|rakh|hal)(?:a|nus?|na|era|i?deu|i?dinus?|i?dinuhos|nuhos)?|thap(?:nus?|na|era|i?deu|i?dinus?|i?dinuhos)|add|put|write|(?:लेख|राख|हाल|थप)(?:्नुस्?|्नुहोस्|्न|ेर|िदेऊ|िदेउ|िदिनुस्?|िदिनुहोस्)?';
+const HAS_NAME = words(NAME), HAS_DATE = words(DATE), WRITE = words(PUT), LETTERS = words('text|akshar|अक्षर|टेक्स्ट'), DAY = /(?<!\d)\d{4}([-/.])\d{1,2}\1\d{1,2}(?!\d)/;
+/** Where a name ends: "naam Ram Thapa ra miti lekhideu". */
+const AFTER_NAME = new RegExp(`(?<![\\p{L}\\p{M}])(?:${PUT}|${DATE}|ra|and|with|on|in|to|ma|photo\\p{L}*|र|मा|फोटो[\\p{L}\\p{M}]*|aaja|today|आज|my|mero|मेरो|garnu|chh?a)(?![\\p{L}\\p{M}])|[\\d,।०-९]`, 'iu');
+/** "Photo ma naam Ram Thapa ra miti lekhideu". The words `today` and `aaja` are for the page to fill in, in the calendar that was meant. */
+export function readCaption(raw: string): Slots {
+  const name = HAS_NAME.test(raw), date = HAS_DATE.test(raw);
+  if (!(WRITE.test(raw) && (name || date || LETTERS.test(raw))) && !(name && date)) return {};
+  const slots: Slots = { write: 1 }, quoted = /["“']([^"”']{2,60})["”']/.exec(raw)?.[1];
+  const said = quoted ?? new RegExp(`(?<![\\p{L}\\p{M}])(?:${NAME})(?![\\p{L}\\p{M}])\\s*[:=-]?\\s*(.*)`, 'iu').exec(raw)?.[1]?.split(AFTER_NAME)[0]!.trim();
+  if (said && said.split(/\s+/).length <= 5) slots.name = said;
+  const day = DAY.exec(plainDigits(raw))?.[0];
+  if (day) slots.date = day;
+  else if (date) slots.date = /date/i.test(raw) ? 'ad' : 'bs';
+  return slots;
+}
+
 /** "Ujyalo banau", "crop gara", "black and white": how the photo should look. Empty when the sentence is about something else. */
 export function readLook(raw: string): Slots {
-  const slots: Slots = {};
-  if (OTHERS.test(raw)) return slots;
+  const slots: Slots = readCaption(raw);
+  // The rest of the sentence is what to write.
+  if (slots.write || OTHERS.test(raw)) return slots;
   if (TURN.test(raw)) slots.turn = OVER.test(raw) ? 180 : LEFT.test(raw) ? 270 : 90;
   const shape = SHAPE.exec(plainDigits(raw)), sign = LESS.test(raw) ? -1 : 1;
   if (shape) slots.crop = `${shape[1]}:${shape[2]}`;

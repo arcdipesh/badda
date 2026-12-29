@@ -6,6 +6,7 @@ import { isInf, limit } from './limit';
 import { BadSyntax, parse, parseAll } from './parse';
 import { allNumbers, common_, factorPoly, fromPoly, simplify, toPoly, together } from './poly';
 import { solve, solveSystem } from './solve';
+import { INFO } from '../info';
 
 /** The letter to work with: x when it is there, else the first. */
 function letter(...parts: Expr[]): string | null {
@@ -112,7 +113,7 @@ function safe(e: Expr, x: string, p: Expr): number {
 /** Badda's own algebra. It shows its work, and checks every integral and limit by numbers before answering. */
 export const stepsAlgebra: EngineAdapter<'algebra'> = {
   slot: 'algebra',
-  info: { id: 'steps', version: '1', name: 'Badda algebra', licence: 'Apache-2.0', downloadBytes: 0 },
+  info: INFO.stepsAlgebra,
   supports: () => true,
   load: async () => ({ run: async (task) => work(task) }),
 };

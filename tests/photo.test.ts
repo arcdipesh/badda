@@ -1,7 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { NONE, WHOLE, adjust, flip, improve, place, pull, shaped, slide, turn, turned, untouched, type Edit } from '../tools/photo/edit';
-import { readBack, readLook } from '../tools/photo/read';
+import { BLANK, linesOf, measure } from '../tools/photo/caption';
+import { readBack, readCaption, readLook } from '../tools/photo/read';
 import { brush } from '../tools/cutout/refine';
 
 /** Follows one point of the photo to where it lands on the canvas, by the same steps the canvas takes. */
@@ -107,6 +108,25 @@ describe('what people say about a photo', () => {
     ['background blur gara', {}], ['kagaj clear banau', {}], ['aba pdf banau', {}], ['kati bhayo', {}], ['kathmandu ko photo', {}], ['8 aana lai ropani ma', {}],
   ])('%s', (said, wanted) => expect(readLook(said)).toEqual(wanted));
   it('undo and original', () => expect(['undo', 'firta lyau', 'original banau', 'पहिलेकै', 'background undo', 'sano banau'].map(readBack)).toEqual(['undo', 'undo', 'reset', 'reset', null, null]));
+});
+
+describe('the name and the date on a photo', () => {
+  it.each<[string, object]>([
+    ['photo ma naam ra miti lekhideu', { write: 1, date: 'bs' }], ['add name and date', { write: 1, date: 'ad' }], ['फोटोमा नाम र मिति लेखिदेऊ', { write: 1, date: 'bs' }],
+    ['photo ma naam Ram Bahadur Thapa ra miti lekhideu', { write: 1, name: 'Ram Bahadur Thapa', date: 'bs' }], ['write the name "Sita K.C." on photo', { write: 1, name: 'Sita K.C.' }],
+    ['naam: सीता थापा miti 2083/09/14 rakha', { write: 1, name: 'सीता थापा', date: '2083/09/14' }], ['फोटोमा नाम राम श्रेष्ठ मिति २०८३-०९-१४ राख', { write: 1, name: 'राम श्रेष्ठ', date: '2083-09-14' }],
+    ['naam Lekhnath Thapaliya photo ma rakhnus', { write: 1, name: 'Lekhnath Thapaliya' }], ['नाम हरि थपलिया लेखिदिनुहोस्', { write: 1, name: 'हरि थपलिया' }],
+    ['photo ma mero naam halideu', { write: 1 }], ['photo ma text lekha', { write: 1 }],
+    ['yo photo ko naam k ho', {}], ['text nikala', {}], ['aaja ko miti', {}], ['yo photo rakha', {}],
+  ])('%s', (said, wanted) => expect(readCaption(said)).toEqual(wanted));
+  it('fits long names, and leaves the photo its place', () => {
+    const wide = (line: string, px: number) => line.length * px * 0.55, out = { width: 413, height: 531 };
+    const short = measure(['Ram Thapa', '2083-09-14'], 100, out, wide), long = measure(['Prakash Bahadur Shrestha Chhetri Kunwar', '2083-09-14'], 100, out, wide);
+    expect(short.px).toBeGreaterThan(28);
+    expect(wide('Prakash Bahadur Shrestha Chhetri Kunwar', long.px)).toBeLessThanOrEqual(413 * 0.921);
+    expect(measure(['A', 'B'], 200, { width: 2000, height: 300 }, wide).strip).toBeLessThanOrEqual(121);
+    expect([linesOf(null), linesOf(BLANK), linesOf({ ...BLANK, date: ' 2083 ' })]).toEqual([[], [], ['2083']]);
+  });
 });
 
 describe('the cut-out brush', () => {

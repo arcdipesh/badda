@@ -25,6 +25,7 @@ export const manifest: ToolManifest = {
     // Once the photo is open here, these are beside it.
     { label: { en: 'Crop it', ne: 'काट' }, say: 'photo crop gara', many: false, when: ({ clear, written, after }) => (after === 'photo' || written ? 0 : clear ? 0.3 : 0.6) },
     { label: { en: 'Improve it', ne: 'राम्रो बनाऊ' }, say: 'photo enhance gara', many: false, when: ({ clear, written, after }) => (after === 'photo' || clear || written ? 0 : 0.58) },
+    { label: { en: 'Name and date', ne: 'नाम र मिति' }, say: 'photo ma naam ra miti lekha', many: false, when: ({ width: w = 1, height: h = 1, written, after }) => (after === 'photo' || written ? 0 : w / h > 0.6 && w / h < 0.9 ? 0.56 : 0.2) },
     { label: { en: 'Turn it', ne: 'घुमाऊ' }, say: 'photo ghumau', many: false, when: ({ clear }) => (clear ? 0.2 : 0.4) },
   ],
   examples: [
@@ -43,6 +44,8 @@ export const manifest: ToolManifest = {
     'photo ujyalo banaideu',
     'photo black and white banau',
     'photo edit garnu cha',
+    'photo ma naam ra miti lekhideu',
+    'फोटोमा नाम र मिति लेखिदेऊ',
     'फोटो काटिदेऊ',
     'फोटो उज्यालो बनाऊ',
   ],

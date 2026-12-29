@@ -1,4 +1,5 @@
 import type { EngineRunner, ImageFormat, Result } from '@badda/core';
+import { linesOf, write } from './caption';
 import { adjust, place, turned, type Edit, type Size } from './edit';
 
 export class TooSmallTarget extends Error {}
@@ -11,6 +12,8 @@ export interface PhotoOptions {
   width?: number;
   height?: number;
   edit: Edit;
+  /** For the name and the date. */
+  font: string;
 }
 export type Processed = Result<Blob> & Size;
 
@@ -22,10 +25,11 @@ const MAX_QUALITY = 92;
 const MAX_PIXELS = 16_000_000;
 
 export async function processPhoto(photo: ImageBitmap, options: PhotoOptions, engines: EngineRunner, signal?: AbortSignal): Promise<Processed> {
-  const { format, maxBytes = Infinity, edit } = options;
+  const { format, maxBytes = Infinity, edit, font } = options;
   for (const [width, height] of sizes(photo, options)) {
-    const image = draw(photo, edit, { width, height }, format === 'image/jpeg');
-    adjust(image.data, width, height, edit);
+    const plain = draw(photo, edit, { width, height }, format === 'image/jpeg');
+    adjust(plain.data, width, height, edit);
+    const image = named(plain, edit, font);
     const encode = (quality: number) => engines.run('image-codec', { image, format, quality }, signal);
     const done = (result: Result<Blob>): Processed => ({ ...result, width, height });
 
@@ -46,6 +50,17 @@ export async function processPhoto(photo: ImageBitmap, options: PhotoOptions, en
     return done(best);
   }
   throw new TooSmallTarget();
+}
+
+/** The picture with the name and the date on it. */
+function named(image: ImageData, { caption }: Edit, font: string): ImageData {
+  if (!caption || !linesOf(caption).length) return image;
+  const canvas = document.createElement('canvas');
+  [canvas.width, canvas.height] = [image.width, image.height];
+  const pen = canvas.getContext('2d', { willReadFrequently: true })!;
+  pen.putImageData(image, 0, 0);
+  write(pen, image, caption, font);
+  return pen.getImageData(0, 0, image.width, image.height);
 }
 
 /** The kept part of the photo, in its own pixels. */

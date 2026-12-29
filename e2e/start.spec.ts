@@ -1,0 +1,38 @@
+import { expect, test, type Page } from '@playwright/test';
+
+/** Holds the app back, to look at what is there before it. */
+async function early(page: Page, address: string) {
+  let go = () => {};
+  const gate = new Promise<void>((r) => (go = r));
+  await page.route(/assets\/index-.*\.js/, async (route) => { await gate; await route.continue(); });
+  await page.goto(address, { waitUntil: 'commit' });
+  await expect(page.locator('.start')).toHaveCount(1);
+  return go;
+}
+const places = (page: Page) => page.evaluate(async () => {
+  await document.fonts.ready;
+  return ['.hello .mascot', '.hello h1', '.hello form'].map((q) => { const r = document.querySelector(q)!.getBoundingClientRect(); return [r.x, r.y, r.width, r.height].map(Math.round); });
+});
+
+test.use({ serviceWorkers: 'block' });
+for (const lang of ['en', 'ne']) {
+  test(`the first screen is there before the app, and nothing jumps (${lang})`, async ({ page }) => {
+    await page.addInitScript((l) => localStorage.setItem('badda.lang', l), lang);
+    const go = await early(page, '/');
+    await expect(page.locator('.start h1')).toBeVisible();
+    const before = await places(page);
+    go();
+    await expect(page.locator('.box input')).toBeVisible();
+    await expect(page.locator('.start')).toHaveCount(0);
+    await expect.poll(async () => Math.max(...(await places(page)).flatMap((r, i) => r.map((v, j) => Math.abs(v - before[i]![j]!))))).toBeLessThanOrEqual(3);
+  });
+}
+
+test('a saved dark look and another page are known before the app', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('badda.theme', 'dark'));
+  const go = await early(page, '/#/settings');
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await expect(page.locator('.start h1')).toBeHidden();
+  go();
+  await expect(page.getByRole('heading', { name: 'Settings', level: 1 })).toBeVisible();
+});

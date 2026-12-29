@@ -24,3 +24,16 @@ test('the way to an office, and on to the letter', async ({ page }) => {
   expect(problems).toEqual([]);
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
 });
+
+test('a district office by its name, and fees with their source', async ({ page }) => {
+  await page.goto('/');
+  const box = page.getByRole('textbox', { name: 'Ask Badda' });
+  await box.fill('kaski ko cdo office');
+  await box.press('Enter');
+  await expect(page.getByRole('link', { name: /District Administration Office, Kaski/ })).toHaveAttribute('href', 'https://daokaski.moha.gov.np/');
+  await page.getByLabel('Choose your district').selectOption({ label: 'Sindhupalchok' });
+  await expect(page.getByRole('link', { name: /Sindhupalchok/ })).toHaveAttribute('href', 'https://daosindhulpalchok.moha.gov.np/');
+  await page.getByRole('button', { name: 'Passport', exact: true }).click();
+  await expect(page.locator('.service')).toContainText('Rs 5,000');
+  await expect(page.locator('.service')).toContainText('Baitadi, 8 Poush 2083');
+});

@@ -4,8 +4,8 @@ import * as app from './state';
 const drawings = import.meta.glob<string>('../../../brand/mascot/*.svg', { eager: true, query: '?url', import: 'default' });
 const drawing = (mood: Mood) => drawings[`../../../brand/mascot/${mood}.svg`]!;
 
-// Fetch the other faces early, so his expression changes without a blink.
-addEventListener('load', () => Object.values(drawings).forEach((src) => (new Image().src = src)));
+// Fetch the other faces once the page has settled, so his expression changes without a blink.
+addEventListener('load', () => setTimeout(() => Object.values(drawings).forEach((src) => (new Image().src = src)), 1500));
 
 /** The mascot, with the face that fits what he is saying. */
 export const Badda = () => <img class="mascot" src={drawing(app.mood.value)} alt="" width="480" height="450" data-mood={app.mood.value} />;

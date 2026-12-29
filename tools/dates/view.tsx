@@ -1,9 +1,10 @@
 import { useComputed, useSignal } from '@preact/signals';
 import {
-  BS_LAST_YEAR, adToBs, bsToAd, weekday,
+  BS_LAST_YEAR, adToBs, bsMonthLength, bsToAd, weekday,
   type CalendarDate, type Lang, type Localized, type ToolViewProps,
 } from '@badda/core';
 import { DatesIcon } from '@badda/ui';
+import { between } from './read';
 import { MonthCalendar } from './calendar';
 import { tithiText } from './tithi';
 import { AD_NAMES, BS_NAMES, DAYS } from './months';
@@ -17,6 +18,8 @@ const TEXT = {
   year: { en: 'Year', ne: 'साल' },
   month: { en: 'Month', ne: 'महिना' },
   day: { en: 'Day', ne: 'गते' },
+  since: { en: 'From then to today', ne: 'त्यसदेखि आजसम्म' },
+  born: { en: 'Choose the day of birth below.', ne: 'तल जन्मेको दिन छान।' },
   today: { en: 'Show today', ne: 'आजको मिति' },
   bad: { en: 'That date does not exist. Badda knows 2000 to 2089 BS (April 1943 to April 2033).', ne: 'यो मिति छैन। Badda लाई वि.सं. २००० देखि २०८९ सम्म थाहा छ।' },
   tithi: { en: 'Tithi', ne: 'तिथि' },
@@ -62,6 +65,10 @@ export function View({ slots, lang }: ToolViewProps) {
   const ad = from.value === 'ad' ? typed : other;
   const bs = from.value === 'bs' ? typed : other;
 
+  // Counted in the calendar the date was given in, as an office would.
+  const span = other && (from.value === 'bs' ? between(typed, adToBs(now)!, (y, m) => bsMonthLength(y, m) ?? 30) : between(typed, now, (y, m) => new Date(y, m, 0).getDate()));
+  const past = span && span.years + span.months + span.days > 0 ? span : null;
+  const lasted = past && (lang === 'ne' ? devanagari(`${past.years} वर्ष ${past.months} महिना ${past.days} दिन`) : [[past.years, 'year'], [past.months, 'month'], [past.days, 'day']].filter(([n], i) => n || i === 2).map(([n, word]) => `${n} ${word}${n === 1 ? '' : 's'}`).join(', '));
   const number = (label: Localized, signal: typeof year) => (
     <label class="field">
       <span>{label[lang]}</span>
@@ -98,10 +105,13 @@ export function View({ slots, lang }: ToolViewProps) {
       </div>
       {!other || !ad || !bs ? <p class="problem" role="alert">{TEXT.bad[lang]}</p> : (
         <>
-          <output class="answer">{written(other, target, lang)} <small>{DAYS[weekday(ad)]![lang]}</small></output>
+          {slots.age && !lasted && <p class="note">{TEXT.born[lang]}</p>}
+          {slots.age && lasted && <output class="answer">{lasted}</output>}
+          <output class={slots.age && lasted ? 'quiet' : 'answer'}>{written(other, target, lang)} <small>{DAYS[weekday(ad)]![lang]}</small></output>
           <dl class="facts">
             <div><dt>{TEXT.bs[lang]}</dt><dd>{numeric(bs)}</dd></div>
             <div><dt>{TEXT.ad[lang]}</dt><dd>{numeric(ad)}</dd></div>
+            {lasted && !slots.age && <div><dt>{TEXT.since[lang]}</dt><dd>{lasted}</dd></div>}
             <div><dt>{TEXT.tithi[lang]}</dt><dd>{tithiText(ad, lang)}</dd></div>
           </dl>
           <p class="quiet">{TEXT.lunar[lang]}</p>

@@ -6,5 +6,8 @@ import { App } from './app';
 import { keepInStep } from './keep';
 import './style.css';
 
-render(<App />, document.getElementById('app')!);
+const page = document.getElementById('app')!;
+// The picture of the page makes room for the page.
+page.textContent = '';
+render(<App />, page);
 keepInStep();

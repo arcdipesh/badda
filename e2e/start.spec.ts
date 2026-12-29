@@ -17,14 +17,14 @@ for (const lang of ['en', 'ne']) {
     await page.addInitScript((l) => localStorage.setItem('badda.lang', l), lang);
     const go = await early(page, '/');
     await expect(page.locator('.start h1')).toBeVisible();
-    // `document.fonts.ready` waits for the whole page in some browsers, and the page is held back here.
-    await page.waitForFunction((text) => ['700 30px "Baloo 2 Variable"', '400 16px Mukta', '600 16px Mukta'].every((font) => document.fonts.check(font, text)), lang === 'ne' ? 'नमस्ते' : 'Namaste');
+    // `document.fonts.ready` waits for the whole page in some browsers, and the page is held back here. `check` can say yes too early.
+    await page.evaluate((text) => Promise.all(['700 30px "Baloo 2 Variable"', '400 16px Mukta', '600 16px Mukta'].map((font) => document.fonts.load(font, text))).then(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))), lang === 'ne' ? 'नमस्ते' : 'Namaste');
     const before = await places(page);
     go();
     await expect(page.locator('.box input')).toBeVisible();
     await expect(page.locator('.start')).toHaveCount(0);
-    // Up to half a line, for a font that comes a moment later than the others.
-    await expect.poll(async () => Math.max(...(await places(page)).flatMap((r, i) => r.map((v, j) => Math.abs(v - before[i]![j]!))))).toBeLessThanOrEqual(10);
+    // Up to half a line, for a font that comes a moment later than the others. Says what moved, and from where to where.
+    await expect.poll(async () => (await places(page)).flatMap((r, i) => (r.some((v, j) => Math.abs(v - before[i]![j]!) > 10) ? [`${['mascot', 'greeting', 'box'][i]}: ${before[i]} to ${r}`] : []))).toEqual([]);
   });
 }
 

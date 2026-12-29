@@ -16,7 +16,7 @@
   --sky: #dfe8f6; --sky-strong: #003893;
   --sage: #dcece4; --sage-strong: #1f5a45;
   --rose: #f8e1e5; --rose-strong: #a80f2e;
-  --heading: 'Baloo 2 Variable', 'Baloo 2', 'Mukta', sans-serif;
+  --heading: 'Baloo 2 Variable', 'Baloo Wait', 'Baloo 2', 'Mukta', sans-serif;
   --mark: #3b6fc4; --mark-2: #c2415a;
   color-scheme: light;
 }
@@ -98,9 +98,10 @@ main { flex: 1; width: 100%; max-width: 44rem; margin: 0 auto; padding: 0 1.25re
 .box form .speak { margin-right: 4px; background: none; color: var(--ink); }
 .box form .live { background: var(--badda-crimson); color: var(--badda-white); }
 .box form .add { background: none; color: var(--ink); }
-/* Stands in until Mukta arrives, and is as wide, so that lines do not break again. Nothing to download. */
+/* These stand in until our fonts arrive, and are as wide, so that lines do not break again. Nothing to download. */
 @font-face { font-family: 'Mukta Wait'; src: local('Arial'), local('ArialMT'), local('Roboto'), local('Liberation Sans'); size-adjust: 90%; }
 @font-face { font-family: 'Mukta Wait'; font-weight: 600; src: local('Arial Bold'), local('Arial-BoldMT'), local('Roboto Medium'), local('Roboto-Medium'), local('Liberation Sans Bold'); size-adjust: 96%; }
+@font-face { font-family: 'Baloo Wait'; font-weight: 700; src: local('Arial Bold'), local('Arial-BoldMT'), local('Roboto Bold'), local('Roboto-Bold'), local('Liberation Sans Bold'); size-adjust: 98%; }
 .takes { margin: .5rem 0 0; color: var(--quiet); font-size: .9rem; font-family: 'Mukta', 'Mukta Wait', sans-serif; text-align: center; max-width: none; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: .75rem; }
 .chips button { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; padding: .3rem .95rem; border: 1px solid var(--edge); border-radius: 22px; background: var(--card); color: var(--ink); font: 600 .975rem/1.2 'Mukta', 'Mukta Wait', sans-serif; cursor: pointer; }

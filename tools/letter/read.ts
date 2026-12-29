@@ -63,6 +63,8 @@ export function readLetter(raw: string, now: Date): Read {
   if (!filled.reason) delete filled.reason;
   return { kind, lang, filled };
 }
+/** "word ma banau", "save as word". Not "change the word", which is about the writing. */
+export const asksForWord = (raw: string) => /\bdocx?\b|\b(?:ms|microsoft)[ -]?word\b|\bword\s*(?:file|document|format|version|ma(?:a|i)?|मा)(?![\p{L}\p{M}])|\b(?:in|as|to|for)\s+(?:a\s+)?word\b(?!\s+\p{L})|^\s*word\s*$|वर्ड/iu.test(raw);
 export function claimLetter(raw: string): number {
   if (LETTER.test(raw)) return 0.92;
   if (RECOMMEND.test(raw)) return 0.8;

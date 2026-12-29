@@ -1,6 +1,6 @@
 # Status
 
-Last updated 29 Dec 2026, version 2026.12.44. Current step: the site is live at https://badda.org. Next: first testers on real phones, then letters as Word files and the donation page.
+Last updated 29 Dec 2026, version 2026.12.45. Current step: the site is live at https://badda.org. Next: first testers on real phones, then the donation page.
 
 | Plan | State | Left to do |
 | --- | --- | --- |
@@ -30,7 +30,7 @@ Last updated 29 Dec 2026, version 2026.12.44. Current step: the site is live at 
 - **Sarkari sewa:** 26 government services and all 77 district offices: which office, its real address, what to take and some fees, each with its source and date. Tells whether a pasted address is the government's
 - **Lok Sewa:** practice in tens or as a whole paper with the real marking, the ones you missed again, what five exams ask, and dates that disappear when they pass. Answers can be typed or spoken in the box
 - **Old and new address:** from an old VDC or municipality and ward to today's municipality and ward, and back. In both scripts, offline, with the letter to the ward
-- **Nibedan:** 14 letters for the ward, office, school, bank and more, in Nepali or English, from one sentence, as a PDF to print
+- **Nibedan:** 14 letters for the ward, office, school, bank and more, in Nepali or English, from one sentence, as a PDF to print or a Word file to change
 - **Next steps:** the suggestions under the box follow the file (a letter, a face, an iPhone photo, a table, Preeti text) and what was just done to it
 - **Badda Board:** mind maps, flowcharts, timelines and groups, made by talking or by hand. Pipes have meanings, so it can say what comes first and what waits for what. Takes photos, Excel, CSV and indented text; saves a picture or a list
 - **Scan:** finds the page, straightens it, cleans it up, and joins pages into one A4 PDF

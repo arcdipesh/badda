@@ -689,6 +689,12 @@
     "friendly": { "en": "The PDF is ready. Print it and sign it.", "ne": "PDF तयार छ। छापेर सही गर।" },
     "formal": { "en": "The PDF is ready. Please print it and sign it.", "ne": "PDF तयार छ। छापेर सही गर्नुहोस्।" }
   },
+  "letter-word": {
+    "mood": "done",
+    "casual": { "en": "Word file banyo. Milayera chhapa.", "ne": "Word फाइल बन्यो। मिलाएर छाप।" },
+    "friendly": { "en": "The Word file is ready. Change what you like, then print it.", "ne": "Word फाइल तयार छ। चाहिएको कुरा मिलाएर छाप।" },
+    "formal": { "en": "The Word file is ready. Please change what you like, then print it.", "ne": "Word फाइल तयार छ। चाहिएको कुरा मिलाएर छाप्नुहोस्।" }
+  },
   "service-which": {
     "mood": "explaining",
     "casual": { "en": "Kun sarkari kaam ho? Bhana na.", "ne": "कुन सरकारी काम हो? भन न।" },

@@ -12,4 +12,6 @@
 
 **The PDF is a picture of the page,** at 200 dots an inch, because PDF writers do not join Nepali letters correctly. The words can be copied instead.
 
+**A Word file too,** since 29 Dec. `tools/letter/word.ts` writes it by hand, without a library: a few small XML files in a zip. It holds real words, which Word shapes itself. It asks for Nirmala UI, the Nepali font that comes with Windows, and carries no font of its own.
+
 **Badda does not send anything** and says that an office may have its own form. The lists of papers to attach are a start and can be changed; offices differ.

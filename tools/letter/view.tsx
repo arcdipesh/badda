@@ -5,7 +5,8 @@ import { CopyIcon, DoneIcon, DownloadIcon, EditIcon, ShareIcon } from '@badda/ui
 import { KINDS, PERSON, compose, numbered, plain, type Field, type Filled, type Letter } from './letters';
 import { DISTRICTS, districtIn, nepaliName } from './names';
 import { POINTS, paint } from './paint';
-import { dayFrom, readLetter } from './read';
+import { asksForWord, dayFrom, readLetter } from './read';
+import { WORD_TYPE, toWord } from './word';
 import './letter.css';
 
 const TEXT = {
@@ -16,6 +17,7 @@ const TEXT = {
   dots: { en: 'What you leave empty becomes dots, to fill in by hand.', ne: 'खाली छोडेको ठाउँमा थोप्ला बस्छन्, हातले भर्न मिल्छ।' },
   me: { en: 'Remember my details on this device', ne: 'मेरो विवरण यही डिभाइसमा सम्झ' },
   pdf: { en: 'Save as PDF', ne: 'PDF सेभ गर' },
+  word: { en: 'Save as Word', ne: 'Word सेभ गर' },
   copy: { en: 'Copy the words', ne: 'कपी गर' },
   copied: { en: 'Copied', ne: 'कपी भयो' },
   share: { en: 'Share', ne: 'पठाऊ' },
@@ -110,8 +112,17 @@ export function View({ slots, hear, made, ctx, lang, say }: ToolViewProps) {
     }
   }
 
+  function word() {
+    if (!letter) return;
+    const file = new File([toWord(letter, written.value)], `nibedan-${kindId.value}.docx`, { type: WORD_TYPE });
+    made?.([file]);
+    say('letter-word');
+    return file;
+  }
+
   /** "5 din ko banau", "mero naam Ram Thapa ho", "english ma". */
   const listen = async (raw: string): Promise<boolean> => {
+    if (asksForWord(raw) && kind) return !!word();
     if (/pdf|पीडीएफ|save|print|सेभ/i.test(raw) && kind) return !!(await pdf());
     const more = readLetter(raw, new Date()), about = /nibedan|निवेदन|letter|application/i.test(raw);
     if (more.lang && more.lang !== written.value && (!more.kind || about)) turn(more.lang);
@@ -162,6 +173,7 @@ export function View({ slots, hear, made, ctx, lang, say }: ToolViewProps) {
       </article>
       <div class="actions">
         <button class="main" disabled={busy.value} onClick={() => void pdf().then((file) => file && platform.files.save(file))}><DownloadIcon />{TEXT.pdf[lang]}</button>
+        <button onClick={() => { const file = word(); if (file) void platform.files.save(file); }}><DownloadIcon />{TEXT.word[lang]}</button>
         <button onClick={() => void platform.copy(plain(letter, written.value)).then(() => (copied.value = true), () => say('copy-failed'))}>{copied.value ? <DoneIcon /> : <CopyIcon />}{TEXT[copied.value ? 'copied' : 'copy'][lang]}</button>
         {platform.share && <button disabled={busy.value} onClick={() => void pdf().then((file) => file && platform.share!([file]))}><ShareIcon />{TEXT.share[lang]}</button>}
         <button onClick={() => (own.value = own.value === null ? letter.body.join('\n\n') : null)}><EditIcon />{TEXT[own.value === null ? 'change' : 'back'][lang]}</button>

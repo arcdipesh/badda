@@ -31,6 +31,25 @@ test('one sentence writes the letter, the next ones fill it in, and it prints', 
   await expect(page).toHaveURL(/#\/t\/dates/);
 });
 
+test('the letter as a Word file, by button and by asking', async ({ page }) => {
+  await say(page, '3 din ko bida ko nibedan');
+  await expect(paper(page)).toBeVisible();
+  const saving = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Save as Word' }).click();
+  const saved = await saving, file = readFileSync(await saved.path());
+  expect(saved.suggestedFilename()).toBe('nibedan-leave.docx');
+  expect(file.subarray(0, 2).toString()).toBe('PK');
+  expect(file.toString('utf8')).toContain('बिदा पाऊँ।');
+  await expect(page.locator('.desk li')).toHaveText(/nibedan-leave\.docx/);
+  // The letter is still open, and can still be changed.
+  await say(page, '5 din ko banau');
+  await expect(paper(page).locator('.body')).toContainText('देखि ५ दिन');
+  await say(page, 'pdf banau');
+  await expect(page.locator('.desk li')).toHaveText(/nibedan-leave\.pdf/);
+  await say(page, 'word ma banau');
+  await expect(page.locator('.desk li')).toHaveText(/nibedan-leave\.docx/);
+});
+
 test('the form, the languages and the person’s own words', async ({ page }) => {
   await say(page, 'nibedan lekhideu');
   await page.getByRole('button', { name: 'Residence recommendation' }).click();

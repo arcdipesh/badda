@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { KINDS, compose, plain } from '../tools/letter/letters';
 import { DISTRICTS, districtIn, nepaliName } from '../tools/letter/names';
-import { claimLetter, readLetter } from '../tools/letter/read';
+import { asksForWord, claimLetter, readLetter } from '../tools/letter/read';
+import { toWord } from '../tools/letter/word';
 
 /** 8 Poush 2083. */
 const NOW = new Date(2026, 11, 23), read = (s: string) => readLetter(s, NOW), kind = (id: string) => KINDS.find((k) => k.id === id)!;
@@ -62,5 +63,21 @@ describe('names in Nepali letters', () => {
     expect(new Set(DISTRICTS.map((d) => d.en)).size).toBe(77);
     expect(new Set(DISTRICTS.map((d) => d.ne)).size).toBe(77);
     for (const d of DISTRICTS) { expect(d.ne).toMatch(/^[\u0900-\u097f ]+$/); expect(d.en).toMatch(/^[A-Z][a-z]+( [A-Z][a-z]+)?$/); expect(districtIn(d.en, 'ne')).toBe(d.ne); }
+  });
+});
+
+describe('the Word file', () => {
+  const text = (bytes: Uint8Array) => new TextDecoder().decode(bytes);
+  it.each(KINDS.flatMap((k) => (['ne', 'en'] as const).map((lang) => [k.id, lang] as const)))('has every line of %s in %s', (id, lang) => {
+    const l = compose(kind(id), {}, lang, '2083/09/14'), file = text(toWord(l, lang)), lines = [...file.matchAll(/<w:t [^>]*>([^<]*)<\/w:t>/g)].map((m) => m[1]!.replace(/&#(\d+);/g, (_, n) => String.fromCharCode(Number(n))));
+    expect(lines).toEqual(plain(l, lang).split('\n').filter(Boolean));
+  });
+  it('is safe with signs that XML does not allow', () => {
+    const file = text(toWord({ ...compose(kind('general'), {}, 'en', ''), body: ['A & B <w:p> "x" \u0007\ud83d\ude42 \ud83d'] }, 'en'));
+    expect(file).toContain('A &#38; B &#60;w:p&#62; &#34;x&#34; \u{1f642} </w:t>');
+  });
+  it('is asked for in many ways', () => {
+    for (const s of ['word ma banau', 'Word file deu', 'save as word', 'docx', 'ms word ma save gara', 'वर्ड फाइल बनाऊ', 'Word']) expect(asksForWord(s), s).toBe(true);
+    for (const s of ['change the word please', 'pdf banau', 'mero naam Sword Rai ho', 'in word order', '5 din ko banau']) expect(asksForWord(s), s).toBe(false);
   });
 });

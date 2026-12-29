@@ -15,7 +15,9 @@ export async function openTable(file: File): Promise<TableText[] | TableProblem>
       });
       return sheets.length ? sheets : 'unread';
     } catch (error) {
-      return error instanceof LockedSheet ? 'locked' : 'unread';
+      if (error instanceof LockedSheet) return 'locked';
+      console.warn('This file could not be read.', error);
+      return 'unread';
     }
   }
   let text = new TextDecoder(bytes[0] === 0xff && bytes[1] === 0xfe ? 'utf-16le' : 'utf-8').decode(bytes);

@@ -62,7 +62,7 @@ effect(() => {
   const seen = (now: FileFacts | null) => { if (mine === looking && !facts.peek()) facts.value = now; };
   void lookAt(files, after).then(seen);
   // A huge photo takes a while. The suggestions come without it, and do not move once they are there.
-  setTimeout(() => seen(outside(files, after)), 900);
+  setTimeout(() => seen(outside(files, after)), 1500);
 });
 /** The next steps that suit the files in the box, best first. */
 export const next = computed<Quick[]>(() => (facts.value ? suggest(able(desk.value), facts.value, desk.value.map(fileKind) as FileKind[]) : []));

@@ -9,10 +9,7 @@ async function early(page: Page, address: string) {
   await expect(page.locator('.start')).toHaveCount(1);
   return go;
 }
-const places = (page: Page) => page.evaluate(async () => {
-  await document.fonts.ready;
-  return ['.hello .mascot', '.hello h1', '.hello form'].map((q) => { const r = document.querySelector(q)!.getBoundingClientRect(); return [r.x, r.y, r.width, r.height].map(Math.round); });
-});
+const places = (page: Page) => page.evaluate(() => ['.hello .mascot', '.hello h1', '.hello form'].map((q) => { const r = document.querySelector(q)!.getBoundingClientRect(); return [r.x, r.y, r.width, r.height].map(Math.round); }));
 
 test.use({ serviceWorkers: 'block' });
 for (const lang of ['en', 'ne']) {
@@ -20,6 +17,8 @@ for (const lang of ['en', 'ne']) {
     await page.addInitScript((l) => localStorage.setItem('badda.lang', l), lang);
     const go = await early(page, '/');
     await expect(page.locator('.start h1')).toBeVisible();
+    // `document.fonts.ready` waits for the whole page in some browsers, and the page is held back here.
+    await page.waitForFunction((text) => document.fonts.check('700 30px "Baloo 2 Variable"', text), lang === 'ne' ? 'नमस्ते' : 'Namaste');
     const before = await places(page);
     go();
     await expect(page.locator('.box input')).toBeVisible();

@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { NONE, WHOLE, adjust, flip, improve, place, pull, shaped, slide, turn, turned, untouched, type Edit } from '../tools/photo/edit';
 import { readBack, readLook } from '../tools/photo/read';
@@ -117,4 +118,11 @@ describe('the cut-out brush', () => {
     expect([at(50, 25), at(25, 25)]).toEqual([255, 0]);
     expect(brush(solid, 100, 50, [-50, 0], [-40, 0], 5, false)).toBeNull();
   });
+});
+
+it('the look of photo work stays on photo pages: the board and the charts have a .bar, a .frame and a .ring too', () => {
+  const css = readFileSync('apps/web/src/style.css', 'utf8'), part = css.slice(css.indexOf('/* Photo work'), css.indexOf('/* The picture gets the room'));
+  const rules = part.replace(/\/\*[\s\S]*?\*\//g, '').match(/^[^\s{}][^{]*(?=\{)/gm)!;
+  expect(rules.length).toBeGreaterThan(20);
+  expect(rules.filter((r) => !r.startsWith('.studio'))).toEqual([]);
 });

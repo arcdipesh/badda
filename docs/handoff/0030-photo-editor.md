@@ -14,3 +14,5 @@
 
 - `turn` and `flip` act on what is on the screen, so the kept part and the angle change with them. The tests follow one corner of the photo through every order.
 - Words for looks are in `tools/photo/read.ts`. `OTHERS` keeps away sentences about backgrounds, papers and PDFs.
+- The styles start with `.studio`. Without it they reach the board and the charts, which use some of the same class names.
+- Before pushing, also try `e2e/board.spec.ts` at the size of an iPhone. Only GitHub does that by default.

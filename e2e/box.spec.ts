@@ -123,7 +123,7 @@ test('he answers when he is talked to', async ({ page }) => {
 });
 
 test('the suggestions follow the file, and what was just done to it', async ({ page }) => {
-  const chips = page.locator('.chips button'), fresh = async (...files: Given[]) => { await page.goto('/#/history'); await page.goto('/#/'); await give(page, 'drop', ...files); };
+  const chips = page.locator('.chips button'), fresh = async (...files: Given[]) => { await page.goto('/#/history'); await expect(page.getByRole('heading', { name: 'History' })).toBeVisible(); await page.goto('/#/'); await expect(box(page)).toBeVisible(); await give(page, 'drop', ...files); };
   // A tall picture without writing, as from a phone.
   const tall = Buffer.from(await page.evaluate(() => {
     const canvas = document.createElement('canvas'), c = canvas.getContext('2d')!;

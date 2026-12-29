@@ -18,7 +18,7 @@ for (const lang of ['en', 'ne']) {
     const go = await early(page, '/');
     await expect(page.locator('.start h1')).toBeVisible();
     // `document.fonts.ready` waits for the whole page in some browsers, and the page is held back here.
-    await page.waitForFunction((text) => document.fonts.check('700 30px "Baloo 2 Variable"', text), lang === 'ne' ? 'नमस्ते' : 'Namaste');
+    await page.waitForFunction((text) => ['700 30px "Baloo 2 Variable"', '400 16px Mukta', '600 16px Mukta'].every((font) => document.fonts.check(font, text)), lang === 'ne' ? 'नमस्ते' : 'Namaste');
     const before = await places(page);
     go();
     await expect(page.locator('.box input')).toBeVisible();

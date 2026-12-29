@@ -48,7 +48,6 @@ test('every task gives an answer on the example data', async ({ page }) => {
 });
 
 test('CSV and Excel files open, sheet by sheet', async ({ page }) => {
-  page.on('console', (m) => { if (m.type() === 'warning') console.log(m.text()); });
   await ask(page, 't test garnu cha');
   const open = async (name: string, text: string | Buffer) => {
     const chooser = page.waitForEvent('filechooser');
@@ -61,7 +60,8 @@ test('CSV and Excel files open, sheet by sheet', async ({ page }) => {
   await expect(page.locator('.problem')).toContainText('old Excel file');
   await open('survey.xlsx', readFileSync('e2e/fixtures/survey.xlsx'));
   await expect(page.locator('.data textarea')).toHaveValue(/^Name\tRole\tVisited\tScore/);
-  await expect(page.locator('.problem')).toHaveCount(0);
+  // Its groups are too small for a test, which is said in its own place.
+  await expect(page.locator('.problem[role=alert]')).toHaveCount(0);
   await page.getByLabel('Sheet').selectOption({ label: 'Before & after' });
   await expect(page.locator('.finding')).toContainText('new is higher than old by 4.4 on average');
   await open('two.csv', 'old,new\n10,14\n12,15\n11,17\n13,16\n9,15\n');

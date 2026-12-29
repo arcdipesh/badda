@@ -26,11 +26,7 @@ async function unzip(file: Uint8Array): Promise<(name: string) => Promise<string
     const start = entry.at + 30 + view.getUint16(entry.at + 26, true) + view.getUint16(entry.at + 28, true), bytes = file.slice(start, start + entry.packed);
     if (entry.how === 0) return new TextDecoder().decode(bytes);
     if (entry.how !== 8) throw new Error(`zip method ${entry.how}`);
-    // Written by hand and not with `pipeThrough`, which not every Safari does well.
-    const { readable, writable } = new DecompressionStream('deflate-raw'), writer = writable.getWriter(), sent = writer.write(bytes).then(() => writer.close());
-    // A broken file fails on the reading side. Here it would only be said twice.
-    sent.catch(() => undefined);
-    const reader = readable.getReader(), decoder = new TextDecoder(), parts: string[] = [];
+    const reader = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw')).getReader(), decoder = new TextDecoder(), parts: string[] = [];
     for (;;) {
       const { done, value } = await reader.read();
       if (done) break;

@@ -41,6 +41,18 @@
     "friendly": { "en": "It's already only {from}, so I left it alone.", "ne": "यो पहिले नै {from} मात्र छ, त्यसैले छोइनँ।" },
     "formal": { "en": "This photo is already {from}, so it was left unchanged.", "ne": "यो फोटो पहिले नै {from} छ, त्यसैले परिवर्तन गरिएन।" }
   },
+  "photo-open": {
+    "mood": "ready",
+    "casual": { "en": "La, photo khulyo. Ke garum yaslai?", "ne": "ल, फोटो खुल्यो। के गरूँ यसलाई?" },
+    "friendly": { "en": "Your photo is open. Tell me what to change, or use the controls.", "ne": "फोटो खुल्यो। के मिलाउने भन, वा आफैँ मिलाऊ।" },
+    "formal": { "en": "Your photo is open. Please tell me what to change, or use the controls.", "ne": "तपाईंको फोटो खुल्यो। के मिलाउने भन्नुहोस्, वा आफैँ मिलाउनुहोस्।" }
+  },
+  "photo-crop": {
+    "mood": "explaining",
+    "casual": { "en": "Kuna taanera chahine bhaag matra rakha.", "ne": "कुना तानेर चाहिने भाग मात्र राख।" },
+    "friendly": { "en": "Drag the corners to the part you want to keep.", "ne": "राख्ने भागसम्म कुना तान।" },
+    "formal": { "en": "Please drag the corners to the part you want to keep.", "ne": "राख्ने भागसम्म कुना तान्नुहोस्।" }
+  },
   "photo-unreadable": {
     "mood": "sorry",
     "casual": { "en": "Yo file khulena. JPG ki PNG deu na.", "ne": "यो फाइल खुलेन। JPG कि PNG देऊ न।" },

@@ -1,6 +1,6 @@
 # Status
 
-Last updated 23 Dec 2026, version 2026.12.42. Current step: the site is live at https://badda.dipesh-air.workers.dev. Next: more local games (chess, four in a row, checkers), and connect badda.org.
+Last updated 29 Dec 2026, version 2026.12.43. Current step: the site is live at https://badda.dipesh-air.workers.dev. Next: everyday tools before more games, starting with text on a photo (name and date), and connect badda.org.
 
 | Plan | State | Left to do |
 | --- | --- | --- |
@@ -8,7 +8,7 @@ Last updated 23 Dec 2026, version 2026.12.42. Current step: the site is live at 
 | F2 Contracts and engine host | Done | |
 | F3 Command box and intent | Working with word rules | Decide whether Kitta's trained model may be published here, then add it as a second `intent` engine |
 | F4 Pilots | Built | Try on a 3 GB Android phone and an iPhone. **Gate 1** is not passed until then |
-| P1 Photo, history | Built, with iPhone HEIC photos | Try photos from a real iPhone |
+| P1 Photo, history | Built, with iPhone HEIC photos, and an editor since 29 Dec | Try photos from a real iPhone; try the crop corners and sliders with fingers on a real phone |
 | P2 Read text, Scan | Built | Try real papers: creased, shiny, on a white table, in poor light |
 | P3 PDF, Share links | Built. Share links were tested on Cloudflare's own runtime, on a computer | Switch on share links on the live site; a 50-page PDF on a real phone |
 | P4 Background removal | Built | Time it on a real phone: the goal is under 5 s. On a 2-core test machine it takes about 3 s, plus 3 s to start the first time |
@@ -37,7 +37,7 @@ Last updated 23 Dec 2026, version 2026.12.42. Current step: the site is live at 
 - **Type Nepali:** romanized words to Nepali letters, offline, with other spellings one tap away
 - **Preeti and Unicode:** old Preeti text to Unicode and back; it works out which way by itself
 - **Read text:** printed Nepali and English, and QR codes
-- **Remove a background:** clear, white, blue, red or any colour
+- **Remove a background:** clear, white, blue, red or any colour, with a brush to fix what was missed
 - **Share:** a locked link to a photo or document that runs out after 1, 3 or 7 days (once the site has storage)
 - **PDF:** photos to PDF, join, pick pages, make smaller, pages to photos
 - **Ask an AI:** a second look at requests Badda missed. Off by default, it can only name a tool (once the site has the binding)
@@ -46,7 +46,7 @@ Last updated 23 Dec 2026, version 2026.12.42. Current step: the site is live at 
 - **The box:** type, speak, attach, drop or paste; the request runs on the file, and the result is ready for the next request
 - **Home page:** today's Nepali date, tithi or holiday, and a clock
 - **Games:** Bagh-Chal as goats or tigers, Callbreak with three players from Badda, and Tin Guti, each at three levels
-- **Photo:** size limit, exact pixels, JPG, PNG and WebP
+- **Photo:** crop, straighten, turn, mirror, light, contrast, colour, warmth, sharpness and blur, by hand or by saying it, always from the original and with undo. Size limit, exact pixels, passport size, JPG, PNG and WebP
 - **Algebra and calculus:** equations, simultaneous equations, factors, derivatives, integrals and limits, and matrices, with the steps
 - **Research papers:** papers about Nepal or by people working there, free ones first, with a list to keep and citations as APA, for Zotero and Mendeley, and for LaTeX
 - **Statistics:** paste cells or open a CSV, then averages, group tests, two-way and repeated-measures ANOVA, regression, logistic regression, χ², survey questions (Cronbach's α and RII), probability and sample size, with charts and a line to copy into a report
@@ -61,7 +61,8 @@ Last updated 23 Dec 2026, version 2026.12.42. Current step: the site is live at 
 ## Known limits
 
 - Text reading downloads about 9 MB the first time. It is made for print, not handwriting.
-- Background removal downloads about 9 MB the first time. It keeps one main subject and can leave scraps of a busy background.
+- Background removal downloads about 9 MB the first time. It keeps one main subject and can leave scraps of a busy background, which the brush takes away.
+- The photo editor does not know where a face is. For passport size it keeps the upper part, and the frame has to be checked by eye. Sharpening cannot save a very blurred photo.
 - "Make smaller" turns PDF pages into pictures, so their text can no longer be selected.
 - Firefox opens a saved WebP photo in a new tab. Not yet checked by hand whether it also lands in Downloads.
 - Nepali typing is weaker on foreign names and rare words: on 4,092 mixed test words, about half come out right first time. Everyday sentences do much better (see [decision 0010](decisions/0010-nepali-typing.md)).

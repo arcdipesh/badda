@@ -197,7 +197,7 @@ export const TOOLS: Record<string, string> = {
   'land-units': 'Ropani, aana, bigha, kattha, square metres and feet',
   papers: 'Papers about Nepal and by people in Nepal, the free ones first',
   pdf: 'Photos to PDF, join, pick pages, make smaller, pages to photos',
-  photo: 'Get under a size limit, resize, or change JPG, PNG and WebP',
+  photo: 'Crop, brighten, turn, resize, get under a size limit, or change JPG, PNG and WebP',
   preeti: 'Turns old Preeti text into Unicode, and back',
   'read-text': 'Printed Nepali and English, and QR codes',
   scan: 'Photograph papers, straighten them and save one PDF',

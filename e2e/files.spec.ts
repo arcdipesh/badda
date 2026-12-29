@@ -185,6 +185,18 @@ test('a background is removed, then swapped for a colour', async ({ page }) => {
   expect(other![3]).toBeLessThan(20);
   expect(middle![3]).toBeGreaterThan(235);
 
+  // The brush takes away what the model kept, and brings it back.
+  await page.getByRole('button', { name: 'Erase' }).click();
+  const paint = (await page.locator('.paint').boundingBox())!, rub = async () => { await page.mouse.move(paint.x + paint.width * 0.48, paint.y + paint.height * 0.53); await page.mouse.down(); await page.mouse.move(paint.x + paint.width * 0.52, paint.y + paint.height * 0.53, { steps: 4 }); await page.mouse.up(); };
+  const show = async () => page.locator('.shapes [aria-pressed=true]').click();
+  await rub();
+  await show();
+  await expect.poll(async () => (await dots())[2]![3]).toBeLessThan(20);
+  await page.getByRole('button', { name: 'Bring back' }).click();
+  await rub();
+  await show();
+  await expect.poll(async () => (await dots())[2]![3]).toBeGreaterThan(235);
+
   await page.getByLabel('New background').selectOption('white');
   await expect.poll(async () => (await dots())[0]!.every((v) => v > 245)).toBe(true);
   const saving = page.waitForEvent('download');

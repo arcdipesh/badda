@@ -95,3 +95,24 @@ export function place(photo: Picture, solid: Uint8ClampedArray, colour: [number,
   }
   return out;
 }
+
+/**
+ * One stroke of the brush, from one point to the next: takes away, or brings back what the model missed.
+ * The rim of the brush is soft. Returns the box that changed, or null when the stroke was outside.
+ */
+export function brush(solid: Uint8ClampedArray, width: number, height: number, from: [number, number], to: [number, number], radius: number, back: boolean) {
+  const left = Math.max(0, Math.floor(Math.min(from[0], to[0]) - radius)), top = Math.max(0, Math.floor(Math.min(from[1], to[1]) - radius));
+  const right = Math.min(width, Math.ceil(Math.max(from[0], to[0]) + radius) + 1), bottom = Math.min(height, Math.ceil(Math.max(from[1], to[1]) + radius) + 1);
+  if (left >= right || top >= bottom) return null;
+  const dx = to[0] - from[0], dy = to[1] - from[1], long = dx * dx + dy * dy, soft = Math.max(1, radius * 0.25);
+  for (let y = top; y < bottom; y++) {
+    for (let x = left; x < right; x++) {
+      const along = long ? Math.min(1, Math.max(0, ((x - from[0]) * dx + (y - from[1]) * dy) / long)) : 0;
+      const much = Math.min(1, (radius - Math.hypot(x - from[0] - along * dx, y - from[1] - along * dy)) / soft) * 255;
+      if (much <= 0) continue;
+      const i = y * width + x;
+      solid[i] = back ? Math.max(solid[i]!, much) : Math.min(solid[i]!, 255 - much);
+    }
+  }
+  return { left, top, width: right - left, height: bottom - top };
+}

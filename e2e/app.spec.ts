@@ -136,6 +136,8 @@ test('everything works offline after one visit', async ({ page, context, browser
   const chooser = page.waitForEvent('filechooser');
   await page.getByRole('button', { name: 'Choose a photo' }).click();
   await (await chooser).setFiles({ name: 'a.png', mimeType: 'image/png', buffer: photo });
+  await page.getByRole('button', { name: 'Size', exact: true }).click();
+  await page.getByLabel('Save as').selectOption('image/jpeg');
   await expect(page.locator('.facts')).toContainText('jSquash', { timeout: 25_000 });
 });
 

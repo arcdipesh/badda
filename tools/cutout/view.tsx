@@ -1,7 +1,8 @@
 import { useSignal } from '@preact/signals';
 import { useEffect, useRef } from 'preact/hooks';
 import { PHOTO_TYPES, openPhoto, type EngineRunner, type Localized, type ToolViewProps } from '@badda/core';
-import { DownloadIcon, PhotoIcon, ShareIcon } from '@badda/ui';
+import { BrushIcon, DownloadIcon, EraseIcon, PhotoIcon, ShareIcon, UndoIcon } from '@badda/ui';
+import { Paint, type Brush } from './paint';
 import { kept, place, refineMask } from './refine';
 
 const TEXT = {
@@ -12,6 +13,12 @@ const TEXT = {
   red: { en: 'Red', ne: 'रातो' },
   own: { en: 'Another colour', ne: 'अरू रङ' },
   colour: { en: 'Colour', ne: 'रङ' },
+  fix: { en: 'Fix it by hand', ne: 'हातले मिलाऊ' },
+  erase: { en: 'Erase', ne: 'मेटाऊ' },
+  back: { en: 'Bring back', ne: 'फिर्ता ल्याऊ' },
+  wide: { en: 'Brush size', ne: 'ब्रसको साइज' },
+  undo: { en: 'Undo', ne: 'फिर्ता लेऊ' },
+  how: { en: 'Choose one, then rub over the photo.', ne: 'एउटा छान, अनि फोटोमा रगड।' },
   tip: { en: 'Works best with one clear subject. The first use downloads about 9 MB, then it works offline.', ne: 'एउटा प्रस्ट मान्छे वा सामान भएको फोटोमा राम्रो चल्छ। पहिलो पटक करिब ९ MB डाउनलोड हुन्छ, त्यसपछि अफलाइन चल्छ।' },
   choose: { en: 'Choose a photo', ne: 'फोटो छान' },
   another: { en: 'Choose another photo', ne: 'अर्को फोटो छान' },
@@ -46,6 +53,9 @@ export function View({ slots, opened, made, ctx, lang, say }: ToolViewProps) {
   const result = useSignal<{ file: File; url: string } | null>(null);
   const busy = useSignal(false);
   const used = useSignal(false);
+  const tool = useSignal<Brush | null>(null), wide = useSignal(40);
+  /** The cut-outs before each stroke. */
+  const past = useSignal<Uint8ClampedArray[]>([]);
   const job = useRef(new AbortController());
 
   const clear = () => {
@@ -89,7 +99,7 @@ export function View({ slots, opened, made, ctx, lang, say }: ToolViewProps) {
     job.current.abort();
     const { signal } = (job.current = new AbortController());
     clear();
-    [cut.value, busy.value, used.value] = [null, true, true];
+    [cut.value, busy.value, used.value, past.value, tool.value] = [null, true, true, [], null];
     say('photo-working');
     try {
       const photo = await open(file, ctx.engines).catch(() => null);
@@ -111,11 +121,25 @@ export function View({ slots, opened, made, ctx, lang, say }: ToolViewProps) {
     }
   }
 
-  const shown = result.value;
-  return (
+  const redo = (solid: Uint8ClampedArray) => { cut.value = { ...cut.value!, solid }; };
+  const shown = result.value, colour = choice.value === 'own' ? own.value : COLOURS[choice.value];
+  const controls = (
     <>
-      {busy.value && <progress />}
-      {shown && <figure class="photo clear"><img src={shown.url} alt={TEXT.alt[lang]} /></figure>}
+      {cut.value && (
+        <>
+          <h2>{TEXT.fix[lang]}</h2>
+          <div class="shapes" role="group" aria-label={TEXT.fix[lang]}>
+            {([['erase', EraseIcon], ['back', BrushIcon]] as const).map(([b, Icon]) => <button key={b} type="button" aria-pressed={tool.value === b} onClick={() => (tool.value = tool.value === b ? null : b)}><Icon size={20} />{TEXT[b][lang]}</button>)}
+            <button type="button" disabled={!past.value.length} onClick={() => { redo(past.value.at(-1)!); past.value = past.value.slice(0, -1); }}><UndoIcon size={20} />{TEXT.undo[lang]}</button>
+          </div>
+          {tool.value ? (
+            <label class="dial">
+              <span>{TEXT.wide[lang]}</span>
+              <input type="range" min={8} max={140} value={wide.value} onInput={(e) => (wide.value = Number(e.currentTarget.value))} />
+            </label>
+          ) : <p class="note">{TEXT.how[lang]}</p>}
+        </>
+      )}
       <div class="fields">
         <label class="field">
           <span>{TEXT.background[lang]}</span>
@@ -138,5 +162,19 @@ export function View({ slots, opened, made, ctx, lang, say }: ToolViewProps) {
       </div>
       <p class="note">{TEXT.private[lang]}</p>
     </>
+  );
+  if (!cut.value) return <>{busy.value && <progress />}{controls}</>;
+  const { photo, solid } = cut.value, aspect = photo.width / photo.height;
+  return (
+    <div class="studio">
+      <figure class="photo stage clear">
+        <div class="sight" style={{ aspectRatio: String(aspect), width: `min(100%, calc(var(--tall) * ${aspect}))` }}>
+          {tool.value
+            ? <Paint photo={photo} solid={solid} colour={colour && tool.value === 'erase' ? rgb(colour) : null} brush={tool.value} wide={wide.value} label={TEXT.fix[lang]} onDone={(next) => { past.value = [...past.value, solid].slice(-10); redo(next); }} />
+            : shown && <img src={shown.url} alt={TEXT.alt[lang]} />}
+        </div>
+      </figure>
+      <div class="panel">{controls}</div>
+    </div>
   );
 }
